@@ -1,0 +1,393 @@
+/* Fratelli Motos: tokens de la marca sobre el kit ISWC y estilos de la app. */
+
+:root {
+  --iswc-color-brand: #2e9e3e;
+  --iswc-accent: #2e9e3e;
+  --iswc-on-brand: #ffffff;
+  --iswc-heading-font: 'Saira Condensed', 'Poppins', system-ui, sans-serif;
+  --iswc-heading-weight: 900;
+  --iswc-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fratelli-familia: 'Saira Condensed', 'Poppins', system-ui, sans-serif;
+  --fratelli-cuerpo: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+[data-theme='dark'] {
+  --iswc-bg: #06161a;
+  --iswc-bg-page: #0b2a26;
+  --iswc-bg-soft: #0e2f2a;
+  --iswc-bg-elev: #12403a;
+  --iswc-border: #1f5349;
+  --iswc-border-soft: #17423b;
+  --iswc-text: #ffffff;
+  --iswc-text-soft: #d2e9e2;
+  --iswc-text-dim: #9dc6bb;
+  --iswc-control-bg: #10453d;
+  --iswc-control-bg-hover: #175a50;
+  --iswc-control-border: #2d7266;
+  --iswc-control-text: #ffffff;
+  --fratelli-fondo: radial-gradient(120% 70% at 15% -10%, rgba(46, 158, 62, 0.35), transparent 60%),
+    linear-gradient(180deg, #0b2a26 0%, #06161a 100%);
+  --fratelli-panel: rgba(8, 40, 36, 0.72);
+}
+
+[data-theme='light'] {
+  --iswc-bg: #f6fbf8;
+  --iswc-bg-page: #e9f5ee;
+  --iswc-bg-soft: #ffffff;
+  --iswc-bg-elev: #ffffff;
+  --iswc-border: #b9d8c8;
+  --iswc-border-soft: #d7e9de;
+  --iswc-text: #08211d;
+  --iswc-text-soft: #2c4a43;
+  --iswc-text-dim: #476a61;
+  --iswc-control-bg: #ffffff;
+  --iswc-control-bg-hover: #eef7f1;
+  --iswc-control-border: #8fbfab;
+  --iswc-control-text: #08211d;
+  --fratelli-fondo: radial-gradient(120% 70% at 15% -10%, rgba(46, 158, 62, 0.22), transparent 60%),
+    linear-gradient(180deg, #e9f5ee 0%, #f6fbf8 100%);
+  --fratelli-panel: rgba(255, 255, 255, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--fratelli-cuerpo);
+  color: var(--iswc-text);
+  background: var(--fratelli-fondo);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+iswc-heading {
+  font-family: var(--fratelli-familia);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.vista {
+  width: 100%;
+  max-width: 70em;
+  margin: 0 auto;
+  padding: 1.5em 1em 3em;
+}
+
+.eslogan {
+  font-size: 2.4em;
+  color: var(--iswc-text);
+}
+
+.seccion-titulo {
+  margin-top: 1.2em;
+  font-size: 1.7em;
+  color: var(--iswc-text);
+}
+
+.portada {
+  display: grid;
+  gap: 1em;
+}
+
+.carrusel-promos {
+  border-radius: var(--iswc-radius);
+  overflow: hidden;
+}
+
+.lamina {
+  display: grid;
+  gap: 0.5em;
+  justify-items: center;
+  text-align: center;
+  padding: 1em;
+}
+
+.foto-lamina {
+  max-width: 22em;
+}
+
+.lamina-nombre {
+  font-size: 1.6em;
+}
+
+.rejilla-motos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14em, 1fr));
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.tarjeta-moto {
+  height: 100%;
+}
+
+.foto-moto {
+  width: 100%;
+}
+
+.precio-antes {
+  color: var(--iswc-color-danger);
+  text-decoration: line-through;
+  font-size: 1em;
+  font-weight: 700;
+}
+
+.precio-actual {
+  color: #ffffff;
+  font-size: 2.1em;
+  font-weight: 900;
+  font-style: italic;
+}
+
+[data-theme='light'] .precio-actual {
+  color: var(--iswc-text);
+}
+
+.cinta-bono {
+  background: var(--iswc-color-brand);
+  color: #ffffff;
+  font-family: var(--fratelli-familia);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.35em 0.8em;
+  border-radius: var(--iswc-radius-sm);
+  text-transform: uppercase;
+}
+
+.moto-nombre {
+  font-size: 1.35em;
+}
+
+.moto-color,
+.terminos,
+.cuenta-catalogo,
+.linea-precio,
+.texto-caracteristica {
+  color: var(--iswc-text-soft);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5em;
+  margin-top: 1em;
+}
+
+.detalle-galeria {
+  min-width: 0;
+}
+
+.detalle-info {
+  min-width: 0;
+  display: grid;
+  gap: 0.5em;
+  align-content: start;
+}
+
+.galeria {
+  border-radius: var(--iswc-radius);
+}
+
+.foto-galeria {
+  width: 100%;
+  min-height: 12em;
+}
+
+.caracteristicas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35em;
+}
+
+.caracteristica {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.icono-caracteristica {
+  color: var(--iswc-color-brand);
+  flex: 0 0 auto;
+}
+
+.acciones-moto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-top: 1em;
+}
+
+.barra-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1em;
+  margin: 1em 0;
+}
+
+.boton-filtros {
+  display: none;
+}
+
+.panel-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+  gap: 1em;
+  width: 100%;
+  padding: 1em;
+  border: 0.0625em solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+  background: var(--fratelli-panel);
+}
+
+.filtros-escritorio {
+  flex: 1 1 100%;
+}
+
+.cuenta-catalogo {
+  margin-top: 1em;
+}
+
+.lineas-carrito {
+  display: grid;
+  gap: 0.75em;
+  margin-top: 1em;
+}
+
+.linea-carrito {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1em;
+  padding: 0.75em;
+  border: 0.0625em solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+  background: var(--fratelli-panel);
+}
+
+.foto-linea {
+  width: 100%;
+}
+
+.linea-detalle {
+  display: grid;
+  gap: 0.4em;
+  min-width: 0;
+}
+
+.total-carrito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.checkout-pasos {
+  margin: 1.5em 0;
+}
+
+.panel-paso[hidden] {
+  display: none;
+}
+
+.formulario {
+  display: grid;
+  gap: 0.75em;
+  max-width: 34em;
+}
+
+.resumen-carrito {
+  white-space: pre-line;
+  color: var(--iswc-text-soft);
+  padding: 0.75em;
+  border: 0.0625em solid var(--iswc-border);
+  border-radius: var(--iswc-radius);
+}
+
+.contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2em;
+  margin-top: 1em;
+}
+
+.contacto-datos,
+.contacto-formulario {
+  display: grid;
+  gap: 0.75em;
+  align-content: start;
+  min-width: 0;
+}
+
+.pie {
+  padding: 0 1em 2em;
+  max-width: 70em;
+  margin: 0 auto;
+}
+
+.pie-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding-top: 1em;
+}
+
+.pie-datos {
+  display: grid;
+  gap: 0.25em;
+  justify-items: start;
+}
+
+.pie-titulo {
+  font-size: 1.3em;
+}
+
+.pie-modo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+@media (max-width: 59.99em) {
+  .boton-filtros {
+    display: inline-flex;
+  }
+
+  .detalle,
+  .contacto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eslogan {
+    font-size: 1.9em;
+  }
+}
+
+@media (min-width: 60em) {
+  .filtros-escritorio {
+    display: block;
+  }
+}
+
+fra-checkout.confirmado { display: flex; flex-direction: column; align-items: flex-start; gap: 1em; }
+
+/* Móvil: el header solo deja teléfono, WhatsApp y carrito; la navegación pasa al pie. */
+@media (max-width: 47.99em) {
+  #shell > [slot='nav'],
+  #shell > iswc-theme-toggle[slot='actions'] { display: none; }
+  #shell > [slot='actions'] { font-size: 0.75em; }
+}
+.pie-nav { display: flex; flex-wrap: wrap; gap: 0.25em; }
