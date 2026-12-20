@@ -27,7 +27,7 @@ function textoBono(bono) {
   return `BONO MODELO ${bono.modelo} ${valor}`;
 }
 
-// Fra-precio: precio anterior tachado y precio actual en grande.
+// Fra-precio: precio anterior tachado, precio actual en grande y ahorro.
 export class FraPrecio extends HTMLElement {
   connectedCallback() {
     this.render();
@@ -39,16 +39,39 @@ export class FraPrecio extends HTMLElement {
   }
 
   render() {
-    const { antes, ahora } = this._datos ?? {};
+    const { antes, ahora, grande } = this._datos ?? {};
+    this.classList.toggle('grande', Boolean(grande));
     const partes = [];
     if (Number.isFinite(antes)) {
-      partes.push(crear('iswc-heading', { level: '6', clase: 'precio-antes' }, pesos(antes)));
+      partes.push(crear('span', { clase: 'precio-antes' }, pesos(antes)));
     }
     if (Number.isFinite(ahora)) {
-      partes.push(crear('iswc-heading', { level: '2', clase: 'precio-actual' }, pesos(ahora)));
+      partes.push(crear('span', { clase: 'precio-actual', 'data-contar': grande ? String(ahora) : null }, pesos(ahora)));
     }
     this.replaceChildren(...partes);
   }
+}
+
+/** Ahorro y porcentaje de descuento de una moto. */
+function ahorro(moto) {
+  if (!Number.isFinite(moto.antes)) return null;
+  const valor = moto.antes - moto.ahora;
+  return { valor, pct: Math.round((valor / moto.antes) * 100) };
+}
+
+const CATEGORIAS = { calle: 'Calle', 'doble-proposito': 'Doble propósito' };
+
+/** Enlace de WhatsApp con el mensaje armado para una moto. */
+function enlaceWhatsapp(moto) {
+  const texto = moto ? `Hola, me interesa la ${moto.nombre} que vi en la tienda Fratelli.` : 'Hola, quiero asesoría sobre las motos Fratelli.';
+  return `https://wa.me/573023135108?text=${encodeURIComponent(texto)}`;
+}
+
+/** Cinta verde de bono con destello. */
+function cinta(moto, clase = '') {
+  const bono = textoBono(moto.bono);
+  if (moto.preventa) return crear('span', { clase: `cinta cinta-preventa ${clase}` }, 'PRECIO PREVENTA');
+  return bono ? crear('span', { clase: `cinta ${clase}` }, bono) : null;
 }
 
 // Fra-moto-card: tarjeta de un producto del catálogo.
@@ -68,21 +91,50 @@ export class FraMotoCard extends HTMLElement {
       this.replaceChildren();
       return;
     }
+    const descuento = ahorro(moto);
+    const ir = () => { location.hash = `#/moto/${moto.id}`; };
+    this.classList.add('revelar');
     this.replaceChildren(
-      crear('iswc-card', { clase: 'tarjeta-moto' },
-        crear('iswc-figure', {
-          slot: 'media',
-          clase: 'foto-moto',
-          src: moto.imagenes[0],
-          alt: `Moto ${moto.nombre}`,
-          fit: 'cover',
-          variant: 'plain',
-          loading: 'lazy',
-        }),
-        crear('iswc-heading', { slot: 'header', level: '3', clase: 'moto-nombre' }, moto.nombre),
-        crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora } }),
-        crear('iswc-divider', {}),
-        crear('iswc-button', { slot: 'actions', variant: 'outlined', href: `#/moto/${moto.id}` }, 'Ver moto'),
+      crear('article', {
+        clase: 'tarjeta',
+        tabindex: '0',
+        'aria-label': `${moto.nombre}, ${pesos(moto.ahora)}`,
+        on: {
+          click: (evento) => { if (!evento.target.closest('iswc-button')) ir(); },
+          keydown: (evento) => { if (evento.key === 'Enter') ir(); },
+        },
+      },
+        crear('div', { clase: 'tarjeta-media' },
+          crear('iswc-figure', {
+            clase: 'tarjeta-foto',
+            src: moto.imagenes[0],
+            alt: `Moto ${moto.nombre}`,
+            fit: 'cover',
+            variant: 'plain',
+            loading: 'lazy',
+          }),
+          descuento ? crear('span', { clase: 'chip-descuento' }, `-${descuento.pct}%`) : null,
+          moto.preventa ? crear('span', { clase: 'chip-descuento chip-nuevo' }, 'NUEVA') : null,
+          crear('span', { clase: 'chip-categoria' }, CATEGORIAS[moto.categoria] ?? moto.categoria),
+        ),
+        crear('div', { clase: 'tarjeta-cuerpo' },
+          crear('div', { clase: 'tarjeta-meta' }, `${moto.cc} cc · ${moto.color}`),
+          crear('iswc-heading', { level: '3', clase: 'tarjeta-nombre' }, moto.nombre),
+          cinta(moto, 'cinta-mini'),
+          crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora } }),
+          descuento
+            ? crear('div', { clase: 'tarjeta-ahorro' }, crear('iswc-icon', { icon: 'mdi:tag-heart' }), `Ahorras ${pesos(descuento.valor)}`)
+            : crear('div', { clase: 'tarjeta-ahorro' }, crear('iswc-icon', { icon: moto.preventa ? 'mdi:rocket-launch' : 'mdi:file-document-check' }), moto.preventa ? 'Reserva la tuya antes que nadie' : (moto.bono?.texto ?? 'Precio especial')),
+          crear('div', { clase: 'tarjeta-acciones' },
+            crear('iswc-button', { variant: 'filled', href: `#/moto/${moto.id}`, clase: 'boton-ver' }, 'Ver moto'),
+            crear('iswc-button', {
+              variant: 'outlined',
+              clase: 'boton-rapido',
+              'aria-label': `Agregar ${moto.nombre} al carrito`,
+              on: { click: () => { agregarLinea(moto.id, 1); avisar(`${moto.nombre} agregada al carrito`); } },
+            }, crear('iswc-icon', { icon: 'mdi:cart-plus' })),
+          ),
+        ),
       ),
     );
   }
@@ -103,7 +155,7 @@ export class FraGaleria extends HTMLElement {
     const imagenes = this._datos?.imagenes ?? [];
     const nombre = this._datos?.nombre ?? 'moto';
     this.replaceChildren(
-      crear('iswc-carousel', { loop: '', clase: 'galeria' },
+      crear('iswc-carousel', { loop: '', clase: 'galeria', 'aspect-ratio': '4/3' },
         ...imagenes.map((src, indice) => crear('iswc-carousel-item', { label: `Vista ${indice + 1}` },
           crear('iswc-figure', {
             clase: 'foto-galeria',
@@ -118,7 +170,7 @@ export class FraGaleria extends HTMLElement {
   }
 }
 
-// Fra-inicio: portada con carrusel de promos y destacados.
+// Fra-inicio: hero animado, beneficios, categorías, ofertas y llamado a WhatsApp.
 export class FraInicio extends HTMLElement {
   connectedCallback() {
     this.render();
@@ -132,34 +184,116 @@ export class FraInicio extends HTMLElement {
   render() {
     const datos = this._datos;
     if (!datos) return;
-    const promos = datos.productos.filter((moto) => moto.bono);
-    const destacados = [...datos.productos]
-      .sort((a, b) => (b.bono?.valor ?? -1) - (a.bono?.valor ?? -1))
-      .slice(0, 3);
-    this.replaceChildren(
-      crear('section', { clase: 'portada' },
-        crear('iswc-heading', { level: '1', clase: 'eslogan' }, datos.eslogan ?? 'La moto que va contigo'),
-        crear('iswc-carousel', { loop: '', clase: 'carrusel-promos' },
-          ...promos.map((moto) => crear('iswc-carousel-item', { label: `Promo ${moto.nombre}` },
-            crear('div', { clase: 'lamina' },
-              crear('iswc-figure', {
-                clase: 'foto-lamina',
-                src: moto.imagenes[0],
-                alt: `Moto ${moto.nombre}`,
-                fit: 'contain',
-                variant: 'plain',
-              }),
-              crear('iswc-heading', { level: '3', clase: 'lamina-nombre' }, moto.nombre),
-              crear('iswc-badge', { color: 'success', variant: 'filled', clase: 'cinta-bono' }, textoBono(moto.bono)),
-              crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora } }),
-              crear('iswc-button', { variant: 'filled', href: `#/moto/${moto.id}` }, 'Ver promoción'),
+    const productos = datos.productos;
+    const promos = [...productos].sort((a, b) => (ahorro(b)?.valor ?? 0) - (ahorro(a)?.valor ?? 0));
+    const mayorBono = Math.max(...productos.map((m) => m.bono?.valor ?? 0));
+    const ofertas = promos.filter((m) => ahorro(m)).slice(0, 4);
+    const preventa = productos.find((m) => m.preventa);
+    const fotoCategoria = (cat) => productos.find((m) => m.categoria === cat)?.imagenes[0];
+    const movil = window.matchMedia('(max-width: 47.99em)').matches;
+
+    const slide = (moto) => {
+      const d = ahorro(moto);
+      return crear('iswc-carousel-item', { label: `Promoción ${moto.nombre}` },
+        crear('div', { clase: 'hero-slide' },
+          crear('div', { clase: 'hero-texto' },
+            crear('span', { clase: 'hero-pill' }, crear('iswc-icon', { icon: 'mdi:snowflake' }), 'Temporada navideña'),
+            crear('iswc-heading', { level: '2', clase: 'hero-nombre' }, moto.nombre),
+            crear('div', { clase: 'hero-eslogan' }, datos.eslogan),
+            cinta(moto, 'cinta-hero'),
+            crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora, grande: true } }),
+            d ? crear('div', { clase: 'hero-ahorro' }, `Ahorras ${pesos(d.valor)} · ${d.pct}% menos`) : null,
+            crear('div', { clase: 'hero-acciones' },
+              crear('iswc-button', { variant: 'filled', href: `#/moto/${moto.id}`, clase: 'boton-brillo' }, 'La quiero', crear('iswc-icon', { slot: 'end', icon: 'mdi:arrow-right' })),
+              crear('iswc-button', { variant: 'outlined', href: enlaceWhatsapp(moto), target: '_blank' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Asesoría'),
             ),
-          )),
+          ),
+          crear('div', { clase: 'hero-foto' },
+            crear('span', { clase: 'hero-halo' }),
+            crear('iswc-figure', { src: moto.imagenes[0], alt: `Moto ${moto.nombre}`, fit: 'cover', variant: 'plain', clase: 'hero-img' }),
+          ),
+        ),
+      );
+    };
+
+    const beneficio = (icono, titulo, texto) => crear('div', { clase: 'beneficio revelar' },
+      crear('span', { clase: 'beneficio-icono' }, crear('iswc-icon', { icon: icono })),
+      crear('div', {}, crear('strong', {}, titulo), crear('span', {}, texto)),
+    );
+
+    const categoria = (cat, titulo, texto) => crear('a', { clase: 'categoria revelar', href: `#/catalogo/${cat}` },
+      crear('iswc-figure', { src: fotoCategoria(cat), alt: titulo, fit: 'cover', variant: 'plain', clase: 'categoria-foto' }),
+      crear('div', { clase: 'categoria-texto' },
+        crear('iswc-heading', { level: '3', clase: 'categoria-titulo' }, titulo),
+        crear('span', {}, texto),
+        crear('span', { clase: 'categoria-ir' }, 'Ver motos', crear('iswc-icon', { icon: 'mdi:arrow-right' })),
+      ),
+    );
+
+    const avisos = [
+      `Bonos de diciembre hasta ${pesos(mayorBono)}`,
+      'Asesoría inmediata por WhatsApp 302 313 5108',
+      'XE 200 en preventa',
+      'La moto que va contigo',
+    ];
+
+    this.replaceChildren(
+      crear('div', { clase: 'marquesina', 'aria-hidden': 'true' },
+        crear('div', { clase: 'marquesina-pista' },
+          ...[...avisos, ...avisos].map((t) => crear('span', {}, crear('iswc-icon', { icon: 'mdi:star' }), t)),
         ),
       ),
-      crear('iswc-heading', { level: '2', clase: 'seccion-titulo' }, 'Destacados'),
-      crear('div', { clase: 'rejilla-motos' },
-        ...destacados.map((moto) => crear('fra-moto-card', { datos: moto })),
+      crear('section', { clase: 'hero' },
+        crear('iswc-carousel', { loop: '', autoplay: '6000', 'aspect-ratio': movil ? '3/5.6' : '16/7', 'without-controls': movil, clase: 'hero-carrusel' },
+          ...promos.map(slide),
+        ),
+      ),
+      crear('section', { clase: 'beneficios' },
+        beneficio('mdi:gift-outline', 'Bonos de temporada', `Hasta ${pesos(mayorBono)} de descuento`),
+        beneficio('mdi:whatsapp', 'Asesoría por WhatsApp', 'Te respondemos al instante'),
+        beneficio('mdi:storefront-outline', 'Recoge o recibe', 'En tienda o en tu casa'),
+        beneficio('mdi:check-circle-outline', 'Compra segura', 'Separa tu moto sin pagar en línea'),
+      ),
+      crear('section', { clase: 'bloque' },
+        crear('div', { clase: 'bloque-cabeza revelar' },
+          crear('span', { clase: 'sobretitulo' }, 'Encuentra tu estilo'),
+          crear('iswc-heading', { level: '2', clase: 'bloque-titulo' }, '¿Ciudad o aventura?'),
+        ),
+        crear('div', { clase: 'categorias' },
+          categoria('calle', 'Calle', 'Ágiles, económicas y listas para el día a día.'),
+          categoria('doble-proposito', 'Doble propósito', 'Para la ciudad, la trocha y el paseo del fin de semana.'),
+        ),
+      ),
+      crear('section', { clase: 'bloque' },
+        crear('div', { clase: 'bloque-cabeza revelar' },
+          crear('span', { clase: 'sobretitulo' }, 'Ofertas de diciembre'),
+          crear('iswc-heading', { level: '2', clase: 'bloque-titulo' }, 'El mayor ahorro del año'),
+          crear('fra-cuenta-regresiva', {}),
+        ),
+        crear('div', { clase: 'rejilla-motos' }, ...ofertas.map((moto) => crear('fra-moto-card', { datos: moto }))),
+        crear('div', { clase: 'bloque-pie' },
+          crear('iswc-button', { variant: 'outlined', href: '#/catalogo' }, 'Ver todo el catálogo', crear('iswc-icon', { slot: 'end', icon: 'mdi:arrow-right' })),
+        ),
+      ),
+      preventa ? crear('section', { clase: 'destacada revelar' },
+        crear('div', { clase: 'destacada-texto' },
+          crear('span', { clase: 'sobretitulo' }, 'Lanzamiento'),
+          crear('iswc-heading', { level: '2', clase: 'destacada-titulo' }, preventa.nombre),
+          crear('p', {}, 'Doble propósito de 200 cc con freno combinado CBS, luces DRL y tacómetro digital. Sé de los primeros en tenerla.'),
+          crear('fra-precio', { datos: { ahora: preventa.ahora, grande: true } }),
+          crear('div', { clase: 'hero-acciones' },
+            crear('iswc-button', { variant: 'filled', href: `#/moto/${preventa.id}`, clase: 'boton-brillo' }, 'Reservar en preventa'),
+          ),
+        ),
+        crear('iswc-figure', { src: preventa.imagenes[0], alt: preventa.nombre, fit: 'cover', variant: 'plain', clase: 'destacada-foto' }),
+      ) : null,
+      crear('section', { clase: 'llamado revelar' },
+        crear('iswc-heading', { level: '2', clase: 'llamado-titulo' }, '¿Tienes dudas? Un asesor te ayuda ya'),
+        crear('p', {}, 'Escríbenos o llámanos y te contamos bonos, colores disponibles y formas de pago.'),
+        crear('div', { clase: 'hero-acciones' },
+          crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(), target: '_blank', clase: 'boton-wa' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Escribir por WhatsApp'),
+          crear('iswc-button', { variant: 'outlined', href: 'tel:+573023135108' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:phone' }), '302 313 5108'),
+        ),
       ),
     );
   }
@@ -194,7 +328,7 @@ export class FraCatalogo extends HTMLElement {
     this._armado = true;
     const precios = this.rangoPrecios();
     this._filtros = {
-      categoria: 'todas',
+      categoria: this.categoriaInicial ?? 'todas',
       cc: 'todos',
       min: precios.min,
       max: precios.max,
@@ -206,7 +340,10 @@ export class FraCatalogo extends HTMLElement {
     this._contenedorMovil = crear('div', { clase: 'filtros-movil' });
     this._drawer = crear('iswc-drawer', { label: 'Filtros', clase: 'drawer-filtros' }, this._contenedorMovil);
     this.replaceChildren(
-      crear('iswc-heading', { level: '1', clase: 'seccion-titulo' }, 'Catálogo de motos'),
+      crear('div', { clase: 'bloque-cabeza' },
+        crear('span', { clase: 'sobretitulo' }, 'Bonos de diciembre'),
+        crear('iswc-heading', { level: '1', clase: 'bloque-titulo' }, 'Catálogo de motos'),
+      ),
       crear('div', { clase: 'barra-catalogo' },
         crear('iswc-button', {
           clase: 'boton-filtros',
@@ -234,9 +371,8 @@ export class FraCatalogo extends HTMLElement {
   crearPanel() {
     const precios = this.rangoPrecios();
     const categoria = crear('iswc-select', { label: 'Categoría', id: 'filtro-categoria' },
-      crear('iswc-option', { value: 'todas', selected: '' }, 'Todas'),
-      crear('iswc-option', { value: 'calle' }, 'Calle'),
-      crear('iswc-option', { value: 'doble-proposito' }, 'Doble propósito'),
+      ...[['todas', 'Todas'], ['calle', 'Calle'], ['doble-proposito', 'Doble propósito']].map(([v, t]) =>
+        crear('iswc-option', { value: v, selected: v === this._filtros.categoria }, t)),
     );
     categoria.addEventListener('iswc-change', (evento) => {
       this._filtros.categoria = evento.detail.value;
@@ -369,17 +505,22 @@ export class FraMoto extends HTMLElement {
       );
       return;
     }
-    const bono = textoBono(moto.bono);
-    const caracteristicas = moto.caracteristicas.map((caracteristica) =>
-      crear('li', { clase: 'caracteristica' },
-        crear('iswc-icon', { icon: 'mdi:check-circle-outline', clase: 'icono-caracteristica' }),
-        crear('iswc-heading', { level: '6', clase: 'texto-caracteristica' }, caracteristica),
-      ),
-    );
+    const d = ahorro(moto);
+    const icono = (texto) => {
+      const t = texto.toLowerCase();
+      if (t.includes('abs')) return 'mdi:car-brake-abs';
+      if (t.includes('cbs') || t.includes('freno')) return 'mdi:car-brake-alert';
+      if (t.includes('tacómetro')) return 'mdi:speedometer';
+      if (t.includes('diurna')) return 'mdi:car-light-dimmed';
+      if (t.includes('luces')) return 'mdi:car-light-high';
+      return 'mdi:check-decagram';
+    };
+    const relacionadas = datos.productos.filter((m) => m.id !== moto.id && m.categoria === moto.categoria).slice(0, 3);
+    const agregar = () => { agregarLinea(moto.id, 1); avisar(`${moto.nombre} agregada al carrito`); };
     this.replaceChildren(
       crear('iswc-breadcrumb', { label: 'Ruta de navegación' },
         crear('iswc-breadcrumb-item', { href: '#/' }, 'Inicio'),
-        crear('iswc-breadcrumb-item', { href: '#/catalogo' }, 'Catálogo'),
+        crear('iswc-breadcrumb-item', { href: `#/catalogo/${moto.categoria}` }, CATEGORIAS[moto.categoria]),
         crear('iswc-breadcrumb-item', { href: '' }, moto.nombre),
       ),
       crear('div', { clase: 'detalle' },
@@ -387,30 +528,44 @@ export class FraMoto extends HTMLElement {
           crear('fra-galeria', { datos: { imagenes: moto.imagenes, nombre: moto.nombre } }),
         ),
         crear('div', { clase: 'detalle-info' },
-          crear('iswc-heading', { level: '1', clase: 'moto-nombre' }, moto.nombre),
-          crear('iswc-heading', { level: '6', clase: 'moto-color' }, `Color: ${moto.color} · Cilindraje ${moto.cc} cc`),
-          bono ? crear('iswc-badge', { color: 'success', variant: 'filled', clase: 'cinta-bono' }, bono) : null,
-          crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora } }),
-          crear('iswc-heading', { level: '3', clase: 'seccion-titulo' }, 'Características'),
-          crear('ul', { clase: 'caracteristicas' }, ...caracteristicas),
-          crear('iswc-heading', { level: '3', clase: 'seccion-titulo' }, 'Términos y condiciones'),
-          crear('iswc-heading', { level: '6', clase: 'terminos' }, moto.terminos),
-          crear('div', { clase: 'acciones-moto' },
-            crear('iswc-button', {
-              variant: 'filled',
-              clase: 'boton-agregar',
-              on: {
-                click: () => {
-                  agregarLinea(moto.id, 1);
-                  avisar(`${moto.nombre} agregada al carrito`, 'success');
-                },
-              },
-            }, 'Agregar al carrito'),
-            crear('iswc-button', { variant: 'outlined', href: 'tel:+573023135108' }, 'Llamar 302 313 5108'),
-            crear('iswc-button', { variant: 'outlined', href: 'https://wa.me/573023135108' }, 'WhatsApp'),
+          crear('div', { clase: 'chips' },
+            crear('span', { clase: 'chip' }, crear('iswc-icon', { icon: 'mdi:road-variant' }), CATEGORIAS[moto.categoria]),
+            crear('span', { clase: 'chip' }, crear('iswc-icon', { icon: 'mdi:engine' }), `${moto.cc} cc`),
+            crear('span', { clase: 'chip' }, crear('iswc-icon', { icon: 'mdi:palette' }), moto.color),
           ),
+          crear('iswc-heading', { level: '1', clase: 'detalle-nombre' }, moto.nombre),
+          crear('div', { clase: 'hero-eslogan' }, datos.eslogan),
+          crear('div', { clase: 'caja-precio' },
+            cinta(moto, 'cinta-hero'),
+            crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora, grande: true } }),
+            d ? crear('div', { clase: 'hero-ahorro' }, crear('iswc-icon', { icon: 'mdi:tag-heart' }), `Ahorras ${pesos(d.valor)} (${d.pct}% menos)`) : null,
+            moto.bono ? crear('div', { clase: 'caja-vence' }, crear('iswc-icon', { icon: 'mdi:timer-sand' }), 'El bono termina en', crear('fra-cuenta-regresiva', { compacta: '' })) : null,
+            crear('div', { clase: 'acciones-moto' },
+              crear('iswc-button', { variant: 'filled', clase: 'boton-agregar boton-brillo', on: { click: agregar } }, crear('iswc-icon', { slot: 'start', icon: 'mdi:cart-plus' }), 'Agregar al carrito'),
+              crear('iswc-button', { variant: 'outlined', clase: 'boton-comprar', on: { click: () => { agregar(); location.hash = '#/checkout'; } } }, 'Comprar ahora'),
+            ),
+            crear('div', { clase: 'acciones-contacto' },
+              crear('iswc-button', { variant: 'text', href: enlaceWhatsapp(moto), target: '_blank', clase: 'boton-wa-texto' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Preguntar por WhatsApp'),
+              crear('iswc-button', { variant: 'text', href: 'tel:+573023135108' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:phone' }), 'Llamar 302 313 5108'),
+            ),
+          ),
+          crear('iswc-heading', { level: '3', clase: 'sub-titulo' }, 'Lo que trae'),
+          crear('div', { clase: 'caracteristicas' },
+            ...moto.caracteristicas.map((c) => crear('div', { clase: `caracteristica ${c.startsWith('Sin') ? 'no' : ''}` },
+              crear('span', { clase: 'beneficio-icono' }, crear('iswc-icon', { icon: icono(c) })),
+              crear('span', {}, c),
+            )),
+          ),
+          crear('iswc-details', { summary: 'Términos y condiciones', appearance: 'outlined', clase: 'terminos' }, moto.terminos),
         ),
       ),
+      relacionadas.length ? crear('section', { clase: 'bloque' },
+        crear('div', { clase: 'bloque-cabeza' },
+          crear('span', { clase: 'sobretitulo' }, 'También te puede gustar'),
+          crear('iswc-heading', { level: '2', clase: 'bloque-titulo' }, `Más motos de ${CATEGORIAS[moto.categoria].toLowerCase()}`),
+        ),
+        crear('div', { clase: 'rejilla-motos' }, ...relacionadas.map((m) => crear('fra-moto-card', { datos: m }))),
+      ) : null,
     );
   }
 }
@@ -450,7 +605,8 @@ export class FraCarrito extends HTMLElement {
         label: 'Cantidad',
         min: '1',
         max: '10',
-        prop: { value: String(linea.cantidad) },
+        value: String(linea.cantidad),
+        density: 'compact',
         on: {
           'iswc-change': (evento) => cambiarCantidad(moto.id, Number(evento.detail.value)),
         },
@@ -475,18 +631,31 @@ export class FraCarrito extends HTMLElement {
         }, 'Quitar'),
       );
     });
-    const total = lineas.reduce((suma, linea) => {
+    let total = 0;
+    let lista = 0;
+    for (const linea of lineas) {
       const moto = buscarProducto(datos, linea.id);
-      return suma + (moto ? moto.ahora * linea.cantidad : 0);
-    }, 0);
+      if (!moto) continue;
+      total += moto.ahora * linea.cantidad;
+      lista += (moto.antes ?? moto.ahora) * linea.cantidad;
+    }
+    const fila = (rotulo, valor, clase = '') => crear('div', { clase: `resumen-fila ${clase}` }, crear('span', {}, rotulo), crear('span', {}, valor));
     this.replaceChildren(
-      crear('iswc-heading', { level: '1', clase: 'seccion-titulo' }, 'Carrito'),
-      crear('div', { clase: 'lineas-carrito' }, ...filas.filter(Boolean)),
-      crear('div', { clase: 'total-carrito' },
-        crear('iswc-heading', { level: '3', clase: 'total-rotulo' }, 'Total'),
-        crear('iswc-heading', { level: '2', clase: 'precio-actual', id: 'total-carrito' }, pesos(total)),
+      crear('div', { clase: 'bloque-cabeza' },
+        crear('span', { clase: 'sobretitulo' }, 'Tu pedido'),
+        crear('iswc-heading', { level: '1', clase: 'bloque-titulo' }, 'Carrito'),
       ),
-      crear('iswc-button', { variant: 'filled', href: '#/checkout' }, 'Ir al checkout'),
+      crear('div', { clase: 'carrito-rejilla' },
+        crear('div', { clase: 'lineas-carrito' }, ...filas.filter(Boolean)),
+        crear('aside', { clase: 'caja-precio resumen' },
+          crear('iswc-heading', { level: '3', clase: 'sub-titulo' }, 'Resumen'),
+          fila('Precio de lista', pesos(lista)),
+          lista > total ? fila('Bonos de diciembre', `− ${pesos(lista - total)}`, 'resumen-ahorro') : null,
+          fila('Total', pesos(total), 'resumen-total'),
+          crear('iswc-button', { variant: 'filled', href: '#/checkout', clase: 'boton-brillo boton-pleno' }, 'Continuar al checkout', crear('iswc-icon', { slot: 'end', icon: 'mdi:arrow-right' })),
+          crear('div', { clase: 'resumen-nota' }, crear('iswc-icon', { icon: 'mdi:check-circle-outline' }), 'No se cobra nada en línea: separas tu moto y un asesor te contacta.'),
+        ),
+      ),
     );
   }
 }

@@ -1,9 +1,11 @@
 // Arranque y ruteo de la tienda (rutas por hash, relativas y sin barra inicial).
 
 import { obtenerDatos } from './datos.js';
+import { iniciarEfectos, rebotar } from './efectos.js';
 import { alCambiarCarrito, cargarCarrito, totalLineas } from './carrito.js';
 
 const TAGS = [
+  'iswc-details',
   'iswc-app-shell',
   'iswc-button',
   'iswc-card',
@@ -42,13 +44,20 @@ function partesRuta() {
 /** Refresca el contador del carrito del encabezado. */
 function refrescarContador() {
   const contador = document.getElementById('contador-carrito');
-  if (contador) contador.textContent = String(totalLineas());
+  if (!contador) return;
+  const nuevo = String(totalLineas());
+  if (contador.textContent !== nuevo) rebotar(contador.closest('iswc-button'));
+  contador.textContent = nuevo;
 }
 
 /** Construye el nodo de la vista que corresponde a la ruta. */
 function nodoVista(partes) {
   if (!partes.length) return document.createElement('fra-inicio');
-  if (partes[0] === 'catalogo') return document.createElement('fra-catalogo');
+  if (partes[0] === 'catalogo') {
+    const nodo = document.createElement('fra-catalogo');
+    if (partes[1]) nodo.categoriaInicial = partes[1];
+    return nodo;
+  }
   if (partes[0] === 'moto') {
     const nodo = document.createElement('fra-moto');
     nodo.idMoto = partes[1] ?? '';
@@ -89,6 +98,7 @@ async function arrancar() {
   const loader = globalThis.iswcLoader;
   await loader.load(...TAGS);
   await import('./componentes.js');
+  iniciarEfectos(document.getElementById('vista'));
   cargarCarrito();
   alCambiarCarrito(refrescarContador);
   refrescarContador();

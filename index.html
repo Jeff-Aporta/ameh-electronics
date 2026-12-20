@@ -27,7 +27,9 @@
     <script type="module" src="js/app.js"></script>
   </head>
   <body>
+    <fra-nieve class="nieve"></fra-nieve>
     <iswc-app-shell id="shell" brand="Fratelli Motos" brand-href="#/" toast="bottom-end">
+      <span slot="brand" class="marca"><span class="marca-chevron"></span><span class="marca-nombre">FRATELLI</span><span class="marca-sub">MOTOS</span></span>
       <iswc-button slot="nav" variant="text" href="#/">Inicio</iswc-button>
       <iswc-button slot="nav" variant="text" href="#/catalogo">Catálogo</iswc-button>
       <iswc-button slot="nav" variant="text" href="#/carrito">Carrito</iswc-button>
@@ -37,34 +39,45 @@
         <iswc-icon slot="start" icon="mdi:phone-outline"></iswc-icon>
         302 313 5108
       </iswc-button>
-      <iswc-button slot="actions" variant="text" href="https://wa.me/573023135108">
-        <iswc-icon slot="start" icon="mdi:message-text"></iswc-icon>
+      <iswc-button slot="actions" variant="text" href="https://wa.me/573023135108" target="_blank" class="accion-wa">
+        <iswc-icon slot="start" icon="mdi:whatsapp"></iswc-icon>
         WhatsApp
       </iswc-button>
-      <iswc-button slot="actions" variant="text" href="#/carrito">
-        <iswc-badge slot="start" id="contador-carrito" color="brand" variant="filled">0</iswc-badge>
-        Carrito
+      <iswc-button slot="actions" variant="filled" href="#/carrito" class="accion-carrito">
+        <iswc-icon slot="start" icon="mdi:cart-outline"></iswc-icon>
+        <iswc-badge slot="end" id="contador-carrito" color="danger" variant="filled">0</iswc-badge>
+        <span class="txt-carrito">Carrito</span>
       </iswc-button>
       <div id="vista" class="vista" role="main"></div>
       <div slot="footer" class="pie">
-        <iswc-divider></iswc-divider>
-        <div class="pie-fila">
-          <div class="pie-datos">
-            <iswc-heading level="3" class="pie-titulo">Fratelli Motos</iswc-heading>
-            <div class="pie-nav">
-              <iswc-button variant="text" href="#/">Inicio</iswc-button>
-              <iswc-button variant="text" href="#/catalogo">Catálogo</iswc-button>
-              <iswc-button variant="text" href="#/contacto">Contacto</iswc-button>
+        <div class="pie-rejilla">
+          <div class="pie-col">
+            <span class="marca marca-pie"><span class="marca-chevron"></span><span class="marca-nombre">FRATELLI</span><span class="marca-sub">MOTOS</span></span>
+            <p class="pie-eslogan">La moto que va contigo.</p>
+            <div class="pie-modo">
+              <iswc-palette-selector scope="root" aria-label="Paleta de color"></iswc-palette-selector>
+              <iswc-theme-toggle scope="root" dark></iswc-theme-toggle>
             </div>
-            <iswc-button variant="text" href="tel:+573023135108">Teléfono 302 313 5108</iswc-button>
-            <iswc-button variant="text" href="https://wa.me/573023135108">WhatsApp 302 313 5108</iswc-button>
           </div>
-          <div class="pie-modo">
-            <iswc-palette-selector scope="root" aria-label="Paleta de color"></iswc-palette-selector>
-            <iswc-theme-toggle scope="root" dark></iswc-theme-toggle>
+          <div class="pie-col">
+            <strong class="pie-titulo">Tienda</strong>
+            <iswc-button variant="text" href="#/">Inicio</iswc-button>
+            <iswc-button variant="text" href="#/catalogo/calle">Motos de calle</iswc-button>
+            <iswc-button variant="text" href="#/catalogo/doble-proposito">Doble propósito</iswc-button>
+            <iswc-button variant="text" href="#/carrito">Carrito</iswc-button>
+          </div>
+          <div class="pie-col">
+            <strong class="pie-titulo">Contacto</strong>
+            <iswc-button variant="text" href="tel:+573023135108"><iswc-icon slot="start" icon="mdi:phone"></iswc-icon>302 313 5108</iswc-button>
+            <iswc-button variant="text" href="https://wa.me/573023135108" target="_blank"><iswc-icon slot="start" icon="mdi:whatsapp"></iswc-icon>WhatsApp</iswc-button>
+            <iswc-button variant="text" href="#/contacto"><iswc-icon slot="start" icon="mdi:email-outline"></iswc-icon>Escríbenos</iswc-button>
           </div>
         </div>
+        <p class="pie-legal">Tienda de demostración. Precios en pesos colombianos (PSVP), no incluyen gastos de trámites. Bonos vigentes del 1 al 31 de diciembre. No se realizan pagos en línea.</p>
       </div>
     </iswc-app-shell>
+    <iswc-button class="wa-flotante" variant="filled" href="https://wa.me/573023135108?text=Hola%2C%20quiero%20asesor%C3%ADa%20sobre%20las%20motos%20Fratelli." target="_blank" aria-label="Escribir por WhatsApp">
+      <iswc-icon icon="mdi:whatsapp"></iswc-icon>
+    </iswc-button>
   </body>
 </html>
