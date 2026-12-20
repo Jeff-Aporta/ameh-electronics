@@ -67,7 +67,7 @@ body::before {
    blanco o negro según la luminosidad. Así el contraste no depende del tema ni de panda. */
 #shell > [slot],
 body,
-:is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
+:is(iswc-carousel, .galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
     .linea-carrito, .resumen, .cuenta-celda, .categoria, fra-checkout, fra-contacto) {
   --fra-sup-texto: oklch(from var(--fra-sup-bg) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
   --iswc-text: var(--fra-sup-texto);
@@ -85,12 +85,16 @@ body,
 body { --fra-sup-bg: var(--iswc-bg-page); }
 #shell > [slot] { --fra-sup-bg: var(--fra-barra-bg); }
 #shell > [slot='footer'] { --fra-sup-bg: var(--iswc-bg-page); }
-:is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
+:is(iswc-carousel, .galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
     .linea-carrito, .resumen, .cuenta-celda, fra-checkout, fra-contacto) {
   --fra-sup-bg: var(--fra-papel);
   --iswc-bg: var(--iswc-paper-bg);
   --iswc-bg-elev: var(--iswc-paper-bg-elev);
+  --iswc-bg-soft: var(--iswc-paper-bg-soft);
+  --iswc-border: var(--iswc-paper-border);
+  --iswc-border-soft: var(--iswc-paper-border-soft);
   --iswc-control-bg: var(--iswc-paper-control-bg);
+  --iswc-control-bg-hover: var(--iswc-paper-control-bg-hover);
   --iswc-control-border: var(--iswc-paper-control-border);
 }
 /* Las categorías llevan foto oscura con velo: texto claro siempre. */
@@ -637,3 +641,6 @@ fra-checkout, fra-contacto { display: block; padding: 1.4em; border-radius: var(
 
 [data-theme='light'] { --fra-sombra: 0 0.8em 2.4em -1em color-mix(in srgb, var(--iswc-color-brand) 30%, rgba(0, 0, 0, 0.25)); }
 [data-theme='light'] .marquesina { color: var(--iswc-text-page); }
+
+/* Carrusel: su base y sus flechas van en papel, como las tarjetas. */
+iswc-carousel::part(base) { background: var(--fra-papel); border-color: var(--fra-velo-borde); }
