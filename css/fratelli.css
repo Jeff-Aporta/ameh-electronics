@@ -61,9 +61,43 @@ body::before {
 .nieve { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
 .nieve canvas { width: 100%; height: 100%; display: block; }
 
-#shell { position: relative; z-index: 2; background: transparent; }
+#shell { position: relative; z-index: 2; background: transparent; --fra-barra-bg: var(--fra-papel); }
+
+/* bg2font (fórmula oklch del kit, _mixins.scss): cada superficie elige su texto a partir de SU fondo,
+   blanco o negro según la luminosidad. Así el contraste no depende del tema ni de panda. */
+#shell > [slot],
+body,
+:is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
+    .linea-carrito, .resumen, .cuenta-celda, .categoria, fra-checkout, fra-contacto) {
+  --fra-sup-texto: oklch(from var(--fra-sup-bg) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --iswc-text: var(--fra-sup-texto);
+  --iswc-text-soft: color-mix(in oklab, var(--fra-sup-texto) 72%, var(--fra-sup-bg));
+  --iswc-text-dim: color-mix(in oklab, var(--fra-sup-texto) 55%, var(--fra-sup-bg));
+  --iswc-text-page: var(--fra-sup-texto);
+  --iswc-text-page-soft: color-mix(in oklab, var(--fra-sup-texto) 72%, var(--fra-sup-bg));
+  --iswc-text-page-dim: color-mix(in oklab, var(--fra-sup-texto) 55%, var(--fra-sup-bg));
+  --iswc-paper-text: var(--fra-sup-texto);
+  --iswc-paper-text-soft: color-mix(in oklab, var(--fra-sup-texto) 72%, var(--fra-sup-bg));
+  --iswc-control-text: var(--fra-sup-texto);
+  --iswc-brand-text: color-mix(in oklab, var(--iswc-color-brand) 55%, var(--fra-sup-texto));
+  color: var(--fra-sup-texto);
+}
+body { --fra-sup-bg: var(--iswc-bg-page); }
+#shell > [slot] { --fra-sup-bg: var(--fra-barra-bg); }
+#shell > [slot='footer'] { --fra-sup-bg: var(--iswc-bg-page); }
+:is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
+    .linea-carrito, .resumen, .cuenta-celda, fra-checkout, fra-contacto) {
+  --fra-sup-bg: var(--fra-papel);
+  --iswc-bg: var(--iswc-paper-bg);
+  --iswc-bg-elev: var(--iswc-paper-bg-elev);
+  --iswc-control-bg: var(--iswc-paper-control-bg);
+  --iswc-control-border: var(--iswc-paper-control-border);
+}
+/* Las categorías llevan foto oscura con velo: texto claro siempre. */
+.categoria { --fra-sup-bg: #0a1a14; }
+
 #shell::part(bar) {
-  background: color-mix(in srgb, var(--fra-papel) 82%, transparent);
+  background: color-mix(in srgb, var(--fra-barra-bg) 88%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid color-mix(in srgb, var(--fra-verde-vivo) 18%, transparent);
 }
@@ -592,29 +626,6 @@ html:not([data-listo]) body::after {
 }
 @keyframes cargaMarca { to { background-position: -200% 0; } }
 
-/* Panda: solo se invierte el fondo de la página; tarjetas, paneles, controles y textos siguen el tema. */
-[data-panda] :is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros, .linea-carrito, .resumen, .cuenta-celda, fra-checkout, fra-contacto, iswc-drawer),
-[data-panda] #shell::part(bar),
-[data-panda] #shell > [slot='nav'],
-[data-panda] #shell > [slot='actions'],
-[data-panda] #shell > [slot='brand'] {
-  --iswc-bg: var(--iswc-paper-bg);
-  --iswc-bg-soft: var(--iswc-paper-bg-soft);
-  --iswc-bg-elev: var(--iswc-paper-bg-elev);
-  --iswc-border: var(--iswc-paper-border);
-  --iswc-border-soft: var(--iswc-paper-border-soft);
-  --iswc-text: var(--iswc-paper-text);
-  --iswc-text-soft: var(--iswc-paper-text-soft);
-  --iswc-text-dim: var(--iswc-paper-text-dim);
-  --iswc-control-bg: var(--iswc-paper-control-bg);
-  --iswc-control-bg-hover: var(--iswc-paper-control-bg-hover);
-  --iswc-control-bg-active: var(--iswc-paper-control-bg-active);
-  --iswc-control-border: var(--iswc-paper-control-border);
-  --iswc-control-text: var(--iswc-paper-control-text);
-  color: var(--iswc-paper-text);
-}
-[data-theme='dark'][data-panda] :is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros, .linea-carrito, .resumen, fra-checkout, fra-contacto) { color-scheme: dark; }
-[data-theme='light'][data-panda] :is(.galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros, .linea-carrito, .resumen, fra-checkout, fra-contacto) { color-scheme: light; }
 fra-checkout, fra-contacto { display: block; padding: 1.4em; border-radius: var(--fra-radio); background: var(--fra-papel); border: 1px solid var(--fra-velo-borde); }
 
 [data-carrito='no'] .solo-carrito { display: none !important; }
@@ -624,14 +635,5 @@ fra-checkout, fra-contacto { display: block; padding: 1.4em; border-radius: var(
 .caja-nota { display: flex; gap: 0.5em; align-items: flex-start; font-size: 0.82em; color: var(--iswc-text-soft); }
 .boton-wa-icono { color: #1fae55; }
 
-[data-theme='light']:not([data-panda]) { --fra-sombra: 0 0.8em 2.4em -1em color-mix(in srgb, var(--iswc-color-brand) 30%, rgba(0, 0, 0, 0.25)); }
+[data-theme='light'] { --fra-sombra: 0 0.8em 2.4em -1em color-mix(in srgb, var(--iswc-color-brand) 30%, rgba(0, 0, 0, 0.25)); }
 [data-theme='light'] .marquesina { color: var(--iswc-text-page); }
-[data-panda] :is(.hero-slide, .destacada, .categoria) { color-scheme: normal; }
-[data-theme='dark'][data-panda] :is(#shell > [slot], .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros, .linea-carrito, .resumen, fra-checkout, fra-contacto) {
-  --iswc-brand-text: hsl(from var(--iswc-color-brand) h s 76%);
-  --iswc-brand-soft: rgb(from var(--iswc-accent) r g b / 18%);
-}
-[data-theme='light'][data-panda] :is(#shell > [slot], .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros, .linea-carrito, .resumen, fra-checkout, fra-contacto) {
-  --iswc-brand-text: color-mix(in srgb, var(--iswc-color-brand) 45%, black);
-  --iswc-brand-soft: var(--iswc-color-brand-paler);
-}
