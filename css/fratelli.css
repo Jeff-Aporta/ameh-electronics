@@ -385,7 +385,7 @@ iswc-heading {
 fra-checkout.confirmado { display: flex; flex-direction: column; align-items: flex-start; gap: 1em; }
 
 /* Móvil: el header solo deja teléfono, WhatsApp y carrito; la navegación pasa al pie. */
-@media (max-width: 47.99em) {
+@media (max-width: 69.99em) {
   #shell > [slot='nav'],
   #shell > iswc-theme-toggle[slot='actions'] { display: none; }
   #shell > [slot='actions'] { font-size: 0.75em; }

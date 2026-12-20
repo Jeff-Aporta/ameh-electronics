@@ -10,7 +10,7 @@ let cache = null;
 export async function obtenerDatos() {
   if (cache) return cache;
   const url = new URL('data/productos.json', document.baseURI);
-  const respuesta = await fetch(url);
+  const respuesta = await fetch(url, { cache: 'no-cache' });
   if (!respuesta.ok) throw new Error(`No se pudo cargar ${url.pathname}`);
   cache = await respuesta.json();
   return cache;
