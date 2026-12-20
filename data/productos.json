@@ -1,4 +1,7 @@
 {
+ "tienda": {
+  "carrito": false
+ },
  "contacto": {
   "telefono": "3023135108",
   "tel": "tel:+573023135108",

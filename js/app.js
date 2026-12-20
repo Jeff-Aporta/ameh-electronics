@@ -79,6 +79,11 @@ async function pintar() {
   if (!vista) return;
   try {
     const datos = await obtenerDatos();
+    document.documentElement.dataset.carrito = datos.tienda?.carrito === false ? 'no' : 'si';
+    if (document.documentElement.dataset.carrito === 'no' && ['carrito', 'checkout'].includes(partesRuta()[0])) {
+      location.replace('#/');
+      return;
+    }
     const nodo = nodoVista(partesRuta());
     if ('datos' in nodo) nodo.datos = datos;
     vista.replaceChildren(nodo);

@@ -1,0 +1,31 @@
+{
+ "schema": "iswc-plugin/v1",
+ "app": "fratelli",
+ "repo": "Jeff-Aporta/fratelli-motos-shop",
+ "prefijo": "fra-",
+ "titulo": "Fratelli Motos",
+ "version": "1.0.0",
+ "tags": {},
+ "paletas": [
+  {
+   "nombre": "fratelli",
+   "ruta": "palettes/fratelli.json"
+  },
+  {
+   "nombre": "fratelli-vivo",
+   "ruta": "palettes/fratelli-vivo.json"
+  },
+  {
+   "nombre": "fratelli-bosque",
+   "ruta": "palettes/fratelli-bosque.json"
+  },
+  {
+   "nombre": "fratelli-menta",
+   "ruta": "palettes/fratelli-menta.json"
+  },
+  {
+   "nombre": "fratelli-noche",
+   "ruta": "palettes/fratelli-noche.json"
+  }
+ ]
+}

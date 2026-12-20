@@ -52,6 +52,9 @@ export class FraPrecio extends HTMLElement {
   }
 }
 
+/** ¿Está activo el carrito? Se apaga desde data/productos.json → tienda.carrito. */
+const conCarrito = () => document.documentElement.dataset.carrito === 'si';
+
 /** Ahorro y porcentaje de descuento de una moto. */
 function ahorro(moto) {
   if (!Number.isFinite(moto.antes)) return null;
@@ -127,12 +130,18 @@ export class FraMotoCard extends HTMLElement {
             : crear('div', { clase: 'tarjeta-ahorro' }, crear('iswc-icon', { icon: moto.preventa ? 'mdi:rocket-launch' : 'mdi:file-document-check' }), moto.preventa ? 'Reserva la tuya antes que nadie' : (moto.bono?.texto ?? 'Precio especial')),
           crear('div', { clase: 'tarjeta-acciones' },
             crear('iswc-button', { variant: 'filled', href: `#/moto/${moto.id}`, clase: 'boton-ver' }, 'Ver moto'),
-            crear('iswc-button', {
+            conCarrito() ? crear('iswc-button', {
               variant: 'outlined',
               clase: 'boton-rapido',
               'aria-label': `Agregar ${moto.nombre} al carrito`,
               on: { click: () => { agregarLinea(moto.id, 1); avisar(`${moto.nombre} agregada al carrito`); } },
-            }, crear('iswc-icon', { icon: 'mdi:cart-plus' })),
+            }, crear('iswc-icon', { icon: 'mdi:cart-plus' })) : crear('iswc-button', {
+              variant: 'outlined',
+              clase: 'boton-rapido boton-wa-icono',
+              href: enlaceWhatsapp(moto),
+              target: '_blank',
+              'aria-label': `Preguntar por ${moto.nombre} en WhatsApp`,
+            }, crear('iswc-icon', { icon: 'mdi:whatsapp' })),
           ),
         ),
       ),
@@ -232,7 +241,7 @@ export class FraInicio extends HTMLElement {
 
     const avisos = [
       `Bonos de diciembre hasta ${pesos(mayorBono)}`,
-      'Asesoría inmediata por WhatsApp 302 313 5108',
+      'Escríbenos por WhatsApp al 302 313 5108',
       'XE 200 en preventa',
       'La moto que va contigo',
     ];
@@ -289,10 +298,9 @@ export class FraInicio extends HTMLElement {
       ) : null,
       crear('section', { clase: 'llamado revelar' },
         crear('iswc-heading', { level: '2', clase: 'llamado-titulo' }, '¿Tienes dudas? Un asesor te ayuda ya'),
-        crear('p', {}, 'Escríbenos o llámanos y te contamos bonos, colores disponibles y formas de pago.'),
+        crear('p', {}, 'Escríbenos por WhatsApp y te contamos bonos, colores disponibles y formas de pago.'),
         crear('div', { clase: 'hero-acciones' },
-          crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(), target: '_blank', clase: 'boton-wa' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Escribir por WhatsApp'),
-          crear('iswc-button', { variant: 'outlined', href: 'tel:+573023135108' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:phone' }), '302 313 5108'),
+          crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(), target: '_blank', clase: 'boton-wa' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Escribir al 302 313 5108'),
         ),
       ),
     );
@@ -540,14 +548,14 @@ export class FraMoto extends HTMLElement {
             crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora, grande: true } }),
             d ? crear('div', { clase: 'hero-ahorro' }, crear('iswc-icon', { icon: 'mdi:tag-heart' }), `Ahorras ${pesos(d.valor)} (${d.pct}% menos)`) : null,
             moto.bono ? crear('div', { clase: 'caja-vence' }, crear('iswc-icon', { icon: 'mdi:timer-sand' }), 'El bono termina en', crear('fra-cuenta-regresiva', { compacta: '' })) : null,
-            crear('div', { clase: 'acciones-moto' },
+            conCarrito() ? crear('div', { clase: 'acciones-moto' },
               crear('iswc-button', { variant: 'filled', clase: 'boton-agregar boton-brillo', on: { click: agregar } }, crear('iswc-icon', { slot: 'start', icon: 'mdi:cart-plus' }), 'Agregar al carrito'),
               crear('iswc-button', { variant: 'outlined', clase: 'boton-comprar', on: { click: () => { agregar(); location.hash = '#/checkout'; } } }, 'Comprar ahora'),
+            ) : null,
+            crear('div', { clase: 'acciones-moto acciones-wa' },
+              crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(moto), target: '_blank', clase: 'boton-wa boton-brillo' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), `¡La quiero! Escribir al 302 313 5108`),
             ),
-            crear('div', { clase: 'acciones-contacto' },
-              crear('iswc-button', { variant: 'text', href: enlaceWhatsapp(moto), target: '_blank', clase: 'boton-wa-texto' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Preguntar por WhatsApp'),
-              crear('iswc-button', { variant: 'text', href: 'tel:+573023135108' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:phone' }), 'Llamar 302 313 5108'),
-            ),
+            crear('div', { clase: 'caja-nota' }, crear('iswc-icon', { icon: 'mdi:check-circle-outline' }), 'Un asesor te confirma colores, disponibilidad y formas de pago.'),
           ),
           crear('iswc-heading', { level: '3', clase: 'sub-titulo' }, 'Lo que trae'),
           crear('div', { clase: 'caracteristicas' },
@@ -827,8 +835,6 @@ export class FraContacto extends HTMLElement {
       crear('div', { clase: 'contacto' },
         crear('div', { clase: 'contacto-datos' },
           crear('iswc-heading', { level: '3', clase: 'seccion-titulo' }, 'Habla con nosotros'),
-          crear('iswc-button', { variant: 'outlined', href: contacto.tel ?? 'tel:+573023135108' },
-            crear('iswc-icon', { slot: 'start', icon: 'mdi:phone-outline' }), `Teléfono ${contacto.telefono ?? '302 313 5108'}`),
           crear('iswc-button', { variant: 'outlined', href: contacto.whatsapp ?? 'https://wa.me/573023135108' },
             crear('iswc-icon', { slot: 'start', icon: 'mdi:message-text' }), 'WhatsApp'),
         ),
