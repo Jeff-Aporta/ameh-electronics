@@ -9,20 +9,22 @@
 }
 
 :root {
+  /* bg2font: blanco o negro según el fondo. El umbral sube con el croma (un color saturado se
+     percibe más oscuro que su L) y round() evita el gris intermedio cuando L cae justo en el corte. */
   /* Todo color sale de la paleta activa: la marca, el contraste y los semánticos del kit,
      con variaciones oklch (luz, croma, giro de tono, alpha). Nada quemado. */
   --fra-marca: var(--iswc-color-brand);
   --fra-marca-vivo: oklch(from var(--fra-marca) calc(l + 0.12) calc(c * 1.1) h);
-  --fra-marca-luz: oklch(from var(--fra-marca) calc(l + 0.08) c calc(h - 4));
+  --fra-marca-luz: oklch(from var(--fra-marca) calc(l + 0.04) c calc(h - 4));
   --fra-marca-sombra: oklch(from var(--fra-marca) calc(l - 0.12) c calc(h + 4));
-  --fra-sobre-marca: oklch(from var(--fra-marca) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-sobre-marca: oklch(from var(--fra-marca) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   --fra-acento: var(--iswc-color-contrast, oklch(from var(--fra-marca) l c calc(h + 150)));
   --fra-acento-luz: oklch(from var(--fra-acento) calc(l + 0.08) c calc(h + 8));
-  --fra-sobre-acento: oklch(from var(--fra-acento) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-sobre-acento: oklch(from var(--fra-acento) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   --fra-rojo: var(--iswc-color-danger);
-  --fra-sobre-rojo: oklch(from var(--fra-rojo) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-sobre-rojo: oklch(from var(--fra-rojo) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   --fra-hondo: oklch(from var(--fra-marca) 0.17 calc(c * 0.35) h);
-  --fra-sobre-hondo: oklch(from var(--fra-hondo) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-sobre-hondo: oklch(from var(--fra-hondo) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   --fra-luz: oklch(from var(--fra-marca) 0.99 calc(c * 0.08) h);
   --fra-sombra-color: oklch(from var(--fra-marca) 0.12 calc(c * 0.3) h);
   --fra-papel: var(--iswc-paper-bg);
@@ -72,7 +74,7 @@ body::before {
 
 .nieve {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  --fra-nieve-base: oklch(from var(--iswc-bg-page) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-nieve-base: oklch(from var(--iswc-bg-page) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   color: color-mix(in oklch, var(--fra-marca) 18%, var(--fra-nieve-base));
 }
 .nieve canvas { width: 100%; height: 100%; display: block; }
@@ -85,7 +87,7 @@ body::before {
 body,
 :is(iswc-carousel, .galeria, .hero-slide, .destacada, .tarjeta, .beneficio, .caja-precio, .llamado, .panel-filtros,
     .linea-carrito, .resumen, .cuenta-celda, .categoria, fra-checkout, fra-contacto) {
-  --fra-sup-texto: oklch(from var(--fra-sup-bg) clamp(0, calc((var(--iswc-bg2font-umbral, 0.65) - l) * 1000), 1) 0 0);
+  --fra-sup-texto: oklch(from var(--fra-sup-bg) clamp(0, round(calc((var(--iswc-bg2font-umbral, 0.65) + c * 0.5 - l) * 1000), 1), 1) 0 0);
   --iswc-text: var(--fra-sup-texto);
   --iswc-text-soft: color-mix(in oklab, var(--fra-sup-texto) 72%, var(--fra-sup-bg));
   --iswc-text-dim: color-mix(in oklab, var(--fra-sup-texto) 55%, var(--fra-sup-bg));
