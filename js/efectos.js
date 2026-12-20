@@ -31,15 +31,19 @@ class FraNieve extends HTMLElement {
     addEventListener('resize', medir);
     const paso = () => {
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+      // El color de la nieve sale de la paleta (CSS: --fra-nieve), así cambia con tema, panda y paleta.
+      const tono = getComputedStyle(this).color;
       for (const c of copos) {
         c.y += c.v;
         c.o += 0.01;
         c.x += Math.sin(c.o) * 0.35 * devicePixelRatio;
         if (c.y > lienzo.height + 5) { c.y = -5; c.x = Math.random() * lienzo.width; }
         ctx.beginPath();
-        ctx.fillStyle = `rgba(255,255,255,${c.a})`;
+        ctx.fillStyle = tono;
+        ctx.globalAlpha = c.a;
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.globalAlpha = 1;
       }
       this._cuadro = requestAnimationFrame(paso);
     };
