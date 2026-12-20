@@ -104,8 +104,10 @@ async function arrancar() {
   refrescarContador();
   window.addEventListener('hashchange', pintar);
   await pintar();
+  document.documentElement.setAttribute('data-listo', '');
 }
 
 arrancar().catch((error) => {
+  document.documentElement.setAttribute('data-listo', '');
   console.error(error);
 });

@@ -614,3 +614,18 @@ fra-checkout.confirmado { display: flex; flex-direction: column; align-items: fl
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revelar { opacity: 1; transform: none; }
 }
+
+/* Pantalla de carga mientras llega el kit */
+html:not([data-listo]) #shell, html:not([data-listo]) .wa-flotante { opacity: 0; }
+#shell { transition: opacity 0.5s ease; }
+html:not([data-listo]) body::after {
+  content: 'FRATELLI';
+  position: fixed; inset: 0; z-index: 99; display: grid; place-items: center;
+  font-family: 'Saira Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 3em; letter-spacing: 0.05em;
+  color: transparent;
+  background: linear-gradient(100deg, rgba(255,255,255,0.25) 40%, #fff 50%, rgba(255,255,255,0.25) 60%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: cargaMarca 1.4s linear infinite;
+}
+@keyframes cargaMarca { to { background-position: -200% 0; } }
