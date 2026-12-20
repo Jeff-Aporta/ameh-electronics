@@ -1,11 +1,176 @@
-{"contacto":{"telefono":"3023135108","tel":"tel:+573023135108","whatsapp":"https://wa.me/573023135108"},
-"eslogan":"La moto que va contigo",
-"productos":[
-{"id":"ftr-100","nombre":"FTR 100","categoria":"calle","cc":100,"color":"Azul","antes":4590000,"ahora":3690000,"bono":{"modelo":2025,"valor":900000},"caracteristicas":["Sistema de encendido automático de luces","Luces de circulación diurna (DRL)","Tacómetro digital"],"imagenes":["img/placeholder-calle.svg"],"terminos":"Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites. Bonos no transferibles ni canjeables por dinero."},
-{"id":"ftr-125","nombre":"FTR 125","categoria":"calle","cc":125,"color":"Roja","antes":4590000,"ahora":4290000,"bono":{"modelo":2026,"valor":300000},"caracteristicas":["Sistema de encendido automático de luces","Luces de circulación diurna (DRL)","Sistema de freno combinado (CBS)","Tacómetro digital"],"imagenes":["img/placeholder-calle.svg"],"terminos":"Precios sugeridos de venta al público (PSVP). No incluye gastos de trámites. Bonos no transferibles ni canjeables por dinero."},
-{"id":"xe-200","nombre":"XE 200","categoria":"doble-proposito","cc":200,"color":"Verde","antes":null,"ahora":8990000,"preventa":true,"bono":null,"caracteristicas":["Sistema de encendido automático de luces","Luces de circulación diurna (DRL)","Sistema de freno combinado (CBS)","Tacómetro digital"],"imagenes":["img/placeholder-dp.svg"],"terminos":"Precio de preventa. Aplican términos y condiciones. No incluye gastos de matrícula."},
-{"id":"ft-125","nombre":"FT 125","categoria":"calle","cc":125,"color":"Negra","antes":4990000,"ahora":4499000,"bono":{"modelo":2025,"valor":500000},"caracteristicas":["Sistema de encendido automático de luces","Luces de circulación diurna (DRL)","Sistema de freno combinado (CBS)","Tacómetro análogo/digital"],"imagenes":["img/placeholder-calle.svg"],"terminos":"Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."},
-{"id":"xe-125","nombre":"XE 125","categoria":"doble-proposito","cc":125,"color":"Negra/Naranja","antes":7590000,"ahora":6090000,"bono":{"modelo":2022,"valor":1500000},"caracteristicas":["Sin ABS","Tacómetro análogo/digital","Luces de circulación diurna (DRL)","Sistema de encendido automático de luces"],"imagenes":["img/placeholder-dp.svg"],"terminos":"Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."},
-{"id":"xe-125-2","nombre":"XE 125 2.0","categoria":"doble-proposito","cc":125,"color":"Negra/Roja","antes":null,"ahora":7790000,"bono":{"modelo":2025,"texto":"Incluye papeles"},"caracteristicas":["Sin ABS","Tacómetro análogo/digital","Luces de circulación diurna (DRL)","Sistema de encendido automático de luces"],"imagenes":["img/placeholder-dp.svg"],"terminos":"Incluye papeles. Bono vigente del 1 al 31 de diciembre. Bonos no transferibles."},
-{"id":"xe-125-cbs","nombre":"XE 125 CBS","categoria":"doble-proposito","cc":125,"color":"Blanca/Roja","antes":7990000,"ahora":7490000,"bono":{"modelo":2026,"valor":500000},"caracteristicas":["Sin ABS","Sistema de freno combinado (CBS)","Tacómetro análogo/digital","Luces de circulación diurna (DRL)","Sistema de encendido automático de luces"],"imagenes":["img/placeholder-dp.svg"],"terminos":"Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."}
-]}
+{
+ "contacto": {
+  "telefono": "3023135108",
+  "tel": "tel:+573023135108",
+  "whatsapp": "https://wa.me/573023135108"
+ },
+ "eslogan": "La moto que va contigo",
+ "productos": [
+  {
+   "id": "ftr-100",
+   "nombre": "FTR 100",
+   "categoria": "calle",
+   "cc": 100,
+   "color": "Azul",
+   "antes": 4590000,
+   "ahora": 3690000,
+   "bono": {
+    "modelo": 2025,
+    "valor": 900000
+   },
+   "caracteristicas": [
+    "Sistema de encendido automático de luces",
+    "Luces de circulación diurna (DRL)",
+    "Tacómetro digital"
+   ],
+   "imagenes": [
+    "img/ftr-100.webp",
+    "img/ftr-100-promo.webp"
+   ],
+   "terminos": "Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites. Bonos no transferibles ni canjeables por dinero."
+  },
+  {
+   "id": "ftr-125",
+   "nombre": "FTR 125",
+   "categoria": "calle",
+   "cc": 125,
+   "color": "Roja",
+   "antes": 4590000,
+   "ahora": 4290000,
+   "bono": {
+    "modelo": 2026,
+    "valor": 300000
+   },
+   "caracteristicas": [
+    "Sistema de encendido automático de luces",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de freno combinado (CBS)",
+    "Tacómetro digital"
+   ],
+   "imagenes": [
+    "img/ftr-125.webp",
+    "img/ftr-125-promo.webp"
+   ],
+   "terminos": "Precios sugeridos de venta al público (PSVP). No incluye gastos de trámites. Bonos no transferibles ni canjeables por dinero."
+  },
+  {
+   "id": "xe-200",
+   "nombre": "XE 200",
+   "categoria": "doble-proposito",
+   "cc": 200,
+   "color": "Verde",
+   "antes": null,
+   "ahora": 8990000,
+   "preventa": true,
+   "bono": null,
+   "caracteristicas": [
+    "Sistema de encendido automático de luces",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de freno combinado (CBS)",
+    "Tacómetro digital"
+   ],
+   "imagenes": [
+    "img/xe-200.webp",
+    "img/xe-200-promo.webp"
+   ],
+   "terminos": "Precio de preventa. Aplican términos y condiciones. No incluye gastos de matrícula."
+  },
+  {
+   "id": "ft-125",
+   "nombre": "FT 125",
+   "categoria": "calle",
+   "cc": 125,
+   "color": "Negra",
+   "antes": 4990000,
+   "ahora": 4499000,
+   "bono": {
+    "modelo": 2025,
+    "valor": 500000
+   },
+   "caracteristicas": [
+    "Sistema de encendido automático de luces",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de freno combinado (CBS)",
+    "Tacómetro análogo/digital"
+   ],
+   "imagenes": [
+    "img/ft-125.webp",
+    "img/ft-125-promo.webp"
+   ],
+   "terminos": "Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."
+  },
+  {
+   "id": "xe-125",
+   "nombre": "XE 125",
+   "categoria": "doble-proposito",
+   "cc": 125,
+   "color": "Negra/Naranja",
+   "antes": 7590000,
+   "ahora": 6090000,
+   "bono": {
+    "modelo": 2022,
+    "valor": 1500000
+   },
+   "caracteristicas": [
+    "Sin ABS",
+    "Tacómetro análogo/digital",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de encendido automático de luces"
+   ],
+   "imagenes": [
+    "img/xe-125.webp",
+    "img/xe-125-promo.webp"
+   ],
+   "terminos": "Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."
+  },
+  {
+   "id": "xe-125-2",
+   "nombre": "XE 125 2.0",
+   "categoria": "doble-proposito",
+   "cc": 125,
+   "color": "Negra/Roja",
+   "antes": null,
+   "ahora": 7790000,
+   "bono": {
+    "modelo": 2025,
+    "texto": "Incluye papeles"
+   },
+   "caracteristicas": [
+    "Sin ABS",
+    "Tacómetro análogo/digital",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de encendido automático de luces"
+   ],
+   "imagenes": [
+    "img/xe-125-2.webp",
+    "img/xe-125-2-promo.webp"
+   ],
+   "terminos": "Incluye papeles. Bono vigente del 1 al 31 de diciembre. Bonos no transferibles."
+  },
+  {
+   "id": "xe-125-cbs",
+   "nombre": "XE 125 CBS",
+   "categoria": "doble-proposito",
+   "cc": 125,
+   "color": "Blanca/Roja",
+   "antes": 7990000,
+   "ahora": 7490000,
+   "bono": {
+    "modelo": 2026,
+    "valor": 500000
+   },
+   "caracteristicas": [
+    "Sin ABS",
+    "Sistema de freno combinado (CBS)",
+    "Tacómetro análogo/digital",
+    "Luces de circulación diurna (DRL)",
+    "Sistema de encendido automático de luces"
+   ],
+   "imagenes": [
+    "img/xe-125-cbs.webp",
+    "img/xe-125-cbs-promo.webp"
+   ],
+   "terminos": "Precios sugeridos de venta al público (PSVP). Bono vigente del 1 al 31 de diciembre. No incluye gastos de trámites."
+  }
+ ]
+}
