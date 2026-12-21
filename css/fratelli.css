@@ -160,6 +160,7 @@ iswc-heading, .hero-nombre, .bloque-titulo {
 }
 .hero-slide {
   position: relative;
+  width: 100%;
   height: 100%;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -205,6 +206,7 @@ iswc-heading, .hero-nombre, .bloque-titulo {
 .hero-img {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 10;
   border-radius: 1.2em;
   overflow: hidden;
   -webkit-mask-image: radial-gradient(75% 75% at 50% 50%, #000 60%, transparent 100%);
@@ -384,7 +386,7 @@ fra-moto-card { display: block; }
 .destacada-texto .sobretitulo { color: color-mix(in oklch, var(--fra-acento) 70%, var(--iswc-surface-text)); }
 .destacada-titulo { margin: 0; font-size: clamp(2.6em, 6vw, 4.4em); line-height: 0.9; color: var(--iswc-paper-text); }
 .destacada-texto p { margin: 0; color: var(--iswc-paper-text-soft); max-width: 32em; }
-.destacada-foto { width: 100%; border-radius: 1em; overflow: hidden; -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%); animation: flotar 7s ease-in-out infinite; }
+.destacada-foto { width: 100%; aspect-ratio: 16 / 10; border-radius: 1em; overflow: hidden; -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(80% 80% at 50% 50%, #000 55%, transparent 100%); animation: flotar 7s ease-in-out infinite; }
 
 /* Llamado */
 .llamado {
@@ -624,3 +626,7 @@ fra-checkout, fra-contacto { display: block; padding: 1.4em; border-radius: var(
 
 [data-theme='light'] { --fra-sombra: 0 0.8em 2.4em -1em color-mix(in oklch, var(--fra-marca) 30%, oklch(from var(--fra-sombra-color) l c h / 0.25)); }
 [data-theme='light'] .marquesina { color: var(--iswc-text-page); }
+
+/* La foto ocupa su caja aunque iswc-theme-img la tenga en carga: la lámina no se encoge. */
+.hero-img::part(frame), .destacada-foto::part(frame) { height: 100%; }
+.hero-img::part(image), .destacada-foto::part(image) { width: 100%; height: 100%; object-fit: cover; }

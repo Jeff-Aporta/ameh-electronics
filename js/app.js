@@ -79,6 +79,11 @@ async function pintar() {
   if (!vista) return;
   try {
     const datos = await obtenerDatos();
+    // Precarga de las fotos: iswc-theme-img solo las pide al hacerse visible; así salen del caché al instante.
+    if (!arrancar.precargadas) {
+      arrancar.precargadas = true;
+      for (const moto of datos.productos ?? []) if (moto.imagenes?.[0]) new Image().src = moto.imagenes[0];
+    }
     document.documentElement.dataset.carrito = datos.tienda?.carrito === false ? 'no' : 'si';
     if (document.documentElement.dataset.carrito === 'no' && ['carrito', 'checkout'].includes(partesRuta()[0])) {
       location.replace('#/');
