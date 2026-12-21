@@ -67,7 +67,7 @@ const CATEGORIAS = { calle: 'Calle', 'doble-proposito': 'Doble propósito' };
 /** Enlace de WhatsApp con el mensaje armado para una moto. */
 function enlaceWhatsapp(moto) {
   const texto = moto ? `Hola, me interesa la ${moto.nombre} que vi en la tienda Fratelli.` : 'Hola, quiero asesoría sobre las motos Fratelli.';
-  return `https://wa.me/573023135108?text=${encodeURIComponent(texto)}`;
+  return `https://wa.me/573004832643?text=${encodeURIComponent(texto)}`;
 }
 
 /** Cinta verde de bono con destello. */
@@ -241,7 +241,7 @@ export class FraInicio extends HTMLElement {
 
     const avisos = [
       `Bonos de diciembre hasta ${pesos(mayorBono)}`,
-      'Escríbenos por WhatsApp al 302 313 5108',
+      'Escríbenos por WhatsApp al 300 483 2643',
       'XE 200 en preventa',
       'La moto que va contigo',
     ];
@@ -300,7 +300,7 @@ export class FraInicio extends HTMLElement {
         crear('iswc-heading', { level: '2', clase: 'llamado-titulo' }, '¿Tienes dudas? Un asesor te ayuda ya'),
         crear('p', {}, 'Escríbenos por WhatsApp y te contamos bonos, colores disponibles y formas de pago.'),
         crear('div', { clase: 'hero-acciones' },
-          crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(), target: '_blank', clase: 'boton-wa' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Escribir al 302 313 5108'),
+          crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(), target: '_blank', clase: 'boton-wa' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), 'Escribir al 300 483 2643'),
         ),
       ),
     );
@@ -553,7 +553,7 @@ export class FraMoto extends HTMLElement {
               crear('iswc-button', { variant: 'outlined', clase: 'boton-comprar', on: { click: () => { agregar(); location.hash = '#/checkout'; } } }, 'Comprar ahora'),
             ) : null,
             crear('div', { clase: 'acciones-moto acciones-wa' },
-              crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(moto), target: '_blank', clase: 'boton-wa boton-brillo' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), `¡La quiero! Escribir al 302 313 5108`),
+              crear('iswc-button', { variant: 'filled', href: enlaceWhatsapp(moto), target: '_blank', clase: 'boton-wa boton-brillo' }, crear('iswc-icon', { slot: 'start', icon: 'mdi:whatsapp' }), `¡La quiero! Escribir al 300 483 2643`),
             ),
             crear('div', { clase: 'caja-nota' }, crear('iswc-icon', { icon: 'mdi:check-circle-outline' }), 'Un asesor te confirma colores, disponibilidad y formas de pago.'),
           ),
@@ -792,7 +792,7 @@ export class FraCheckout extends HTMLElement {
       crear('iswc-badge', { color: 'success', variant: 'filled', id: 'pedido-confirmado' }, `Pedido ${numero}`),
       crear('iswc-heading', { level: '3', clase: 'seccion-titulo' }, 'Gracias por tu compra'),
       crear('iswc-heading', { level: '6', clase: 'terminos' },
-        'Recibirás la confirmación por WhatsApp al 302 313 5108. Este es un pedido simulado: no se realiza ningún pago.'),
+        'Recibirás la confirmación por WhatsApp al 300 483 2643. Este es un pedido simulado: no se realiza ningún pago.'),
       crear('iswc-button', { variant: 'filled', href: '#/catalogo' }, 'Volver al catálogo'),
     );
   }
@@ -837,7 +837,7 @@ export class FraContacto extends HTMLElement {
       crear('div', { clase: 'contacto' },
         crear('div', { clase: 'contacto-datos' },
           crear('iswc-heading', { level: '3', clase: 'seccion-titulo' }, 'Habla con nosotros'),
-          crear('iswc-button', { variant: 'outlined', href: contacto.whatsapp ?? 'https://wa.me/573023135108' },
+          crear('iswc-button', { variant: 'outlined', href: contacto.whatsapp ?? 'https://wa.me/573004832643' },
             crear('iswc-icon', { slot: 'start', icon: 'mdi:message-text' }), 'WhatsApp'),
         ),
         crear('div', { clase: 'contacto-formulario' },
