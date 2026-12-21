@@ -2,12 +2,16 @@
 
 import { pesos } from './dom.js';
 
-const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Optimización de animaciones: por defecto se respeta prefers-reduced-motion. El usuario puede
+// apagarla (fra-animaciones) para ver todas las animaciones; queda en <html data-animaciones="todas">.
+const CLAVE_ANIM = 'fra:animaciones';
+if (localStorage.getItem(CLAVE_ANIM) === 'todas') document.documentElement.dataset.animaciones = 'todas';
+const quieto = () => document.documentElement.dataset.animaciones !== 'todas' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Fra-nieve: copos que caen sobre el fondo, como en las piezas navideñas.
 class FraNieve extends HTMLElement {
   connectedCallback() {
-    if (quieto()) return;
+    if (quieto()) { this.replaceChildren(); return; }
     const lienzo = document.createElement('canvas');
     lienzo.setAttribute('aria-hidden', 'true');
     this.replaceChildren(lienzo);
@@ -91,7 +95,31 @@ class FraCuentaRegresiva extends HTMLElement {
   }
 }
 
-for (const [tag, clase] of [['fra-nieve', FraNieve], ['fra-cuenta-regresiva', FraCuentaRegresiva]]) {
+// Fra-animaciones: interruptor «Reducir animaciones» (encendido por defecto). Apagarlo muestra todas
+// las animaciones aunque el sistema pida reducirlas; sirve para revisarlas.
+class FraAnimaciones extends HTMLElement {
+  connectedCallback() {
+    if (this.firstChild) return;
+    const sw = document.createElement('iswc-switch');
+    sw.textContent = 'Reducir animaciones';
+    sw.checked = document.documentElement.dataset.animaciones !== 'todas';
+    if (sw.checked) sw.setAttribute('checked', '');
+    sw.title = 'Encendido: respeta la preferencia del sistema de reducir el movimiento';
+    sw.addEventListener('iswc-change', () => this.#aplicar(sw.checked));
+    sw.addEventListener('change', () => this.#aplicar(sw.checked));
+    this.append(sw);
+  }
+
+  #aplicar(reducir) {
+    const raiz = document.documentElement;
+    if (reducir) { delete raiz.dataset.animaciones; localStorage.removeItem(CLAVE_ANIM); }
+    else { raiz.dataset.animaciones = 'todas'; localStorage.setItem(CLAVE_ANIM, 'todas'); }
+    // La nieve se vuelve a montar para encenderse o apagarse al instante.
+    document.querySelectorAll('fra-nieve').forEach((n) => { n.disconnectedCallback?.(); n.connectedCallback(); });
+  }
+}
+
+for (const [tag, clase] of [['fra-nieve', FraNieve], ['fra-cuenta-regresiva', FraCuentaRegresiva], ['fra-animaciones', FraAnimaciones]]) {
   if (!customElements.get(tag)) customElements.define(tag, clase);
 }
 

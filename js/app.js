@@ -33,6 +33,7 @@ const TAGS = [
   'iswc-drawer',
   'iswc-theme-toggle',
   'iswc-palette-selector',
+  'iswc-switch',
 ];
 
 /** Partes de la ruta actual (sin el "#/" inicial). */

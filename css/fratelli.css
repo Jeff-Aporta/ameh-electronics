@@ -475,7 +475,8 @@ fra-moto-card { display: block; }
 .marca-pie { font-size: 1.3em; }
 .pie-eslogan { margin: 0.3em 0 0.8em; color: var(--iswc-text-page-soft); font-style: italic; }
 .pie-titulo { font-size: 0.8em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--iswc-brand-text); margin-bottom: 0.4em; }
-.pie-modo { display: flex; align-items: center; gap: 0.5em; }
+.pie-modo { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em 0.75em; }
+.pie-modo fra-animaciones { flex-basis: 100%; font-size: 0.85em; }
 .pie-legal { max-width: var(--fra-ancho); margin: 2.5em auto 0; font-size: 0.75em; color: var(--iswc-text-page-dim); text-align: center; }
 
 /* WhatsApp flotante */
@@ -621,9 +622,10 @@ fra-checkout.confirmado { display: flex; flex-direction: column; align-items: fl
   .wa-flotante { right: 0.9em; bottom: 0.9em; }
 }
 
+/* Optimización de animaciones (encendida por defecto): con data-animaciones="todas" el usuario la apagó. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .revelar { opacity: 1; transform: none; }
+  html:not([data-animaciones="todas"]) :is(*, *::before, *::after) { animation: none !important; transition: none !important; }
+  html:not([data-animaciones="todas"]) .revelar { opacity: 1; transform: none; }
 }
 
 /* Pantalla de carga mientras llega el kit */
