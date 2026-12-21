@@ -79,6 +79,7 @@ class FraCuentaRegresiva extends HTMLElement {
     const celdas = partes.map(([u, v]) => {
       const celda = document.createElement('span');
       celda.className = 'cuenta-celda';
+      celda.dataset.iswcSurface = 'paper';
       const num = document.createElement('b');
       num.textContent = String(v).padStart(2, '0');
       const et = document.createElement('small');

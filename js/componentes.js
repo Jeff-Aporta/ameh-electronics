@@ -99,7 +99,7 @@ export class FraMotoCard extends HTMLElement {
     this.classList.add('revelar');
     this.replaceChildren(
       crear('article', {
-        clase: 'tarjeta',
+        clase: 'tarjeta', 'data-iswc-surface': 'paper',
         tabindex: '0',
         'aria-label': `${moto.nombre}, ${pesos(moto.ahora)}`,
         on: {
@@ -204,7 +204,7 @@ export class FraInicio extends HTMLElement {
     const slide = (moto) => {
       const d = ahorro(moto);
       return crear('iswc-carousel-item', { label: `Promoción ${moto.nombre}` },
-        crear('div', { clase: 'hero-slide' },
+        crear('div', { clase: 'hero-slide', 'data-iswc-surface': 'paper' },
           crear('div', { clase: 'hero-texto' },
             crear('span', { clase: 'hero-pill' }, crear('iswc-icon', { icon: 'mdi:snowflake' }), 'Temporada navideña'),
             crear('iswc-heading', { level: '2', clase: 'hero-nombre' }, moto.nombre),
@@ -225,12 +225,12 @@ export class FraInicio extends HTMLElement {
       );
     };
 
-    const beneficio = (icono, titulo, texto) => crear('div', { clase: 'beneficio revelar' },
+    const beneficio = (icono, titulo, texto) => crear('div', { clase: 'beneficio revelar', 'data-iswc-surface': 'paper' },
       crear('span', { clase: 'beneficio-icono' }, crear('iswc-icon', { icon: icono })),
       crear('div', {}, crear('strong', {}, titulo), crear('span', {}, texto)),
     );
 
-    const categoria = (cat, titulo, texto) => crear('a', { clase: 'categoria revelar', href: `#/catalogo/${cat}` },
+    const categoria = (cat, titulo, texto) => crear('a', { clase: 'categoria revelar', 'data-iswc-surface': 'custom', href: `#/catalogo/${cat}` },
       crear('iswc-figure', { src: fotoCategoria(cat), alt: titulo, fit: 'cover', variant: 'plain', clase: 'categoria-foto' }),
       crear('div', { clase: 'categoria-texto' },
         crear('iswc-heading', { level: '3', clase: 'categoria-titulo' }, titulo),
@@ -284,7 +284,7 @@ export class FraInicio extends HTMLElement {
           crear('iswc-button', { variant: 'outlined', href: '#/catalogo' }, 'Ver todo el catálogo', crear('iswc-icon', { slot: 'end', icon: 'mdi:arrow-right' })),
         ),
       ),
-      preventa ? crear('section', { clase: 'destacada revelar' },
+      preventa ? crear('section', { clase: 'destacada revelar', 'data-iswc-surface': 'paper' },
         crear('div', { clase: 'destacada-texto' },
           crear('span', { clase: 'sobretitulo' }, 'Lanzamiento'),
           crear('iswc-heading', { level: '2', clase: 'destacada-titulo' }, preventa.nombre),
@@ -296,7 +296,7 @@ export class FraInicio extends HTMLElement {
         ),
         crear('iswc-figure', { src: preventa.imagenes[0], alt: preventa.nombre, fit: 'cover', variant: 'plain', clase: 'destacada-foto' }),
       ) : null,
-      crear('section', { clase: 'llamado revelar' },
+      crear('section', { clase: 'llamado revelar', 'data-iswc-surface': 'paper' },
         crear('iswc-heading', { level: '2', clase: 'llamado-titulo' }, '¿Tienes dudas? Un asesor te ayuda ya'),
         crear('p', {}, 'Escríbenos por WhatsApp y te contamos bonos, colores disponibles y formas de pago.'),
         crear('div', { clase: 'hero-acciones' },
@@ -430,7 +430,7 @@ export class FraCatalogo extends HTMLElement {
       this._filtros.max = Number(evento.detail.value);
       this.pintarRejilla();
     });
-    return crear('div', { clase: 'panel-filtros' },
+    return crear('div', { clase: 'panel-filtros', 'data-iswc-surface': 'paper' },
       categoria,
       cilindraje,
       precioMin,
@@ -543,7 +543,7 @@ export class FraMoto extends HTMLElement {
           ),
           crear('iswc-heading', { level: '1', clase: 'detalle-nombre' }, moto.nombre),
           crear('div', { clase: 'hero-eslogan' }, datos.eslogan),
-          crear('div', { clase: 'caja-precio' },
+          crear('div', { clase: 'caja-precio', 'data-iswc-surface': 'paper' },
             cinta(moto, 'cinta-hero'),
             crear('fra-precio', { datos: { antes: moto.antes, ahora: moto.ahora, grande: true } }),
             d ? crear('div', { clase: 'hero-ahorro' }, crear('iswc-icon', { icon: 'mdi:tag-heart' }), `Ahorras ${pesos(d.valor)} (${d.pct}% menos)`) : null,
@@ -619,7 +619,7 @@ export class FraCarrito extends HTMLElement {
           'iswc-change': (evento) => cambiarCantidad(moto.id, Number(evento.detail.value)),
         },
       });
-      return crear('div', { clase: 'linea-carrito', 'data-moto': moto.id },
+      return crear('div', { clase: 'linea-carrito', 'data-iswc-surface': 'paper', 'data-moto': moto.id },
         crear('iswc-figure', {
           clase: 'foto-linea',
           src: moto.imagenes[0],
@@ -655,7 +655,7 @@ export class FraCarrito extends HTMLElement {
       ),
       crear('div', { clase: 'carrito-rejilla' },
         crear('div', { clase: 'lineas-carrito' }, ...filas.filter(Boolean)),
-        crear('aside', { clase: 'caja-precio resumen' },
+        crear('aside', { clase: 'caja-precio resumen', 'data-iswc-surface': 'paper' },
           crear('iswc-heading', { level: '3', clase: 'sub-titulo' }, 'Resumen'),
           fila('Precio de lista', pesos(lista)),
           lista > total ? fila('Bonos de diciembre', `− ${pesos(lista - total)}`, 'resumen-ahorro') : null,
@@ -671,6 +671,7 @@ export class FraCarrito extends HTMLElement {
 // Fra-checkout: tres pasos (datos, entrega, confirmar) sin pago real.
 export class FraCheckout extends HTMLElement {
   connectedCallback() {
+    this.dataset.iswcSurface = 'paper';
     this.render();
   }
 
@@ -800,6 +801,7 @@ export class FraCheckout extends HTMLElement {
 // Fra-contacto: datos de contacto y formulario simulado.
 export class FraContacto extends HTMLElement {
   connectedCallback() {
+    this.dataset.iswcSurface = 'paper';
     this.render();
   }
 
