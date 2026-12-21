@@ -219,7 +219,7 @@ export class FraInicio extends HTMLElement {
           ),
           crear('div', { clase: 'hero-foto' },
             crear('span', { clase: 'hero-halo' }),
-            crear('iswc-figure', { src: moto.imagenes[0], alt: `Moto ${moto.nombre}`, fit: 'cover', variant: 'plain', clase: 'hero-img' }),
+            crear('iswc-figure', { src: moto.imagenes[0], alt: `Moto ${moto.nombre}`, fit: 'cover', variant: 'plain', ratio: '16/10', clase: 'hero-img' }),
           ),
         ),
       );
@@ -294,7 +294,7 @@ export class FraInicio extends HTMLElement {
             crear('iswc-button', { variant: 'filled', href: `#/moto/${preventa.id}`, clase: 'boton-brillo' }, 'Reservar en preventa'),
           ),
         ),
-        crear('iswc-figure', { src: preventa.imagenes[0], alt: preventa.nombre, fit: 'cover', variant: 'plain', clase: 'destacada-foto' }),
+        crear('iswc-figure', { src: preventa.imagenes[0], alt: preventa.nombre, fit: 'cover', variant: 'plain', ratio: '16/10', clase: 'destacada-foto' }),
       ) : null,
       crear('section', { clase: 'llamado revelar', 'data-iswc-surface': 'paper' },
         crear('iswc-heading', { level: '2', clase: 'llamado-titulo' }, '¿Tienes dudas? Un asesor te ayuda ya'),
