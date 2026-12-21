@@ -145,6 +145,12 @@ iswc-heading, .hero-nombre, .bloque-titulo {
 
 /* Hero */
 .hero { position: relative; }
+/* La altura del carrusel la pone el contenido (la lámina más alta), nunca una proporción fija:
+   así ningún botón ni texto se recorta a ningún ancho. Todas las láminas quedan iguales. */
+.hero-carrusel::part(base) { aspect-ratio: auto; height: auto; }
+.hero-carrusel::part(viewport), .hero-carrusel::part(track) { height: auto; }
+.hero-carrusel::part(track) { align-items: stretch; }
+.hero-carrusel iswc-carousel-item { height: auto; }
 .hero-carrusel {
   border-radius: calc(var(--fra-radio) * 1.4);
   overflow: hidden;
@@ -162,6 +168,7 @@ iswc-heading, .hero-nombre, .bloque-titulo {
   position: relative;
   width: 100%;
   height: 100%;
+  min-height: clamp(20em, 44vw, 34em);
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
@@ -201,6 +208,9 @@ iswc-carousel-item[active] .hero-fondo-img { animation: acercarFondo 9s ease-out
 }
 .hero-nombre {
   margin: 0;
+  /* La cursiva se sale de la caja y background-clip: text solo pinta dentro: margen para la inclinación. */
+  padding: 0.04em 0.18em 0.08em 0;
+  margin-inline-end: -0.18em;
   font-size: clamp(2.8em, 7vw, 5.6em);
   line-height: 0.9;
   color: var(--iswc-paper-text);
@@ -594,7 +604,7 @@ fra-checkout.confirmado { display: flex; flex-direction: column; align-items: fl
 
 @media (max-width: 47.99em) {
   .vista { padding: 1em 0.9em 4em; }
-  .hero-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 1.4em 1.2em 2.6em; gap: 0.4em; align-content: start; }
+  .hero-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 1.4em 1.2em 2.6em; gap: 0.4em; align-content: start; min-height: 0; }
   .hero-foto { order: -1; }
   .hero-texto { gap: 0.5em; }
   .hero-nombre { font-size: 3em; }

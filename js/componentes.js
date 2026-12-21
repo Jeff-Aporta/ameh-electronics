@@ -257,7 +257,7 @@ export class FraInicio extends HTMLElement {
         ),
       ),
       crear('section', { clase: 'hero' },
-        crear('iswc-carousel', { loop: '', autoplay: '6000', 'aspect-ratio': movil ? '3/5.6' : '16/7', 'without-controls': movil, clase: 'hero-carrusel' },
+        crear('iswc-carousel', { loop: '', autoplay: '6000', 'without-controls': movil, clase: 'hero-carrusel' },
           ...promos.map(slide),
         ),
       ),
