@@ -205,6 +205,10 @@ export class FraInicio extends HTMLElement {
       const d = ahorro(moto);
       return crear('iswc-carousel-item', { label: `Promoción ${moto.nombre}` },
         crear('div', { clase: 'hero-slide', 'data-iswc-surface': 'paper' },
+          // Versión de fondo: la misma foto cubre toda la lámina, difuminada y velada con el papel.
+          crear('div', { clase: 'hero-fondo', 'aria-hidden': 'true' },
+            crear('iswc-figure', { src: moto.imagenes[0], alt: '', fit: 'cover', variant: 'plain', clase: 'hero-fondo-img' }),
+          ),
           crear('div', { clase: 'hero-texto' },
             crear('span', { clase: 'hero-pill' }, crear('iswc-icon', { icon: 'mdi:snowflake' }), 'Temporada navideña'),
             crear('iswc-heading', { level: '2', clase: 'hero-nombre' }, moto.nombre),

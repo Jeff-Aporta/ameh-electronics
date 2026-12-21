@@ -176,6 +176,22 @@ iswc-heading, .hero-nombre, .bloque-titulo {
   background: repeating-linear-gradient(115deg, transparent 0 40px, color-mix(in srgb, var(--fra-marca-vivo) 5%, transparent) 40px 42px);
   pointer-events: none;
 }
+/* Fondo: la foto ocupa toda la lámina; el velo sale del papel para que el texto siga legible. */
+.hero-fondo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-fondo-img { position: absolute; inset: -3%; width: 106%; height: 106%; filter: blur(14px) saturate(1.25); opacity: 0.9; }
+.hero-fondo-img::part(frame) { width: 100%; height: 100%; }
+.hero-fondo-img::part(image) { width: 100%; height: 100%; object-fit: cover; }
+.hero-fondo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--fra-papel) 94%, transparent) 0%, color-mix(in srgb, var(--fra-papel) 78%, transparent) 42%, color-mix(in srgb, var(--fra-papel) 35%, transparent) 100%),
+    radial-gradient(60% 90% at 75% 50%, color-mix(in srgb, var(--fra-marca-vivo) 22%, transparent), transparent 70%);
+}
+iswc-carousel-item[active] .hero-fondo-img { animation: acercarFondo 9s ease-out both; }
+@keyframes acercarFondo { from { transform: scale(1.12); } to { transform: scale(1); } }
+.hero-foto { z-index: 1; }
 .hero-texto { position: relative; z-index: 1; display: grid; gap: 0.7em; justify-items: start; }
 .hero-pill {
   display: inline-flex; align-items: center; gap: 0.4em;
