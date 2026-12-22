@@ -1,34 +1,26 @@
 // Arranque y ruteo de la tienda (rutas por hash, relativas y sin barra inicial).
 
 import { obtenerDatos } from './datos.js';
-import { iniciarEfectos, rebotar } from './efectos.js';
-import { alCambiarCarrito, cargarCarrito, totalLineas } from './carrito.js';
+import { iniciarEfectos } from './efectos.js';
 
 const TAGS = [
   'iswc-details',
   'iswc-app-shell',
   'iswc-button',
-  'iswc-card',
+  'iswc-heading',
   'iswc-carousel',
   'iswc-carousel-item',
   'iswc-icon',
   'iswc-select',
   'iswc-option',
   'iswc-slider',
-  'iswc-checkbox',
   'iswc-input',
-  'iswc-textarea',
   'iswc-badge',
   'iswc-tag',
-  'iswc-toast',
-  'iswc-stepper',
-  'iswc-stepper-step',
   'iswc-breadcrumb',
   'iswc-breadcrumb-item',
-  'iswc-lightbox',
   'iswc-divider',
   'iswc-empty-state',
-  'iswc-format-number',
   'iswc-figure',
   'iswc-drawer',
   'iswc-theme-toggle',
@@ -36,41 +28,31 @@ const TAGS = [
   'iswc-switch',
 ];
 
-/** Partes de la ruta actual (sin el "#/" inicial). */
-function partesRuta() {
-  const bruto = location.hash.replace(/^#\/?/, '');
-  return bruto.split('/').filter(Boolean);
-}
-
-/** Refresca el contador del carrito del encabezado. */
-function refrescarContador() {
-  const contador = document.getElementById('contador-carrito');
-  if (!contador) return;
-  const nuevo = String(totalLineas());
-  if (contador.textContent !== nuevo) rebotar(contador.closest('iswc-button'));
-  contador.textContent = nuevo;
+/** Ruta actual (sin el "#/" inicial) y sus parámetros (?q=…&marca=…). */
+function ruta() {
+  const [camino, consulta = ''] = location.hash.replace(/^#\/?/, '').split('?');
+  return { partes: camino.split('/').filter(Boolean), parametros: Object.fromEntries(new URLSearchParams(consulta)) };
 }
 
 /** Construye el nodo de la vista que corresponde a la ruta. */
-function nodoVista(partes) {
-  if (!partes.length) return document.createElement('fra-inicio');
+function nodoVista({ partes, parametros }) {
+  if (!partes.length) return document.createElement('ame-inicio');
   if (partes[0] === 'catalogo') {
-    const nodo = document.createElement('fra-catalogo');
-    if (partes[1]) nodo.categoriaInicial = partes[1];
+    const nodo = document.createElement('ame-catalogo');
+    if (partes[1]) nodo.categoriaInicial = decodeURIComponent(partes[1]);
+    nodo.parametros = parametros;
     return nodo;
   }
-  if (partes[0] === 'moto') {
-    const nodo = document.createElement('fra-moto');
-    nodo.idMoto = partes[1] ?? '';
+  if (partes[0] === 'producto') {
+    const nodo = document.createElement('ame-producto');
+    nodo.idProducto = partes[1] ?? '';
     return nodo;
   }
-  if (partes[0] === 'carrito') return document.createElement('fra-carrito');
-  if (partes[0] === 'checkout') return document.createElement('fra-checkout');
-  if (partes[0] === 'contacto') return document.createElement('fra-contacto');
+  if (partes[0] === 'contacto') return document.createElement('ame-contacto');
   const nodo = document.createElement('iswc-empty-state');
   nodo.setAttribute('icono', 'mdi:map-marker');
   nodo.setAttribute('titulo', 'Página no encontrada');
-  nodo.setAttribute('texto', 'La ruta que buscas no existe en la tienda.');
+  nodo.setAttribute('texto', 'La ruta que buscas no existe en el catálogo.');
   return nodo;
 }
 
@@ -80,12 +62,7 @@ async function pintar() {
   if (!vista) return;
   try {
     const datos = await obtenerDatos();
-    document.documentElement.dataset.carrito = datos.tienda?.carrito === false ? 'no' : 'si';
-    if (document.documentElement.dataset.carrito === 'no' && ['carrito', 'checkout'].includes(partesRuta()[0])) {
-      location.replace('#/');
-      return;
-    }
-    const nodo = nodoVista(partesRuta());
+    const nodo = nodoVista(ruta());
     if ('datos' in nodo) nodo.datos = datos;
     vista.replaceChildren(nodo);
     window.scrollTo({ top: 0 });
@@ -105,9 +82,6 @@ async function arrancar() {
   await loader.load(...TAGS);
   await import('./componentes.js');
   iniciarEfectos(document.getElementById('vista'));
-  cargarCarrito();
-  alCambiarCarrito(refrescarContador);
-  refrescarContador();
   window.addEventListener('hashchange', pintar);
   await pintar();
   document.documentElement.setAttribute('data-listo', '');

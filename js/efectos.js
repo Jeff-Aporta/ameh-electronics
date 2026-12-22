@@ -3,13 +3,13 @@
 import { pesos } from './dom.js';
 
 // Optimización de animaciones: por defecto se respeta prefers-reduced-motion. El usuario puede
-// apagarla (fra-animaciones) para ver todas las animaciones; queda en <html data-animaciones="todas">.
-const CLAVE_ANIM = 'fra:animaciones';
+// apagarla (ame-animaciones) para ver todas las animaciones; queda en <html data-animaciones="todas">.
+const CLAVE_ANIM = 'ame:animaciones';
 if (localStorage.getItem(CLAVE_ANIM) === 'todas') document.documentElement.dataset.animaciones = 'todas';
 const quieto = () => document.documentElement.dataset.animaciones !== 'todas' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Fra-nieve: copos que caen sobre el fondo, como en las piezas navideñas.
-class FraNieve extends HTMLElement {
+// Ame-nieve: copos que caen sobre el fondo, como en las piezas navideñas.
+class AmeNieve extends HTMLElement {
   connectedCallback() {
     if (quieto()) { this.replaceChildren(); return; }
     const lienzo = document.createElement('canvas');
@@ -35,7 +35,7 @@ class FraNieve extends HTMLElement {
     addEventListener('resize', medir);
     const paso = () => {
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-      // El color de la nieve sale de la paleta (CSS: --fra-nieve), así cambia con tema, panda y paleta.
+      // El color de la nieve sale de la paleta (CSS: --ame-nieve), así cambia con tema, panda y paleta.
       const tono = getComputedStyle(this).color;
       for (const c of copos) {
         c.y += c.v;
@@ -60,8 +60,8 @@ class FraNieve extends HTMLElement {
   }
 }
 
-// Fra-cuenta-regresiva: días, horas, minutos y segundos hasta el fin del bono (31 de diciembre).
-class FraCuentaRegresiva extends HTMLElement {
+// Ame-cuenta-regresiva: días, horas, minutos y segundos hasta el fin del bono (31 de diciembre).
+class AmeCuentaRegresiva extends HTMLElement {
   connectedCallback() {
     const ahora = new Date();
     this._fin = new Date(ahora.getFullYear(), 11, 31, 23, 59, 59);
@@ -95,9 +95,9 @@ class FraCuentaRegresiva extends HTMLElement {
   }
 }
 
-// Fra-animaciones: interruptor «Reducir animaciones» (encendido por defecto). Apagarlo muestra todas
+// Ame-animaciones: interruptor «Reducir animaciones» (encendido por defecto). Apagarlo muestra todas
 // las animaciones aunque el sistema pida reducirlas; sirve para revisarlas.
-class FraAnimaciones extends HTMLElement {
+class AmeAnimaciones extends HTMLElement {
   connectedCallback() {
     if (this.firstChild) return;
     const sw = document.createElement('iswc-switch');
@@ -115,11 +115,11 @@ class FraAnimaciones extends HTMLElement {
     if (reducir) { delete raiz.dataset.animaciones; localStorage.removeItem(CLAVE_ANIM); }
     else { raiz.dataset.animaciones = 'todas'; localStorage.setItem(CLAVE_ANIM, 'todas'); }
     // La nieve se vuelve a montar para encenderse o apagarse al instante.
-    document.querySelectorAll('fra-nieve').forEach((n) => { n.disconnectedCallback?.(); n.connectedCallback(); });
+    document.querySelectorAll('ame-nieve').forEach((n) => { n.disconnectedCallback?.(); n.connectedCallback(); });
   }
 }
 
-for (const [tag, clase] of [['fra-nieve', FraNieve], ['fra-cuenta-regresiva', FraCuentaRegresiva], ['fra-animaciones', FraAnimaciones]]) {
+for (const [tag, clase] of [['ame-nieve', AmeNieve], ['ame-cuenta-regresiva', AmeCuentaRegresiva], ['ame-animaciones', AmeAnimaciones]]) {
   if (!customElements.get(tag)) customElements.define(tag, clase);
 }
 

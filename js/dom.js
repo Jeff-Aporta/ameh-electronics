@@ -3,7 +3,7 @@
 
 /**
  * Crea un elemento y le aplica atributos, propiedades y eventos.
- * @param {string} tag nombre de la etiqueta (iswc-* o fra-*)
+ * @param {string} tag nombre de la etiqueta (iswc-* o ame-*)
  * @param {object} props atributos (`clave`), propiedades (`prop`) y oyentes (`on`)
  * @param {...(Node|string|number|null|false|undefined)} hijos contenido
  * @returns {HTMLElement} el nodo creado

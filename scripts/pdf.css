@@ -1,0 +1,186 @@
+/* Catálogo PDF de AMEH Electronics (lo imprime scripts/generar.py con Chromium).
+   Paleta delfín del kit: azul hsl(210 100% 56%), su noche y un acento cálido para los obsequios. */
+:root {
+  --azul: hsl(210 100% 56%);
+  --azul-vivo: hsl(205 100% 64%);
+  --azul-hondo: hsl(214 80% 38%);
+  --noche: hsl(216 62% 11%);
+  --noche-2: hsl(214 58% 18%);
+  --tinta: hsl(216 40% 14%);
+  --tinta-suave: hsl(215 16% 40%);
+  --papel: #fff;
+  --vitrina: hsl(210 60% 97%);
+  --linea: hsl(212 30% 89%);
+  --calido: hsl(28 96% 54%);
+  --calido-fondo: hsl(32 100% 94%);
+  --calido-tinta: hsl(22 80% 30%);
+}
+
+@page { size: A4; margin: 13mm 11mm 17mm; }
+@page portada { margin: 0; }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Poppins', system-ui, sans-serif; color: var(--tinta); font-size: 9pt; line-height: 1.35; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+h1, h2, h3 { font-family: 'Outfit', 'Poppins', sans-serif; margin: 0; }
+
+/* Pie de página con las cajas de margen de @page (los textos los pone generar.py en .pie-datos). */
+@page {
+  @bottom-left { font: 800 7pt 'Outfit', sans-serif; letter-spacing: 0.08em; color: var(--azul-hondo); vertical-align: middle; }
+  @bottom-center { font: 600 7pt 'Poppins', sans-serif; color: var(--tinta); vertical-align: middle; }
+  @bottom-right { content: 'Pág. ' counter(page); font: 500 7pt 'Poppins', sans-serif; color: var(--tinta-suave); vertical-align: middle; }
+}
+@page portada { @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
+
+/* ------------------------------------------------ portada y contraportada */
+.portada, .contra {
+  page: portada; position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  color: #fff; break-after: page;
+}
+.contra { break-after: auto; break-before: page; }
+.portada-fondo {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 50% at 85% 18%, hsl(205 100% 64% / 0.55), transparent 70%),
+    radial-gradient(60% 45% at 10% 95%, hsl(28 96% 54% / 0.28), transparent 70%),
+    radial-gradient(90% 70% at 50% 60%, hsl(210 100% 56% / 0.35), transparent 75%),
+    linear-gradient(160deg, var(--noche) 0%, var(--noche-2) 55%, hsl(212 75% 26%) 100%);
+}
+.portada-fondo::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(120deg, transparent 0 14mm, hsl(0 0% 100% / 0.035) 14mm 14.4mm);
+}
+.portada-collage { position: absolute; inset: 0; }
+.burbuja {
+  position: absolute; display: grid; place-items: center; border-radius: 50%; overflow: hidden;
+  background: #fff; box-shadow: 0 6mm 14mm -4mm hsl(216 80% 5% / 0.7), 0 0 0 1.6mm hsl(0 0% 100% / 0.14);
+}
+.burbuja img { width: 78%; height: 78%; object-fit: contain; }
+.b0 { width: 92mm; height: 92mm; right: -8mm; top: 22mm; }
+.b1 { width: 52mm; height: 52mm; right: 80mm; top: 14mm; }
+.b2 { width: 46mm; height: 46mm; right: 12mm; top: 120mm; }
+.b3 { width: 38mm; height: 38mm; right: 70mm; top: 82mm; }
+.b4 { width: 34mm; height: 34mm; right: 128mm; top: 66mm; }
+.b5 { width: 30mm; height: 30mm; right: 58mm; top: 132mm; }
+.b6 { width: 26mm; height: 26mm; right: 140mm; top: 18mm; }
+.portada-texto { position: absolute; left: 16mm; right: 16mm; bottom: 20mm; display: grid; gap: 6mm; justify-items: start; }
+.logo { display: inline-flex; align-items: center; gap: 2.5mm; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 15pt; letter-spacing: 0.1em; }
+.logo b { font-weight: 500; letter-spacing: 0.32em; font-size: 0.7em; color: var(--azul-vivo); }
+.logo-rayo { width: 9mm; height: 9mm; color: var(--azul-vivo); }
+.portada h1 { font-size: 46pt; line-height: 0.95; font-weight: 900; letter-spacing: -0.02em; }
+.portada h1 em { font-style: normal; color: var(--azul-vivo); }
+.portada-sub { margin: 0; font-size: 11pt; color: hsl(210 40% 88%); max-width: 130mm; }
+.cifras { display: flex; gap: 3mm; flex-wrap: wrap; }
+.cifras span {
+  display: grid; padding: 3mm 4.5mm; border-radius: 3mm; min-width: 30mm;
+  background: hsl(0 0% 100% / 0.08); border: 0.3mm solid hsl(0 0% 100% / 0.18);
+  font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.14em; color: hsl(210 40% 86%);
+}
+.cifras b { font-family: 'Outfit', sans-serif; font-size: 22pt; line-height: 1; letter-spacing: 0; color: #fff; }
+.portada-wa {
+  display: inline-flex; align-items: center; gap: 3mm; padding: 3mm 6mm 3mm 3mm; border-radius: 99mm;
+  background: hsl(142 70% 40%); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 17pt;
+  box-shadow: 0 4mm 10mm -3mm hsl(142 80% 20% / 0.8);
+}
+.portada-wa > span:last-child { display: grid; line-height: 1.05; }
+.portada-wa small { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 7.5pt; letter-spacing: 0.06em; opacity: 0.92; }
+.wa-icono { width: 11mm; height: 11mm; padding: 2mm; border-radius: 50%; background: hsl(0 0% 100% / 0.18); }
+.portada-wa.grande { font-size: 24pt; }
+.contra-texto { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8mm; text-align: center; padding: 20mm; }
+.contra h2 { font-size: 44pt; line-height: 0.98; font-weight: 900; }
+.contra p { margin: 0; font-size: 11pt; color: hsl(210 40% 88%); }
+.contra p a { color: #fff; font-weight: 600; border-bottom: 0.4mm solid var(--azul-vivo); }
+.contra .legal { font-size: 7.5pt; max-width: 120mm; color: hsl(210 30% 72%); }
+
+/* ------------------------------------------------ índice */
+.indice { break-after: page; display: grid; gap: 5mm; align-content: start; }
+.sobre { font-size: 8pt; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--azul); }
+.indice h2 { font-size: 26pt; font-weight: 900; color: var(--tinta); margin-top: -3mm; }
+.indice-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.indice-cat {
+  display: grid; grid-template-columns: 11mm 1fr; column-gap: 3mm; row-gap: 0.6mm; padding: 4mm;
+  border-radius: 3.5mm; background: var(--vitrina); border: 0.3mm solid var(--linea);
+}
+.indice-icono { grid-row: span 3; width: 11mm; height: 11mm; padding: 2.2mm; border-radius: 3mm; color: #fff; background: linear-gradient(135deg, var(--azul-vivo), var(--azul-hondo)); }
+.indice-nombre { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 11pt; color: var(--tinta); }
+.indice-cuenta { font-size: 7.5pt; font-weight: 600; color: var(--azul-hondo); }
+.indice-marcas { font-size: 7pt; color: var(--tinta-suave); }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin-top: 3mm; }
+.pasos div {
+  display: grid; gap: 1mm; padding: 5mm; border-radius: 3.5mm; color: #fff;
+  background: radial-gradient(80% 90% at 90% 0%, hsl(205 100% 64% / 0.5), transparent 70%), linear-gradient(150deg, var(--noche), var(--noche-2));
+}
+.pasos b { font-family: 'Outfit', sans-serif; font-size: 24pt; line-height: 1; color: var(--azul-vivo); }
+.pasos strong { font-family: 'Outfit', sans-serif; font-size: 12pt; }
+.pasos span { font-size: 8pt; color: hsl(210 40% 86%); }
+.marcas-lista { margin: 2mm 0 0; font-size: 8pt; color: var(--tinta-suave); line-height: 1.6; }
+.marcas-lista b { color: var(--tinta); }
+.destacados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.destacado { display: grid; grid-template-columns: 24mm 1fr; gap: 3mm; align-items: center; padding: 2.5mm; border-radius: 3.5mm; border: 0.3mm solid var(--linea); background: var(--papel); }
+.destacado img { width: 24mm; height: 24mm; object-fit: contain; }
+.destacado .meta { white-space: normal; }
+.destacado h3 { font-size: 8pt; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.destacado .precio { font-size: 11pt; }
+
+/* ------------------------------------------------ categorías */
+.categoria { break-before: page; }
+.banda {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 5mm;
+  padding: 4mm 6mm; margin-bottom: 4mm; border-radius: 4mm; color: #fff;
+  background:
+    radial-gradient(60% 140% at 100% 0%, hsl(205 100% 64% / 0.6), transparent 70%),
+    linear-gradient(120deg, var(--noche) 0%, var(--azul-hondo) 100%);
+}
+.banda::after {
+  content: ''; position: absolute; right: -6mm; top: -10mm; width: 50mm; height: 50mm; border-radius: 50%;
+  border: 5mm solid hsl(0 0% 100% / 0.07);
+}
+.banda-icono { flex: 0 0 auto; width: 15mm; height: 15mm; padding: 3mm; border-radius: 4mm; background: hsl(0 0% 100% / 0.14); color: #fff; }
+.banda-sobre { font-size: 7pt; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: hsl(205 100% 82%); }
+.banda h2 { font-size: 22pt; font-weight: 900; line-height: 1.05; }
+.banda-datos { font-size: 8pt; color: hsl(210 40% 88%); }
+
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.producto {
+  break-inside: avoid; display: grid; grid-template-rows: 34mm auto; overflow: hidden;
+  border-radius: 3.5mm; background: var(--papel); border: 0.3mm solid var(--linea);
+  box-shadow: 0 1.5mm 4mm -2.5mm hsl(214 60% 30% / 0.35);
+}
+.foto { display: grid; place-items: center; padding: 2.5mm; background: radial-gradient(70% 70% at 50% 45%, #fff 30%, var(--vitrina) 100%); }
+.foto img { max-width: 100%; max-height: 29mm; object-fit: contain; }
+.sin-foto { width: 15mm; height: 15mm; color: hsl(210 60% 80%); }
+.texto { display: grid; gap: 0.6mm; align-content: start; padding: 2mm 3mm 2.4mm; border-top: 0.3mm solid var(--linea); }
+.meta { font-size: 6.3pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--azul-hondo); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.producto h3 {
+  font-size: 8.4pt; font-weight: 700; line-height: 1.22; color: var(--tinta); min-height: 2.44em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.precio { font-family: 'Outfit', sans-serif; font-size: 13pt; font-weight: 800; color: var(--azul-hondo); letter-spacing: -0.01em; }
+.precio.consultar { font-size: 9pt; font-weight: 700; color: var(--tinta-suave); }
+.regalo {
+  display: flex; align-items: flex-start; gap: 1mm; padding: 1mm 1.6mm; border-radius: 1.5mm;
+  background: var(--calido-fondo); color: var(--calido-tinta); font-size: 6.3pt; font-weight: 600; line-height: 1.25;
+}
+.regalo i { flex: 0 0 auto; width: 2.8mm; height: 2.8mm; color: var(--calido); }
+
+/* ------------------------------------------------ imagen para compartir (1200×630) */
+body.og { width: 1200px; height: 630px; overflow: hidden; font-size: 14px; }
+.og-portada { width: 1200px; height: 630px; }
+.og .b0 { width: 340px; height: 340px; right: 30px; top: 40px; }
+.og .b1 { width: 190px; height: 190px; right: 360px; top: 30px; }
+.og .b2 { width: 170px; height: 170px; right: 40px; top: 400px; }
+.og .b3 { width: 150px; height: 150px; right: 330px; top: 250px; }
+.og .b4 { width: 120px; height: 120px; right: 520px; top: 200px; }
+.og .b5 { width: 120px; height: 120px; right: 230px; top: 430px; }
+.og .b6 { display: none; }
+.og .portada-texto { left: 56px; bottom: 50px; right: auto; gap: 18px; }
+.og .portada h1 { font-size: 64px; }
+.og .logo { font-size: 26px; }
+.og .logo-rayo { width: 40px; height: 40px; }
+.og .cifras span { min-width: 120px; padding: 10px 16px; font-size: 12px; }
+.og .cifras b { font-size: 34px; }
+.og .portada-wa { font-size: 28px; padding: 10px 24px 10px 10px; }
+.og .portada-wa small { font-size: 13px; }
+.og .wa-icono { width: 46px; height: 46px; padding: 8px; }

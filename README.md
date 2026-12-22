@@ -1,20 +1,23 @@
-# Fratelli Motos · vitrina
+# AMEH Electronics · catálogo
 
-SPA solo front con el kit ISWC por CDN. Ruteo por hash; contacto por WhatsApp.
+Catálogo de electrodomésticos en GitHub Pages: SPA solo front con el kit ISWC por CDN, rutas por hash y contacto por WhatsApp con la asesora (Ana Hernández, 300 483 2643).
 
-- Local: `python -m http.server 8765` y abrir http://localhost:8765
-- Datos: `data/productos.json` (precios, bonos, características, fotos). `tienda.carrito: true` enciende el carrito.
-- Diseño: reglas obligatorias en [DISENO.md](DISENO.md); índice de documentos en [AGENTS.md](AGENTS.md).
-- Fotos: rutas de `imagenes` en el JSON, archivos en `img/`.
+- Publicado: https://jeff-aporta.github.io/ameh-electronics/
+- Local: `python -m http.server 8766` y abrir http://localhost:8766
 
-## Paletas Fratelli (plugin iswc)
+## Datos: un SQLite editable genera todo lo estático
 
-Se publican en `dist/cdn/plugin.json` + `dist/cdn/palettes/*.json`. Cualquier app que use el kit por CDN las carga así y quedan en su `<iswc-palette-selector>`:
+`datos/catalogo.sqlite` es la fuente de verdad (esquema en `datos/esquema.sql`): tienda, categorías, productos, especificaciones e imágenes. Se edita con cualquier cliente SQLite y luego:
 
-```html
-<script type="application/json" data-iswc-plugin>
-{ "usuario": "Jeff-Aporta", "repo": "fratelli-motos-shop", "sha": "<sha de 40>", "tipo": "paletas", "paletaDefecto": "fratelli" }
-</script>
+```
+python scripts/generar.py
 ```
 
-o en JS: `await iswcLoader.cargarPlugin({ usuario: 'Jeff-Aporta', repo: 'fratelli-motos-shop', sha: '<sha de 40>', tipo: 'paletas' })`.
+regenera `data/productos.json` (lo que lee la app), `catalogo-ameh.pdf` (catálogo en 3 columnas) e `img/og-ameh.jpg` (vista previa al compartir). Sin APIs ni workers: Pages solo sirve archivos.
+
+- Requisitos: Python 3 con Pillow y PyMuPDF, y Chromium (variable `AMEH_CHROME` o el de Playwright).
+- `python scripts/generar.py --sin-pdf` solo rehace el JSON.
+- `python scripts/importar.py <catalogo.json>` rehace la base desde un catálogo unido (solo para reimportar una lista de precios completa).
+- Fotos: `img/p/<id>-<n>.webp` (900 px); el PDF usa miniaturas JPEG que se cachean en `.cache/`.
+
+Diseño: reglas obligatorias en [DISENO.md](DISENO.md); índice de documentos en [AGENTS.md](AGENTS.md).
