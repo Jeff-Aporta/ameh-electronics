@@ -1,106 +1,248 @@
-// Verificación WHAT del catálogo AMEH con Playwright (servidor local).
-// Uso:  set NODE_PATH=<ruta con node_modules de playwright> && node tests/verificar.cjs
-// La base por defecto es http://localhost:8766 (python -m http.server 8766).
+// Verificación WHAT del catálogo AMEH con Playwright (servidor local o sitio publicado).
+// Uso:  NODE_PATH=<carpeta con node_modules de playwright> node tests/verificar.cjs
+// Base por defecto: http://localhost:8766 (python3 -m http.server 8766). AMEH_BASE apunta a otro sitio; AMEH_CHROME, a otro Chromium.
 
 const { chromium } = require('playwright');
 
-const BASE = process.env.AMEH_BASE ?? 'http://localhost:8766';
-const NAVEGADOR = process.env.AMEH_CHROME
-  ?? 'C:/Users/jeffr/AppData/Local/ms-playwright/chromium-1260/chrome-win64/chrome.exe';
-const RUTAS = ['#/', '#/catalogo', '#/catalogo/refrigeracion', '#/contacto'];
+const BASE = (process.env.AMEH_BASE ?? 'http://localhost:8766').replace(/\/$/, '');
 const fallos = [];
 const pasos = [];
 
 function anotar(nombre, ok, detalle = '') {
-  const linea = `${ok ? 'OK  ' : 'FALLO'} ${nombre}${detalle ? ` — ${detalle}` : ''}`;
+  const linea = `${ok ? 'OK   ' : 'FALLO'} ${nombre}${detalle ? ` — ${detalle}` : ''}`;
   pasos.push(linea);
   console.log(linea);
   if (!ok) fallos.push(nombre);
 }
 
-/** Espera a que la vista de la ruta esté pintada. */
-async function irA(page, ruta) {
-  await page.evaluate((destino) => { window.location.hash = destino; }, ruta);
-  await page.waitForTimeout(900);
+const estado = (obj) => `${BASE}/?s=${Buffer.from(JSON.stringify(obj)).toString('base64url')}`;
+const tarjetas = (page) => page.locator('ame-feed ame-producto-card').count();
+
+/** Baja hasta que el feed termina («Viste los N productos»), pulsando «Ver más» cuando aparece. */
+async function hastaElFinal(page, ambito = 'ame-feed') {
+  for (let i = 0; i < 400; i += 1) {
+    if (await page.locator(`${ambito} .feed-fin`).count()) return true;
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const mas = page.locator(`${ambito} .ver-mas`);
+    if (await mas.count()) await mas.first().click().catch(() => {});
+    await page.waitForTimeout(60);
+  }
+  return false;
 }
 
 async function main() {
-  const navegador = await chromium.launch({ executablePath: NAVEGADOR });
+  const navegador = await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});
   const contexto = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
   const page = await contexto.newPage();
   const errores = [];
-  page.on('console', (mensaje) => {
-    if (mensaje.type() === 'error') errores.push(`console: ${mensaje.text()}`);
-  });
-  page.on('pageerror', (error) => errores.push(`pageerror: ${error.message}`));
-  // Todo recurso propio (íconos, fotos, datos) debe existir: un 404 en cualquier punto del recorrido falla.
   const faltantes = new Set();
-  page.on('response', (respuesta) => {
-    if (respuesta.status() === 404 && respuesta.url().startsWith(BASE)) faltantes.add(respuesta.url().slice(BASE.length));
-  });
+  page.on('console', (m) => { if (m.type() === 'error') errores.push(`console: ${m.text()}`); });
+  page.on('pageerror', (e) => errores.push(`pageerror: ${e.message}`));
+  page.on('response', (r) => { if (r.status() === 404 && r.url().startsWith(BASE)) faltantes.add(r.url().slice(BASE.length)); });
 
-  await page.goto(`${BASE}/index.html`, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2500);
+  const datos = await (await fetch(`${BASE}/data/productos.json`)).json();
+  const total = datos.productos.length;
+  const sinPrecio = (p) => !Number.isFinite(p.precio);
+  const muestra = datos.productos.find((p) => p.referencia && p.precio);
+  const abrir = async (url, espera = 'ame-producto-card, ame-producto, ame-contacto') => {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector(espera, { timeout: 20000 }).catch(() => {});
+    await page.waitForFunction(() => document.documentElement.hasAttribute('data-listo'), null, { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(400);
+  };
 
-  // Criterio 1: las rutas cargan sin errores de consola.
-  for (const ruta of RUTAS) {
+  // Rutas: cada vista carga sin errores de consola.
+  for (const [nombre, destino] of [['inicio', BASE + '/'], ['catálogo', estado({ v: 'catalogo' })], ['ficha', estado({ v: 'producto', id: muestra.id })], ['contacto', estado({ v: 'contacto' })]]) {
     errores.length = 0;
-    await irA(page, ruta);
-    const hayVista = await page.locator('#vista > *').count();
-    anotar(`ruta ${ruta} carga`, hayVista > 0 && errores.length === 0, errores.join(' | '));
+    await abrir(destino);
+    anotar(`la vista ${nombre} carga`, (await page.locator('#vista > *').count()) > 0 && errores.length === 0, errores.join(' | '));
   }
 
-    // Criterio 2: el catálogo muestra 24 productos por página y «Ver más» suma otros 24.
-  const datos = await page.evaluate(async () => (await fetch('data/productos.json')).json());
-  const total = datos.productos.length;
-  await irA(page, '#/catalogo');
-  await page.waitForSelector('ame-producto-card');
-  const cuenta = (await page.locator('#cuenta-catalogo').textContent()) ?? '';
-  anotar('la cuenta del catálogo coincide con el JSON', cuenta.includes(String(total)), `cuenta: ${cuenta.trim()} / json: ${total}`);
-  anotar('primera página de 24 productos', (await page.locator('ame-producto-card').count()) === Math.min(24, total));
-  await page.locator('#ver-mas').click();
-  await page.waitForTimeout(400);
-  anotar('«Ver más» suma 24', (await page.locator('ame-producto-card').count()) === Math.min(48, total));
+  // Home: 20 al empezar, 544 al final, sin duplicados, en el orden de ordenInicio.
+  await abrir(BASE + '/');
+  await page.waitForSelector('ame-feed ame-producto-card');
+  anotar('el feed del home empieza con 20 tarjetas', (await tarjetas(page)) === 20, `hay ${await tarjetas(page)}`);
+  const llego = await hastaElFinal(page);
+  const ids = await page.locator('ame-feed ame-producto-card').evaluateAll((n) => n.map((x) => x.dataset.id));
+  anotar(`el feed del home llega a ${total} tarjetas`, llego && ids.length === total, `hay ${ids.length}`);
+  anotar('el feed no repite productos', new Set(ids).size === ids.length);
+  anotar('el feed sigue el orden de ordenInicio', JSON.stringify(ids) === JSON.stringify(datos.ordenInicio));
+  anotar(`aparece «Viste los ${total} productos»`, ((await page.locator('ame-feed .feed-fin').textContent()) ?? '').includes(`Viste los ${total} productos`));
 
-  // Criterio 3: búsqueda y filtro de categoría.
-  const muestra = datos.productos.find((p) => p.referencia && p.imagenes.length);
-  await irA(page, `#/catalogo?q=${encodeURIComponent(muestra.referencia)}`);
-  const nombres = await page.locator('ame-producto-card .tarjeta-nombre').allTextContents();
-  anotar('buscar por referencia encuentra el producto', nombres.some((n) => n.trim() === muestra.nombre), `buscado: ${muestra.referencia}`);
-  const cat = datos.categorias[0];
-  await irA(page, `#/catalogo/${cat.id}`);
-  const enCat = datos.productos.filter((p) => p.categoria === cat.id).length;
-  const cuentaCat = (await page.locator('#cuenta-catalogo').textContent()) ?? '';
-  anotar(`la categoría ${cat.nombre} filtra`, cuentaCat.includes(String(enCat)), `cuenta: ${cuentaCat.trim()} / esperado: ${enCat}`);
+  // Ficha: carrusel de relacionados y feed completo, ambos en el orden de data/rel.
+  const rel = await (await fetch(`${BASE}/data/rel/${muestra.id}.json`)).json().catch(() => null);
+  await abrir(estado({ v: 'producto', id: muestra.id }));
+  await page.waitForSelector('.seccion-feed ame-feed ame-producto-card', { timeout: 15000 }).catch(() => {});
+  const carril = await page.locator('.seccion-rel .carril ame-producto-card').evaluateAll((n) => n.map((x) => x.dataset.id ?? x.querySelector('a')?.getAttribute('href')));
+  anotar('hay datos de relacionados (data/rel/<id>.json)', Boolean(rel && Array.isArray(rel.rel)));
+  if (rel) {
+    const hrefs = await page.locator('.seccion-rel .carril ame-producto-card a.tarjeta-enlace').evaluateAll((n) => n.map((x) => JSON.parse(atob(new URL(x.href).searchParams.get('s').replace(/-/g, '+').replace(/_/g, '/'))).id));
+    anotar('el carrusel de relacionados sigue el orden de data/rel', JSON.stringify(hrefs) === JSON.stringify(rel.rel.slice(0, 12)), hrefs.slice(0, 3).join(','));
+  }
+  void carril;
+  const finRel = await hastaElFinal(page, '.seccion-feed ame-feed');
+  const idsRel = await page.locator('.seccion-feed ame-feed ame-producto-card').evaluateAll((n) => n.map((x) => x.dataset.id));
+  anotar(`el feed «También te puede interesar» llega a ${total - 1} sin repetir ni incluir el actual`, finRel && idsRel.length === total - 1 && new Set(idsRel).size === idsRel.length && !idsRel.includes(muestra.id), `hay ${idsRel.length}`);
 
-  // Criterio 4: la ficha muestra precio y el WhatsApp lleva asesora y referencia.
-  await irA(page, `#/producto/${muestra.id}`);
-  const wa = await page.locator('.acciones-producto iswc-button').getAttribute('href');
-  anotar('la ficha enlaza a WhatsApp con la referencia', Boolean(wa && wa.startsWith(datos.contacto.whatsapp) && decodeURIComponent(wa).includes(muestra.referencia)));
-  anotar('la ficha nombra a la asesora', ((await page.locator('ame-producto').textContent()) ?? '').includes(datos.contacto.asesora));
+  // Volver atrás desde la tarjeta 60 restaura cantidad y scroll.
+  await abrir(BASE + '/');
+  for (let i = 0; i < 20 && (await tarjetas(page)) < 60; i += 1) {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const mas = page.locator('ame-feed .ver-mas');
+    if (await mas.count()) await mas.first().click().catch(() => {});
+    await page.waitForTimeout(150);
+  }
+  const t60 = page.locator('ame-feed ame-producto-card').nth(59);
+  await t60.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  const yAntes = await page.evaluate(() => window.scrollY);
+  await t60.locator('a.tarjeta-enlace').click();
+  await page.waitForSelector('ame-producto .detalle');
+  const yFicha = await page.evaluate(() => window.scrollY);
+  const tituloEnVista = await page.evaluate(() => {
+    const t = document.querySelector('.detalle-nombre').getBoundingClientRect();
+    const pr = document.querySelector('.caja-compra .precio-actual, .caja-compra .precio-consultar').getBoundingClientRect();
+    const cab = document.querySelector('ame-cabecera').getBoundingClientRect();
+    return t.top >= cab.bottom - 1 && pr.bottom <= innerHeight;
+  });
+  anotar('al entrar a la ficha el scroll queda en 0', yFicha === 0, `scrollY ${yFicha}`);
+  anotar('el título y el precio quedan en el viewport, bajo la cabecera', tituloEnVista);
+  await page.goBack();
+  await page.waitForSelector('ame-feed ame-producto-card');
+  await page.waitForTimeout(600);
+  const despues = { n: await tarjetas(page), y: await page.evaluate(() => window.scrollY) };
+  anotar('volver atrás restaura al menos 60 tarjetas', despues.n >= 60, `hay ${despues.n}`);
+  anotar('volver atrás restaura el scroll (± 200 px)', Math.abs(despues.y - yAntes) <= 200, `antes ${yAntes}, después ${despues.y}`);
 
-  // Criterio 5: el PDF del catálogo existe.
-  const pdf = await page.evaluate(async (ruta) => (await fetch(ruta, { method: 'HEAD' })).status, datos.pdf);
-  anotar('el catálogo PDF se sirve', pdf === 200, `estado: ${pdf}`);
+  // Catálogo: Refrigeración por scroll y búsqueda por referencia.
+  const refri = datos.productos.filter((p) => p.categoria === 'refrigeracion').length;
+  await abrir(estado({ v: 'catalogo', cat: 'refrigeracion' }), 'ame-feed ame-producto-card');
+  await hastaElFinal(page);
+  anotar(`filtrar Refrigeración da ${refri} por scroll`, (await tarjetas(page)) === refri, `hay ${await tarjetas(page)}`);
+  await abrir(estado({ v: 'catalogo', q: muestra.referencia }), 'ame-feed ame-producto-card');
+  const nombres = await page.locator('ame-feed .tarjeta-nombre').allTextContents();
+  anotar('buscar por referencia encuentra el producto', nombres.some((n) => n.trim() === muestra.nombre), muestra.referencia);
 
-  // Criterio 6: sin scroll horizontal en 375x812 y 1366x768.
-  for (const tamano of [{ width: 375, height: 812 }, { width: 1366, height: 768 }]) {
-    await page.setViewportSize(tamano);
-    for (const ruta of RUTAS) {
-      await irA(page, ruta);
-      const medida = await page.evaluate(() => ({
-        scroll: document.documentElement.scrollWidth,
-        ancho: window.innerWidth,
-      }));
-      anotar(`sin scroll horizontal en ${tamano.width}x${tamano.height} (${ruta})`, medida.scroll <= medida.ancho + 1,
-        `scrollWidth ${medida.scroll} vs ${medida.ancho}`);
+  // PDF.
+  await abrir(BASE + '/');
+  const cta = await page.locator('iswc-button[href$=".pdf"]:not(.descargar-pdf)').evaluateAll((n) => n.map((x) => [x.getAttribute('target'), x.hasAttribute('download')]));
+  anotar('todo CTA al PDF abre en pestaña nueva y no lleva download', cta.length > 0 && cta.every(([t, d]) => t === '_blank' && !d), JSON.stringify(cta));
+  const desc = await page.locator('.descargar-pdf').first().getAttribute('download');
+  anotar('«Descargar PDF» sí lleva download', desc === 'catalogo-ameh.pdf');
+  const pdf = await page.evaluate(async (r) => (await fetch(r, { method: 'HEAD' })).status, datos.pdf);
+  anotar('el catálogo PDF se sirve', pdf === 200, `estado ${pdf}`);
+
+  // Ancho completo a 1920.
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await abrir(BASE + '/', 'ame-feed ame-producto-card');
+  const ancho = await page.evaluate(() => {
+    const r = document.querySelector('ame-feed .rejilla-productos').getBoundingClientRect();
+    return { w: r.width, x: r.left, vw: innerWidth };
+  });
+  anotar('a 1920 la rejilla ocupa ≥ 96 % del ancho y arranca a ≤ 32 px', ancho.w >= ancho.vw * 0.96 && ancho.x <= 32, `${Math.round(ancho.w)} de ${ancho.vw}, x=${ancho.x}`);
+
+  // Sin scroll horizontal en las vistas, a cuatro anchos.
+  const vistas = [BASE + '/', estado({ v: 'catalogo' }), estado({ v: 'producto', id: muestra.id }), estado({ v: 'contacto' })];
+  for (const w of [375, 768, 1366, 1920]) {
+    await page.setViewportSize({ width: w, height: w < 600 ? 812 : 768 });
+    for (const u of vistas) {
+      await abrir(u);
+      const m = await page.evaluate(() => ({ s: document.documentElement.scrollWidth, a: innerWidth }));
+      anotar(`sin scroll horizontal a ${w} (${u.includes('?s=') ? 'vista ' + u.slice(-6) : 'inicio'})`, m.s <= m.a + 1, `${m.s} vs ${m.a}`);
     }
   }
 
+  // Móvil: navegación inferior en el home, barra de compra en la ficha.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await abrir(BASE + '/');
+  anotar('en móvil la navegación inferior es visible en el home', await page.locator('ame-nav-inferior .nav-fila').isVisible());
+  await abrir(estado({ v: 'producto', id: muestra.id }));
+  anotar('en móvil la barra de compra es visible en la ficha', await page.locator('.barra-compra').isVisible());
+  anotar('en móvil la navegación inferior se oculta en la ficha', !(await page.locator('ame-nav-inferior .nav-fila').isVisible()));
+
+  // Escritorio: caja de compra sticky.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await abrir(estado({ v: 'producto', id: muestra.id }));
+  anotar('en escritorio la caja de compra es sticky', (await page.locator('.caja-compra').evaluate((n) => getComputedStyle(n).position)) === 'sticky');
+
+  // Radio, tamaños y WhatsApp.
+  await abrir(BASE + '/', 'ame-feed ame-producto-card');
+  const medidas = await page.evaluate(() => {
+    const px = (el, p) => parseFloat(getComputedStyle(el)[p]);
+    const probe = document.createElement('div');
+    probe.style.borderRadius = 'var(--iswc-radius)';
+    document.body.append(probe);
+    const radioKit = getComputedStyle(probe).borderTopLeftRadius;
+    probe.remove();
+    const t = document.querySelector('ame-feed .tarjeta');
+    return {
+      radioKit, radio: getComputedStyle(t).borderTopLeftRadius,
+      titulo: px(t.querySelector('.tarjeta-nombre'), 'fontSize'), precio: px(t.querySelector('.precio-actual, .precio-consultar'), 'fontSize'),
+      secciones: [...document.querySelectorAll('.seccion-titulo')].map((e) => px(e, 'fontSize')),
+    };
+  });
+  anotar('el radio de la tarjeta es el del kit', medidas.radio === medidas.radioKit, `${medidas.radio} vs ${medidas.radioKit}`);
+  anotar('título de tarjeta ≤ 15 px y precio ≤ 17 px', medidas.titulo <= 15 && medidas.precio <= 17, `${medidas.titulo}/${medidas.precio}`);
+  anotar('títulos de sección ≤ 21 px', medidas.secciones.every((s) => s <= 21), medidas.secciones.join(','));
+  const wa = await page.evaluate(() => {
+    const lienzo = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const rgb = (c) => { lienzo.clearRect(0, 0, 1, 1); lienzo.fillStyle = '#000'; lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1); return [...lienzo.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
+    const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    return [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => {
+      const cs = getComputedStyle(a);
+      const f = rgb(cs.backgroundColor), t = rgb(cs.color);
+      const [a1, a2] = [lum(f), lum(t)].sort((x, y) => y - x);
+      return { fondo: cs.backgroundColor, ratio: (a1 + 0.05) / (a2 + 0.05), fondoVisible: cs.backgroundColor !== 'rgba(0, 0, 0, 0)' };
+    });
+  });
+  anotar('todo enlace de WhatsApp usa rgb(37, 211, 102) con contraste ≥ 4.5', wa.length > 0 && wa.every((w) => w.fondo === 'rgb(37, 211, 102)' && w.ratio >= 4.5), JSON.stringify(wa.slice(0, 2)));
+  const hrefWa = await page.locator('ame-feed ame-producto-card a.wa').first().getAttribute('href');
+  const idTarjeta = await page.locator('ame-feed ame-producto-card').first().getAttribute('data-id');
+  const textoWa = decodeURIComponent(hrefWa.split('text=')[1]);
+  const prod = datos.productos.find((p) => p.id === idTarjeta);
+  anotar('el mensaje de WhatsApp termina con la URL /p/<id>.html y la referencia aparece una vez', textoWa.trimEnd().endsWith(`/p/${idTarjeta}.html`) && (textoWa.split(prod.referencia).length - 1) <= 1, textoWa.slice(0, 120));
+
+  // Ficha: tamaños.
+  await abrir(estado({ v: 'producto', id: muestra.id }));
+  const ficha = await page.evaluate(() => ({ t: parseFloat(getComputedStyle(document.querySelector('.detalle-nombre')).fontSize), p: parseFloat(getComputedStyle(document.querySelector('.caja-compra .precio-actual')).fontSize) }));
+  anotar('el título de la ficha mide ≤ 26 px y el precio es mayor', ficha.t <= 26 && ficha.p > ficha.t, `${ficha.t}/${ficha.p}`);
+
+  // SPA ?s=: sin recarga, sin #/, recargar conserva, atrás/adelante y enlaces viejos.
+  await abrir(BASE + '/', 'ame-feed ame-producto-card');
+  await page.evaluate(() => { window.__marca = 7; });
+  await page.locator('ame-feed ame-producto-card a.tarjeta-enlace').first().click();
+  await page.waitForSelector('ame-producto .detalle');
+  const urlFicha = page.url();
+  await page.locator('.ruta-miga a').nth(1).click();
+  await page.waitForSelector('ame-catalogo');
+  await page.locator('a.chip-cat[data-cat="cocina"]').click();
+  await page.waitForTimeout(500);
+  anotar('navegar inicio → ficha → catálogo no recarga el documento', (await page.evaluate(() => window.__marca)) === 7);
+  anotar('la URL lleva ?s= y nunca #/', page.url().includes('?s=') && !page.url().includes('#/'), page.url());
+  await page.reload();
+  await page.waitForSelector('ame-catalogo ame-producto-card');
+  const cuenta = (await page.locator('#cuenta-catalogo').textContent()) ?? '';
+  anotar('recargar una vista filtrada abre lo mismo', cuenta.includes(String(datos.productos.filter((p) => p.categoria === 'cocina').length)), cuenta);
+  await page.goBack();
+  await page.waitForSelector('ame-catalogo');
+  await page.goForward();
+  await page.waitForSelector('ame-catalogo');
+  anotar('atrás y adelante funcionan', page.url().includes('?s='));
+  void urlFicha;
+  await page.goto(`${BASE}/index.html#/producto/${muestra.id}`);
+  await page.waitForSelector('ame-producto .detalle');
+  anotar('un enlace viejo #/producto/<id> termina en su ?s=', page.url().includes('?s=') && !page.url().includes('#/'), page.url());
+  // Sin hash tras recorrer filtros.
+  await abrir(estado({ v: 'catalogo' }), 'ame-feed ame-producto-card');
+  await page.locator('#filtro-obsequio').click().catch(() => {});
+  await page.waitForTimeout(400);
+  anotar('filtrar nunca deja #/ en la URL', !page.url().includes('#/'), page.url());
+  void sinPrecio;
+
   anotar('ningún recurso propio da 404', faltantes.size === 0, [...faltantes].join(', '));
+  anotar('la consola queda sin errores', errores.length === 0, errores.slice(0, 3).join(' | '));
 
   await navegador.close();
-  console.log(pasos.join('\n'));
   console.log(`\nTotal: ${pasos.length} | fallos: ${fallos.length}`);
   if (fallos.length) {
     console.log(`FALLOS: ${fallos.join(', ')}`);

@@ -1,71 +1,50 @@
-// Arranque y ruteo de la tienda (rutas por hash, relativas y sin barra inicial).
+// Arranque y ruteo de la tienda: la vista sale de `?s=` (ver ruta.js) y se repinta con el evento `ame:ruta`.
 
 import { obtenerDatos } from './datos.js';
 import { iniciarEfectos } from './efectos.js';
+import { estadoActual, iniciarRuta } from './ruta.js';
 
 const TAGS = [
-  'iswc-details',
-  'iswc-app-shell',
-  'iswc-button',
-  'iswc-heading',
-  'iswc-carousel',
-  'iswc-carousel-item',
-  'iswc-icon',
-  'iswc-select',
-  'iswc-option',
-  'iswc-slider',
-  'iswc-input',
-  'iswc-badge',
-  'iswc-tag',
-  'iswc-breadcrumb',
-  'iswc-breadcrumb-item',
-  'iswc-divider',
-  'iswc-empty-state',
-  'iswc-figure',
-  'iswc-drawer',
-  'iswc-theme-toggle',
-  'iswc-palette-selector',
-  'iswc-switch',
+  'iswc-details', 'iswc-button', 'iswc-heading', 'iswc-carousel', 'iswc-carousel-item', 'iswc-icon', 'iswc-select', 'iswc-option',
+  'iswc-slider', 'iswc-input', 'iswc-badge', 'iswc-tag', 'iswc-divider', 'iswc-empty-state', 'iswc-figure', 'iswc-drawer',
+  'iswc-theme-toggle', 'iswc-palette-selector', 'iswc-switch', 'iswc-skeleton',
 ];
 
-/** Ruta actual (sin el "#/" inicial) y sus parámetros (?q=…&marca=…). */
-function ruta() {
-  const [camino, consulta = ''] = location.hash.replace(/^#\/?/, '').split('?');
-  return { partes: camino.split('/').filter(Boolean), parametros: Object.fromEntries(new URLSearchParams(consulta)) };
-}
+const TITULO = 'AMEH Electronics · Catálogo de electrodomésticos';
+let datosGlobales = null;
 
-/** Construye el nodo de la vista que corresponde a la ruta. */
-function nodoVista({ partes, parametros }) {
-  if (!partes.length) return document.createElement('ame-inicio');
-  if (partes[0] === 'catalogo') {
-    const nodo = document.createElement('ame-catalogo');
-    if (partes[1]) nodo.categoriaInicial = decodeURIComponent(partes[1]);
-    nodo.parametros = parametros;
-    return nodo;
+/** Construye el nodo de la vista que corresponde al estado. */
+function nodoVista(estado, popstate) {
+  let nodo;
+  if (estado.v === 'catalogo') {
+    nodo = document.createElement('ame-catalogo');
+    nodo.estado = estado;
+  } else if (estado.v === 'producto') {
+    nodo = document.createElement('ame-producto');
+    nodo.idProducto = estado.id ?? '';
+  } else if (estado.v === 'contacto') {
+    nodo = document.createElement('ame-contacto');
+  } else {
+    nodo = document.createElement('ame-inicio');
   }
-  if (partes[0] === 'producto') {
-    const nodo = document.createElement('ame-producto');
-    nodo.idProducto = partes[1] ?? '';
-    return nodo;
-  }
-  if (partes[0] === 'contacto') return document.createElement('ame-contacto');
-  const nodo = document.createElement('iswc-empty-state');
-  nodo.setAttribute('icono', 'mdi:map-marker');
-  nodo.setAttribute('titulo', 'Página no encontrada');
-  nodo.setAttribute('texto', 'La ruta que buscas no existe en el catálogo.');
+  nodo.restaurar = popstate;
   return nodo;
 }
 
-/** Pinta la vista de la ruta actual. */
-async function pintar() {
+/** Pinta la vista de la ruta actual. Al entrar a una vista el scroll queda en 0; solo `popstate` restaura el feed. */
+async function pintar(detalle = {}) {
   const vista = document.getElementById('vista');
   if (!vista) return;
+  const popstate = detalle.popstate === true;
   try {
-    const datos = await obtenerDatos();
-    const nodo = nodoVista(ruta());
-    if ('datos' in nodo) nodo.datos = datos;
+    const datos = datosGlobales ?? (datosGlobales = await obtenerDatos());
+    const estado = estadoActual();
+    const nodo = nodoVista(estado, popstate);
+    nodo.datos = datos;
     vista.replaceChildren(nodo);
-    window.scrollTo({ top: 0 });
+    for (const tag of ['ame-cabecera', 'ame-nav-inferior']) document.querySelector(tag)?.marcar(estado);
+    document.title = estado.v === 'producto' && nodo.datos ? `${datos.productos.find((p) => p.id === estado.id)?.nombre ?? 'Producto'} | AMEH Electronics` : TITULO;
+    if (!(popstate && (estado.v === 'inicio' || estado.v === 'catalogo'))) window.scrollTo({ top: 0, behavior: 'instant' });
   } catch (error) {
     vista.replaceChildren();
     const aviso = document.createElement('iswc-empty-state');
@@ -78,11 +57,15 @@ async function pintar() {
 }
 
 async function arrancar() {
+  history.scrollRestoration = 'manual';
   const loader = globalThis.iswcLoader;
   await loader.load(...TAGS);
   await import('./componentes.js');
+  iniciarRuta();
+  const datos = (datosGlobales = await obtenerDatos());
+  for (const tag of ['ame-cabecera', 'ame-nav-inferior', 'ame-pie']) document.querySelector(tag).datos = datos;
   iniciarEfectos(document.getElementById('vista'));
-  window.addEventListener('hashchange', pintar);
+  window.addEventListener('ame:ruta', (e) => pintar(e.detail));
   await pintar();
   document.documentElement.setAttribute('data-listo', '');
 }

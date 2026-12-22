@@ -54,46 +54,9 @@
   </head>
   <body>
     <ame-nieve class="nieve"></ame-nieve>
-    <iswc-app-shell id="shell" brand="AMEH Electronics" brand-href="#/" toast="bottom-end">
-      <span slot="brand" class="marca"><iswc-icon class="marca-icono" icon="mdi:lightning-bolt-circle"></iswc-icon><span class="marca-nombre">AMEH</span><span class="marca-sub">ELECTRONICS</span></span>
-      <iswc-button slot="nav" variant="text" href="#/">Inicio</iswc-button>
-      <iswc-button slot="nav" variant="text" href="#/catalogo">Catálogo</iswc-button>
-      <iswc-button slot="nav" variant="text" href="#/contacto">Contacto</iswc-button>
-      <iswc-theme-toggle slot="actions" scope="root" dark></iswc-theme-toggle>
-      <iswc-button slot="actions" variant="filled" href="https://wa.me/573004832643" target="_blank" class="accion-wa">
-        <iswc-icon slot="start" icon="mdi:whatsapp"></iswc-icon>
-        <span class="txt-wa">Ana Hernández · 300 483 2643</span>
-      </iswc-button>
-      <div id="vista" class="vista" role="main"></div>
-      <div slot="footer" class="pie">
-        <div class="pie-rejilla">
-          <div class="pie-col">
-            <span class="marca marca-pie"><iswc-icon class="marca-icono" icon="mdi:lightning-bolt-circle"></iswc-icon><span class="marca-nombre">AMEH</span><span class="marca-sub">ELECTRONICS</span></span>
-            <p class="pie-eslogan">Tecnología y hogar en un solo lugar.</p>
-            <div class="pie-modo">
-              <iswc-palette-selector scope="root" aria-label="Paleta de color"></iswc-palette-selector>
-              <iswc-theme-toggle scope="root" dark></iswc-theme-toggle>
-              <ame-animaciones></ame-animaciones>
-            </div>
-          </div>
-          <div class="pie-col">
-            <strong class="pie-titulo">Catálogo</strong>
-            <iswc-button variant="text" href="#/catalogo/refrigeracion">Refrigeración</iswc-button>
-            <iswc-button variant="text" href="#/catalogo/lavado">Lavado y planchado</iswc-button>
-            <iswc-button variant="text" href="#/catalogo/tv-video">TV y video</iswc-button>
-            <iswc-button variant="text" href="#/catalogo/cocina">Cocina</iswc-button>
-          </div>
-          <div class="pie-col">
-            <strong class="pie-titulo">Contacto</strong>
-            <iswc-button variant="text" href="https://wa.me/573004832643" target="_blank"><iswc-icon slot="start" icon="mdi:whatsapp"></iswc-icon>Ana Hernández · 300 483 2643</iswc-button>
-            <iswc-button variant="text" href="#/contacto"><iswc-icon slot="start" icon="mdi:email-outline"></iswc-icon>Escríbenos</iswc-button>
-            <iswc-button variant="text" href="catalogo-ameh.pdf" target="_blank" download><iswc-icon slot="start" icon="mdi:file-pdf-box"></iswc-icon>Catálogo en PDF</iswc-button>
-          </div>
-        </div>
-      </div>
-    </iswc-app-shell>
-    <iswc-button class="wa-flotante" variant="filled" href="https://wa.me/573004832643?text=Hola%20Ana%2C%20quiero%20asesor%C3%ADa%20sobre%20el%20cat%C3%A1logo%20de%20AMEH%20Electronics." target="_blank" aria-label="Escribir por WhatsApp">
-      <iswc-icon icon="mdi:whatsapp"></iswc-icon>
-    </iswc-button>
+    <ame-cabecera id="cabecera"></ame-cabecera>
+    <main id="vista" class="vista"></main>
+    <ame-pie></ame-pie>
+    <ame-nav-inferior></ame-nav-inferior>
   </body>
 </html>

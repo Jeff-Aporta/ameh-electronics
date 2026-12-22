@@ -36,6 +36,7 @@ ICONOS_APP = [
     'mdi:arrow-right', 'mdi:check-circle-outline', 'mdi:email-outline', 'mdi:file-pdf-box', 'mdi:gift-outline',
     'mdi:help-circle-outline', 'mdi:lightning-bolt-circle', 'mdi:magnify', 'mdi:map-marker', 'mdi:phone',
     'mdi:shape-outline', 'mdi:tag-outline', 'mdi:tune-variant', 'mdi:whatsapp',
+    'mdi:home-outline', 'mdi:view-grid-outline', 'mdi:arrow-up', 'mdi:download', 'mdi:close-circle', 'mdi:headset',
 ]
 ICONOS_KIT = [
     'mdi:chevron-left', 'mdi:chevron-right', 'mdi:chevron-down', 'mdi:chevron-up', 'mdi:close', 'mdi:check',
@@ -69,6 +70,21 @@ def leer():
     return tienda, categorias, productos
 
 
+def orden_inicio(categorias, productos):
+    """Orden del home («Para ti»): con foto y precio, intercalando categorías por turnos (en cada una, de mayor a menor precio);
+    luego con foto y sin precio; al final sin foto."""
+    con_foto = lambda p: bool(p.get('imagenes'))
+    con_precio = lambda p: p.get('precio') is not None
+    por_cat = {c['id']: sorted([p for p in productos if con_foto(p) and con_precio(p) and p['categoria'] == c['id']], key=lambda p: -p['precio']) for c in categorias}
+    turnos, i = [], 0
+    while any(len(v) > i for v in por_cat.values()):
+        turnos += [v[i]['id'] for v in por_cat.values() if len(v) > i]
+        i += 1
+    resto_foto = [p['id'] for p in productos if con_foto(p) and not con_precio(p)]
+    sin_foto = [p['id'] for p in productos if not con_foto(p)]
+    return turnos + resto_foto + sin_foto
+
+
 def escribir_json(tienda, categorias, productos):
     datos = {
         'tienda': {'nombre': tienda['nombre'], 'url': tienda['url']},
@@ -84,6 +100,7 @@ def escribir_json(tienda, categorias, productos):
         'pdf': SALIDA_PDF.name,
         'generado': date.today().isoformat(),
         'categorias': categorias,
+        'ordenInicio': orden_inicio(categorias, productos),
         'productos': productos,
     }
     SALIDA_JSON.write_text(json.dumps(datos, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
