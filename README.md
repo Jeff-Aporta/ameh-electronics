@@ -15,6 +15,7 @@ python scripts/generar.py
 
 regenera `data/productos.json` (lo que lee la app), `catalogo-ameh.pdf` (catálogo en 3 columnas) e `img/og-ameh.jpg` (vista previa al compartir). Sin APIs ni workers: Pages solo sirve archivos.
 
+- Relacionados: `data/rel/<id>.json` lo genera `scripts/relacionados.py` (embeddings multilingües, venv `/root/.venvs/ameh`, versiones en `requirements-relacionados.txt`). Después de editar productos se corre `python scripts/relacionados.py` y luego `python scripts/generar.py`.
 - Requisitos: Python 3 con Pillow y PyMuPDF, y Chromium (variable `AMEH_CHROME` o el de Playwright).
 - `python scripts/generar.py --sin-pdf` solo rehace el JSON.
 - `python scripts/importar.py <catalogo.json>` rehace la base desde un catálogo unido (solo para reimportar una lista de precios completa).
