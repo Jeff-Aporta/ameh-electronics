@@ -15,6 +15,8 @@ function anotar(nombre, ok, detalle = '') {
   if (!ok) fallos.push(nombre);
 }
 
+/** Código HTTP consumiendo el cuerpo (si no, undici deja el parser en pausa y revienta). */
+const codigo = async (u) => { const r = await fetch(u); await r.arrayBuffer(); return r.status; };
 const estado = (obj) => `${BASE}/?s=${Buffer.from(JSON.stringify(obj)).toString('base64url')}`;
 const tarjetas = (page) => page.locator('ame-feed ame-producto-card').count();
 
@@ -283,7 +285,7 @@ async function main() {
   anotar(`sitemap.xml lista ${total + 1} URLs`, (mapa.match(/<loc>/g) ?? []).length === total + 1);
   const robots = await (await fetch(`${BASE}/robots.txt`)).text();
   anotar('robots.txt apunta al sitemap', /Sitemap: .*sitemap\.xml/.test(robots));
-  const estaticos = await Promise.all(['favicon.ico', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-maskable-512.png'].map(async (r) => [r, (await fetch(`${BASE}/${r}`)).status]));
+  const estaticos = await Promise.all(['favicon.ico', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-maskable-512.png'].map(async (r) => [r, (await codigo(`${BASE}/${r}`))]));
   anotar('favicon.ico, manifest e íconos responden 200', estaticos.every(([, c]) => c === 200), JSON.stringify(estaticos.filter(([, c]) => c !== 200)));
   const manifiesto = await (await fetch(`${BASE}/manifest.webmanifest`)).json();
   anotar('el manifest tiene íconos 192 y 512 normales y maskable', ['192x192', '512x512'].every((t) => ['any', 'maskable'].every((f) => manifiesto.icons.some((i) => i.sizes === t && i.purpose === f))));
