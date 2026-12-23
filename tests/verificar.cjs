@@ -251,6 +251,71 @@ async function main() {
   anotar('filtrar nunca deja #/ en la URL', !page.url().includes('#/'), page.url());
   void sinPrecio;
 
+  // SEO: páginas estáticas por producto, sitemap, robots, íconos y manifest.
+  const sitioAbs = datos.tienda.url.replace(/\/$/, '');
+  const aLocal = (u) => u.replace(sitioAbs, BASE);
+  const malas = [];
+  const imagenes = new Set();
+  const idsTodos = datos.productos.map((p) => p.id);
+  for (let i = 0; i < idsTodos.length; i += 24) {
+    await Promise.all(idsTodos.slice(i, i + 24).map(async (id) => {
+      const r = await fetch(`${BASE}/p/${id}.html`);
+      const h = await r.text();
+      const meta = (re) => (h.match(re) ?? [])[1];
+      const ld = (h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) ?? [])[1];
+      let json = null;
+      try { json = JSON.parse(ld.split('<\\/').join('</')); } catch { /* inválido */ }
+      const prod = Array.isArray(json) ? json.find((x) => x['@type'] === 'Product') : null;
+      const producto = datos.productos.find((x) => x.id === id);
+      const ok = r.status === 200 && meta(/<title>(.+?)<\/title>/) && meta(/<title>(.+?)<\/title>/).replace(/&quot;|&amp;|&lt;|&gt;/g, '_').length <= 60 && meta(/<meta name="description" content="([^"]+)"/)
+        && meta(/<link rel="canonical" href="([^"]+)"/) === `${sitioAbs}/p/${id}.html` && meta(/<meta property="og:image" content="([^"]+)"/)
+        && prod && prod.name && (Number.isFinite(producto.precio) ? prod.offers?.price === String(producto.precio) : !prod.offers)
+        && !/availability|aggregateRating/.test(ld) && Buffer.byteLength(h) < 6144 && !/loader\.min\.mjs/.test(h);
+      if (!ok) malas.push(id);
+      imagenes.add(meta(/<meta property="og:image" content="([^"]+)"/));
+    }));
+  }
+  anotar(`existen ${total} p/<id>.html con title, description, canonical, og:image y JSON-LD Product válido (< 6 KB, sin el kit)`, malas.length === 0, malas.slice(0, 3).join(','));
+  const sinImagen = [];
+  for (const u of imagenes) { const r = await fetch(aLocal(u)); await r.arrayBuffer(); if (r.status !== 200) sinImagen.push(u); }
+  anotar('todas las og:image responden 200', sinImagen.length === 0, sinImagen.slice(0, 2).join(','));
+  const mapa = await (await fetch(`${BASE}/sitemap.xml`)).text();
+  anotar(`sitemap.xml lista ${total + 1} URLs`, (mapa.match(/<loc>/g) ?? []).length === total + 1);
+  const robots = await (await fetch(`${BASE}/robots.txt`)).text();
+  anotar('robots.txt apunta al sitemap', /Sitemap: .*sitemap\.xml/.test(robots));
+  const estaticos = await Promise.all(['favicon.ico', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-maskable-512.png'].map(async (r) => [r, (await fetch(`${BASE}/${r}`)).status]));
+  anotar('favicon.ico, manifest e íconos responden 200', estaticos.every(([, c]) => c === 200), JSON.stringify(estaticos.filter(([, c]) => c !== 200)));
+  const manifiesto = await (await fetch(`${BASE}/manifest.webmanifest`)).json();
+  anotar('el manifest tiene íconos 192 y 512 normales y maskable', ['192x192', '512x512'].every((t) => ['any', 'maskable'].every((f) => manifiesto.icons.some((i) => i.sizes === t && i.purpose === f))));
+  await nuevaPagina();
+  await page.goto(`${BASE}/p/${muestra.id}.html`, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('ame-producto .detalle', { timeout: 30000 }).catch(() => {});
+  const finalUrl = new URL(page.url());
+  anotar('abrir p/<id>.html termina en la SPA raíz con su ?s= y muestra la ficha', !finalUrl.pathname.includes('/p/') && JSON.parse(Buffer.from(finalUrl.searchParams.get('s') ?? '', 'base64url').toString() || '{}').id === muestra.id && (await page.locator('.detalle-nombre').count()) === 1, finalUrl.href);
+
+  // Compartir: iswc-share-button en tarjetas y ficha con la URL de la página estática.
+  const urlsComp = await page.locator('.caja-compra iswc-share-button, .barra-compra iswc-share-button').evaluateAll((n) => n.map((x) => x.getAttribute('url')));
+  anotar('la ficha tiene iswc-share-button con la URL de su página estática', urlsComp.length >= 1 && urlsComp.every((u) => u === `${sitioAbs}/p/${muestra.id}.html`), urlsComp.join(','));
+  const comp = await page.evaluate(async () => {
+    let llamado = null;
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { llamado = d; } });
+    document.querySelector('.caja-compra iswc-share-button').share?.();
+    await new Promise((r) => setTimeout(r, 300));
+    return llamado;
+  });
+  anotar('con navigator.share simulado se llama con la URL y el texto del producto', Boolean(comp && comp.url === `${sitioAbs}/p/${muestra.id}.html` && comp.text.includes('AMEH Electronics')), JSON.stringify(comp));
+  const copiado = await page.evaluate(async () => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    const b = document.querySelector('.caja-compra iswc-share-button');
+    b.share?.();
+    await new Promise((r) => setTimeout(r, 600));
+    return document.querySelector('iswc-toast')?.textContent ?? document.body.innerText;
+  });
+  anotar('sin Web Share aparece «Enlace copiado»', /Enlace copiado/.test(copiado));
+  await abrir(BASE + '/');
+  const tarj = await page.locator('ame-producto-card .compartir-tarjeta').evaluateAll((n) => n.map((x) => x.getAttribute('url')));
+  anotar('cada tarjeta del home tiene su iswc-share-button con /p/<id>.html', tarj.length >= 20 && tarj.every((u) => /\/p\/[^/]+\.html$/.test(u)), `${tarj.length}`);
+
   anotar('ningún recurso propio da 404', faltantes.size === 0, [...faltantes].join(', '));
   anotar('la consola queda sin errores', errores.length === 0, errores.slice(0, 3).join(' | '));
 

@@ -7,7 +7,7 @@ import { estadoActual, iniciarRuta } from './ruta.js';
 const TAGS = [
   'iswc-details', 'iswc-button', 'iswc-heading', 'iswc-carousel', 'iswc-carousel-item', 'iswc-icon', 'iswc-select', 'iswc-option',
   'iswc-slider', 'iswc-input', 'iswc-badge', 'iswc-tag', 'iswc-divider', 'iswc-empty-state', 'iswc-figure', 'iswc-drawer',
-  'iswc-theme-toggle', 'iswc-palette-selector', 'iswc-switch', 'iswc-skeleton',
+  'iswc-theme-toggle', 'iswc-palette-selector', 'iswc-switch', 'iswc-skeleton', 'iswc-share-button', 'iswc-toast',
 ];
 
 const TITULO = 'AMEH Electronics · Catálogo de electrodomésticos';

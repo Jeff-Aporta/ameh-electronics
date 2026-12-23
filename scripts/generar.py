@@ -42,7 +42,9 @@ ICONOS_KIT = [
     'mdi:chevron-left', 'mdi:chevron-right', 'mdi:chevron-down', 'mdi:chevron-up', 'mdi:close', 'mdi:check',
     'mdi:menu', 'mdi:weather-night', 'mdi:white-balance-sunny', 'mdi:weather-sunny', 'mdi:palette', 'mdi:palette-outline',
     'mdi:close-circle', 'mdi:close-circle-outline', 'mdi:eye-outline', 'mdi:eye-off-outline', 'mdi:menu-down', 'mdi:minus',
-    'mdi:plus', 'mdi:alert-circle-outline', 'mdi:information-outline', 'mdi:check-circle', 'mdi:arrow-left', 'mdi:home',
+    'mdi:plus', 'mdi:share-variant-outline', 'mdi:information',
+    # los usa la galería compartida de la demo (view/demo)
+    'mdi:arrow-collapse-horizontal', 'mdi:open-in-new', 'mdi:format-list-bulleted', 'mdi:code-tags-check', 'mdi:code-tags', 'mdi:content-copy', 'mdi:alert-circle-outline', 'mdi:information-outline', 'mdi:check-circle', 'mdi:arrow-left', 'mdi:home',
 ]
 LADO_MINIATURA = 360   # px: ~150 ppp en una columna de 60 mm, nítido impreso y liviano
 CALIDAD_MINIATURA = 66
@@ -333,6 +335,31 @@ def escribir_favicons(tienda):
     print('img/: favicons')
 
 
+def escribir_manifest(tienda):
+    """favicon.ico (16/32/48), icono-192 y los maskable, derivados de img/icono-512.png, y manifest.webmanifest desde `tienda`."""
+    base = Image.open(RAIZ / 'img' / 'icono-512.png').convert('RGBA')
+    base.save(RAIZ / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+    base.resize((192, 192), Image.LANCZOS).save(RAIZ / 'img' / 'icono-192.png', optimize=True)
+    for lado in (192, 512):
+        # maskable: el ícono ocupa el 70 % central (zona segura) sobre el color de marca a sangre
+        lienzo = Image.new('RGBA', (lado, lado), tienda['color'])
+        interior = base.resize((int(lado * 0.7), int(lado * 0.7)), Image.LANCZOS)
+        lienzo.alpha_composite(interior, ((lado - interior.width) // 2, (lado - interior.height) // 2))
+        lienzo.convert('RGB').save(RAIZ / 'img' / f'icono-maskable-{lado}.png', optimize=True)
+    manifiesto = {
+        'name': f'{tienda["nombre"]} · {tienda["eslogan"]}', 'short_name': 'AMEH', 'lang': 'es-CO', 'start_url': './', 'scope': './',
+        'display': 'standalone', 'theme_color': tienda['color'], 'background_color': '#0f1b2d',
+        'icons': [
+            {'src': 'img/icono-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+            {'src': 'img/icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+            {'src': 'img/icono-maskable-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'maskable'},
+            {'src': 'img/icono-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+        ],
+    }
+    (RAIZ / 'manifest.webmanifest').write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('favicon.ico, íconos 192/maskable y manifest.webmanifest')
+
+
 def main():
     tienda, categorias, productos = leer()
     escribir_json(tienda, categorias, productos)
@@ -341,6 +368,11 @@ def main():
         escribir_pdf(tienda, categorias, productos)
         escribir_og(tienda, productos)
         escribir_favicons(tienda)
+    escribir_manifest(tienda)
+    if '--sin-paginas' not in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import paginas
+        paginas.main(tienda['color'])
 
 
 if __name__ == '__main__':

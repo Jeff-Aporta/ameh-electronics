@@ -44,6 +44,21 @@ export function enlaceWhatsapp(datos, producto) {
   return `${datos.contacto.whatsapp}?text=${encodeURIComponent(textoWhatsapp(datos, producto))}`;
 }
 
+/** Botón de compartir del kit: comparte la página estática del producto (la que lleva los metadatos), nunca el `?s=`. */
+export function botonCompartir(datos, producto, clase = '') {
+  const precioTxt = Number.isFinite(producto.precio) ? ` · ${pesos(producto.precio)}` : '';
+  const boton = crear('iswc-share-button', {
+    clase: `compartir ${clase}`.trim(), 'share-title': producto.nombre, url: urlProducto(producto.id),
+    text: `${producto.nombre}${precioTxt} · AMEH Electronics (asesora ${datos.contacto.asesora})`, 'aria-label': `Compartir ${producto.nombre}`,
+  }, crear('iswc-icon', { icon: 'mdi:share-variant-outline' }));
+  boton.addEventListener('iswc-share', (e) => {
+    if (e.detail?.how !== 'copied') return;
+    const toast = document.querySelector('iswc-toast');
+    if (toast?.create) toast.create('Enlace copiado', { type: 'success' });
+  });
+  return boton;
+}
+
 const textoWa = (datos) => `${datos.contacto.asesora} · ${datos.contacto.telefonoVisible}`;
 
 /** Botón de WhatsApp en su verde de marca (`--ame-whatsapp`). */
@@ -114,6 +129,7 @@ export class AmeProductoCard extends AmeBase {
             producto.obsequio ? crear('div', { clase: 'tarjeta-obsequio' }, 'Incluye obsequio') : null,
           ),
         ),
+        botonCompartir(tienda, producto, 'compartir-tarjeta'),
         botonWa(enlaceWhatsapp(tienda, producto), '', 'wa-redondo'),
       ),
     );
@@ -487,7 +503,7 @@ export class AmeProducto extends AmeBase {
           precio(p, 'precio-grande'),
           Number.isFinite(p.precio) ? crear('div', { clase: 'caja-nota' }, `Precio de lista vigente en ${datos.vigencia}`) : null,
           p.obsequio ? crear('div', { clase: 'caja-obsequio' }, crear('iswc-icon', { icon: 'mdi:gift-outline' }), p.obsequio) : null,
-          crear('div', { clase: 'acciones-producto' }, botonWa(wa, 'Comprar por WhatsApp', 'wa-grande'),
+          crear('div', { clase: 'acciones-producto' }, botonWa(wa, 'Comprar por WhatsApp', 'wa-grande'), botonCompartir(datos, p, 'compartir-caja'),
             crear('a', { clase: 'llamar', href: datos.contacto.tel }, crear('iswc-icon', { icon: 'mdi:phone' }), 'Llamar')),
           crear('ul', { clase: 'beneficios' },
             crear('li', {}, crear('iswc-icon', { icon: 'mdi:headset' }), `Te asesora ${datos.contacto.asesora}`),
@@ -499,7 +515,7 @@ export class AmeProducto extends AmeBase {
       p.resumen ? crear('section', { clase: 'seccion', 'data-iswc-surface': 'paper' }, crear('h2', { clase: 'seccion-titulo' }, 'Descripción'), crear('p', { clase: 'descripcion' }, p.resumen)) : null,
       carrilRel, feedRel,
       crear('div', { clase: 'barra-compra', 'data-iswc-surface': 'paper' },
-        botonWa(wa, 'Comprar por WhatsApp', 'wa-barra'), crear('a', { clase: 'llamar', href: datos.contacto.tel, 'aria-label': 'Llamar' }, crear('iswc-icon', { icon: 'mdi:phone' }))),
+        botonWa(wa, 'Comprar por WhatsApp', 'wa-barra'), botonCompartir(datos, p, 'compartir-barra'), crear('a', { clase: 'llamar', href: datos.contacto.tel, 'aria-label': 'Llamar' }, crear('iswc-icon', { icon: 'mdi:phone' }))),
     );
     relacionadosDe(datos, p).then((ids) => {
       if (this._pintado !== llave) return;
