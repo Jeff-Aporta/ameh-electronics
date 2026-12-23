@@ -178,7 +178,15 @@ export class AmeFeed extends HTMLElement {
       } catch { /* sin estado guardado */ }
     }
     this.cargar(inicial, false);
-    if (posicion) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: posicion, behavior: 'instant' })));
+    if (posicion) {
+      // La altura final tarda (imágenes y esqueletos): se reintenta unos cuadros hasta llegar a la posición guardada.
+      let intentos = 0;
+      const ir = () => {
+        window.scrollTo({ top: posicion, behavior: 'instant' });
+        if (Math.abs(window.scrollY - posicion) > 2 && intentos++ < 60) requestAnimationFrame(ir);
+      };
+      requestAnimationFrame(ir);
+    }
     if ('IntersectionObserver' in window) {
       this._io = new IntersectionObserver((entradas) => {
         if (entradas.some((e) => e.isIntersecting)) this.siguiente(true);
