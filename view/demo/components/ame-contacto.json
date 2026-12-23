@@ -1,0 +1,36 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-contacto",
+  "category": "vistas",
+  "navTitle": "Contacto",
+  "title": "&lt;ame-contacto&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-contacto",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-contacto&gt;",
+      "lede": "Contacto: WhatsApp con la asesora, llamada y el catálogo en PDF (abre en pestaña nueva, y hay un enlace de descarga).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-contacto id=\"x\"></ame-contacto></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:ariaLabel",
+              "label": "aria-label",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

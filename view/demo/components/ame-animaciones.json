@@ -1,0 +1,36 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-animaciones",
+  "category": "efectos",
+  "navTitle": "Interruptor de animaciones",
+  "title": "&lt;ame-animaciones&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-animaciones",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-animaciones&gt;",
+      "lede": "Interruptor «Reducir animaciones» (encendido por defecto): al apagarlo se muestran todas las animaciones aunque el sistema pida reducirlas. Se guarda en localStorage.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-animaciones id=\"x\"></ame-animaciones></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:ariaLabel",
+              "label": "aria-label",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

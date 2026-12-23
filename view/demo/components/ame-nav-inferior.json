@@ -1,0 +1,42 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-nav-inferior",
+  "category": "shell",
+  "navTitle": "Navegación inferior",
+  "title": "&lt;ame-nav-inferior&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-nav-inferior",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-nav-inferior&gt;",
+      "lede": "Barra inferior tipo app móvil: Inicio, Categorías (cajón), WhatsApp y volver arriba. Solo se ve en móvil.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-nav-inferior id=\"x\"></ame-nav-inferior></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:vistaMuestra",
+              "label": "vista activa",
+              "options": [
+                "inicio",
+                "catalogo",
+                "producto",
+                "contacto"
+              ],
+              "default": "inicio"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

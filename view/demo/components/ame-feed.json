@@ -1,0 +1,43 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-feed",
+  "category": "catalogo",
+  "navTitle": "Feed infinito",
+  "title": "&lt;ame-feed&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-feed",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-feed&gt;",
+      "lede": "Rejilla de tarjetas con carga continua: lotes de 20, centinela con IntersectionObserver, esqueletos y «Ver más» de respaldo. Restaura cantidad y scroll al volver atrás.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-feed id=\"x\"></ame-feed></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:categoriaMuestra",
+              "label": "categoría",
+              "options": [
+                "todas",
+                "audio",
+                "refrigeracion",
+                "tecnologia",
+                "cocina"
+              ],
+              "default": "todas"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

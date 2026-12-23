@@ -1,0 +1,42 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-cabecera",
+  "category": "shell",
+  "navTitle": "Cabecera",
+  "title": "&lt;ame-cabecera&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-cabecera",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-cabecera&gt;",
+      "lede": "Cabecera de la tienda: marca, buscador, tema, WhatsApp y chips de categoría que se ocultan al bajar.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-cabecera id=\"x\"></ame-cabecera></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:vistaMuestra",
+              "label": "vista activa",
+              "options": [
+                "inicio",
+                "catalogo",
+                "producto",
+                "contacto"
+              ],
+              "default": "inicio"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

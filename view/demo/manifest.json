@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "ame-producto-card",
+    "file": "components/ame-producto-card.json"
+  },
+  {
+    "tag": "ame-feed",
+    "file": "components/ame-feed.json"
+  },
+  {
+    "tag": "ame-galeria",
+    "file": "components/ame-galeria.json"
+  },
+  {
+    "tag": "ame-inicio",
+    "file": "components/ame-inicio.json"
+  },
+  {
+    "tag": "ame-catalogo",
+    "file": "components/ame-catalogo.json"
+  },
+  {
+    "tag": "ame-producto",
+    "file": "components/ame-producto.json"
+  },
+  {
+    "tag": "ame-contacto",
+    "file": "components/ame-contacto.json"
+  },
+  {
+    "tag": "ame-cabecera",
+    "file": "components/ame-cabecera.json"
+  },
+  {
+    "tag": "ame-nav-inferior",
+    "file": "components/ame-nav-inferior.json"
+  },
+  {
+    "tag": "ame-pie",
+    "file": "components/ame-pie.json"
+  },
+  {
+    "tag": "ame-nieve",
+    "file": "components/ame-nieve.json"
+  },
+  {
+    "tag": "ame-cuenta-regresiva",
+    "file": "components/ame-cuenta-regresiva.json"
+  },
+  {
+    "tag": "ame-animaciones",
+    "file": "components/ame-animaciones.json"
+  }
+]

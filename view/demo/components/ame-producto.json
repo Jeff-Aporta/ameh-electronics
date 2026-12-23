@@ -1,0 +1,42 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-producto",
+  "category": "vistas",
+  "navTitle": "Ficha de producto",
+  "title": "&lt;ame-producto&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-producto",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-producto&gt;",
+      "lede": "Ficha: galería, caja de compra (sticky en escritorio), barra de compra fija en móvil, características, descripción, relacionados por embeddings y feed «También te puede interesar».",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-producto id=\"x\"></ame-producto></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:idProducto",
+              "label": "producto",
+              "options": [
+                "hyundai-hyspb336",
+                "jlc-jlc-212bts",
+                "jlc-jlc-l1104",
+                "acer-4711474461698"
+              ],
+              "default": "jlc-jlc-212bts"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

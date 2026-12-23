@@ -1,0 +1,43 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-catalogo",
+  "category": "vistas",
+  "navTitle": "Catálogo",
+  "title": "&lt;ame-catalogo&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-catalogo",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-catalogo&gt;",
+      "lede": "Catálogo con filtros (categoría, marca, precio, obsequio, búsqueda) que usa ame-feed. El estado vive en ?s=.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-catalogo id=\"x\"></ame-catalogo></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:categoriaMuestra",
+              "label": "categoría",
+              "options": [
+                "todas",
+                "audio",
+                "refrigeracion",
+                "tecnologia",
+                "cocina"
+              ],
+              "default": "refrigeracion"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

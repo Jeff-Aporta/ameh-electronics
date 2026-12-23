@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMEH Electronics · componentes</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/palettes.min.css">
+<link rel="stylesheet" href="../../css/ameh.css">
+<script>document.documentElement.dataset.icons = new URL('../../iconos/', document.baseURI).href;</script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/core/loader.min.mjs"></script>
+</head>
+<body>
+  <!-- La demo es la del kit: shell <iswc-doc-demo> + galería compartida. Solo aporta su catálogo (manifest.json). -->
+  <iswc-doc-demo brand="AMEH Electronics" brand-icon="mdi:lightning-bolt-circle" brand-href="../../" sheets-cache="ameh-sheets" storage-key-nav="ameh-nav"></iswc-doc-demo>
+  <script type="module">
+    const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/';
+    await import('./registrar.js');
+    const { montarDemoCompartida } = await import(KIT + 'preview/demo-compartida.min.mjs');
+    await montarDemoCompartida({
+      manifest: new URL('./manifest.json', location.href),
+      categorias: { catalogo: 'Catálogo', producto: 'Producto', vistas: 'Vistas', shell: 'Shell', efectos: 'Efectos' },
+    });
+  </script>
+  <script>setTimeout(function () { document.documentElement.setAttribute('data-app-ready', ''); }, 6000);</script>
+</body>
+</html>

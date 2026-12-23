@@ -1,0 +1,42 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-producto-card",
+  "category": "catalogo",
+  "navTitle": "Tarjeta de producto",
+  "title": "&lt;ame-producto-card&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-producto-card",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-producto-card&gt;",
+      "lede": "Tarjeta de un producto: foto, marca y referencia, nombre y precio de lista. Toda ella es un enlace a la ficha (?s=); lleva el botón de compartir y el de WhatsApp.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario ancho-tarjeta\"><ame-producto-card id=\"x\"></ame-producto-card></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:idMuestra",
+              "label": "producto",
+              "options": [
+                "hyundai-hyspb336",
+                "jlc-jlc-212bts",
+                "jlc-jlc-l1104",
+                "acer-4711474461698"
+              ],
+              "default": "hyundai-hyspb336"
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

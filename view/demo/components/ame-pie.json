@@ -1,0 +1,36 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-pie",
+  "category": "shell",
+  "navTitle": "Pie",
+  "title": "&lt;ame-pie&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-pie",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-pie&gt;",
+      "lede": "Pie de la tienda: datos de contacto, vigencia de precios, catálogo en PDF e interruptor «Reducir animaciones».",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-pie id=\"x\"></ame-pie></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:ariaLabel",
+              "label": "aria-label",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

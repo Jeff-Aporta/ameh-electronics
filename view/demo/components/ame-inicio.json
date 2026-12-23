@@ -1,0 +1,40 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-inicio",
+  "category": "vistas",
+  "navTitle": "Inicio",
+  "title": "&lt;ame-inicio&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-inicio",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-inicio&gt;",
+      "lede": "Vista de inicio: banners, categorías y el feed «Para ti» con los 544 productos en el orden ordenInicio.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-inicio id=\"x\"></ame-inicio></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "select",
+              "prop": "props:restaurar",
+              "label": "restaurar feed",
+              "options": [
+                false,
+                true
+              ],
+              "default": false
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ]
+}

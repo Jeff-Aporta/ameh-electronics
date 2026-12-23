@@ -316,6 +316,17 @@ async function main() {
   const tarj = await page.locator('ame-producto-card .compartir-tarjeta').evaluateAll((n) => n.map((x) => x.getAttribute('url')));
   anotar('cada tarjeta del home tiene su iswc-share-button con /p/<id>.html', tarj.length >= 20 && tarj.every((u) => /\/p\/[^/]+\.html$/.test(u)), `${tarj.length}`);
 
+  // Demo de componentes (view/demo): la galería compartida lista y renderiza cada ame-*.
+  await nuevaPagina();
+  const antesDemo = errores.length;
+  const manifiestoDemo = await (await fetch(`${BASE}/view/demo/manifest.json`)).json();
+  const tagDemo = manifiestoDemo.map((m) => m.tag);
+  await page.goto(`${BASE}/view/demo/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction((n) => document.body.innerText.includes('<ame-feed>') && document.querySelectorAll('iswc-doc-demo').length >= 1 && n > 0, tagDemo.length, { timeout: 40000 }).catch(() => {});
+  await page.waitForTimeout(3000);
+  const textoDemo = await page.evaluate(() => document.body.innerText);
+  anotar(`view/demo/ lista los ${tagDemo.length} componentes ame-* y carga sin errores`, tagDemo.length >= 13 && tagDemo.every((t) => textoDemo.includes(`<${t}>`)) && errores.length === antesDemo, errores.slice(antesDemo, antesDemo + 2).join(' | '));
+
   anotar('ningún recurso propio da 404', faltantes.size === 0, [...faltantes].join(', '));
   anotar('la consola queda sin errores', errores.length === 0, errores.slice(0, 3).join(' | '));
 

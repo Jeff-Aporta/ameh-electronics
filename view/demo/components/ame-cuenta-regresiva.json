@@ -1,0 +1,40 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "ame-cuenta-regresiva",
+  "category": "efectos",
+  "navTitle": "Cuenta regresiva",
+  "title": "&lt;ame-cuenta-regresiva&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-ame-cuenta-regresiva",
+  "styles": ".escenario{max-width:100%;overflow:auto}.ancho-tarjeta{max-width:18rem}.altura{min-height:12rem;position:relative}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;ame-cuenta-regresiva&gt;",
+      "lede": "Días, horas, minutos y segundos hasta el fin del bono (31 de diciembre).",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"escenario\"><ame-cuenta-regresiva id=\"x\"></ame-cuenta-regresiva></div>",
+          "target": "#x",
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:ariaLabel",
+              "label": "aria-label",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "kind": "html",
+          "html": "<iswc-callout color=\"brand\"><strong slot=\"title\">Datos de muestra</strong>Los productos salen de <code>data/productos.json</code>; nada se inventa.</iswc-callout>"
+        }
+      ]
+    }
+  ],
+  "reuso": {
+    "candidato": "iswc-base",
+    "motivo": "Contador genérico hasta una fecha; solo la fecha es de la tienda."
+  }
+}

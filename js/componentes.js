@@ -456,7 +456,7 @@ export class AmeCatalogo extends AmeBase {
 /** Relacionados de un producto: `data/rel/<id>.json`; si no existe, la misma categoría por cercanía de precio. */
 async function relacionadosDe(datos, p) {
   try {
-    const r = await fetch(new URL(`data/rel/${p.id}.json`, document.baseURI));
+    const r = await fetch(new URL(`../data/rel/${p.id}.json`, import.meta.url));
     if (r.ok) {
       const { rel } = await r.json();
       if (Array.isArray(rel)) return rel.filter((id) => id !== p.id);
