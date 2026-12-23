@@ -30,9 +30,14 @@ async function hastaElFinal(page, ambito = 'ame-feed') {
   return false;
 }
 
+let navegadorAbierto = null;
+
 async function main() {
   const navegador = await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});
+  navegadorAbierto = navegador;
   const contexto = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
+  contexto.setDefaultTimeout(30000);
+  contexto.setDefaultNavigationTimeout(30000);
   let page;
   const errores = [];
   const faltantes = new Set();
@@ -257,7 +262,21 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+// Tope global (por defecto 20 min): si algo se cuelga, se cierra el navegador y se sale con código 1.
+const TOPE_MS = Number(process.env.AMEH_TOPE_MS ?? 1200000);
+const reloj = setTimeout(async () => {
+  console.error(`Tope global de ${TOPE_MS} ms superado`);
+  await navegadorAbierto?.close().catch(() => {});
+  process.exit(1);
+}, TOPE_MS);
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    clearTimeout(reloj);
+    await navegadorAbierto?.close().catch(() => {});
+    process.exit(process.exitCode ?? 0);
+  });
