@@ -49,12 +49,12 @@ La demo con playground de cada componente propio está en `view/demo/` (publicad
 
 | Tag | Plugin | SHA (40) | Estado |
 |---|---|---|---|
-| `iswc-share-button`, `iswc-toast` | `Jeff-Aporta/iswc-ui-kit` | `2257d8787621ae52d32013181e65a3b1368a90a4` | En uso: compartir `p/<id>.html` y el aviso «Enlace copiado». |
+| `iswc-details`, `iswc-button`, `iswc-heading`, `iswc-carousel`, `iswc-carousel-item`, `iswc-select`, `iswc-option`, `iswc-slider`, `iswc-input`, `iswc-badge`, `iswc-tag`, `iswc-divider`, `iswc-empty-state`, `iswc-figure`, `iswc-drawer`, `iswc-theme-toggle`, `iswc-palette-selector`, `iswc-switch`, `iswc-skeleton`, `iswc-share-button`, `iswc-toast` | `Jeff-Aporta/iswc-ui-kit` | `6e5dd1896c618376b2a30b41a396719d3cd29178` | En uso por el bloque `data-iswc-plugin` de `index.html`, con `paletas` explícitas (las 25 del kit). Trae el selector sin autofocus en táctil y con flechas con el selector cerrado (fase 4 del plan de paletas). |
 | `av-link`, `av-spa-redirect` | `Jeff-Aporta/frontend-avatar` | sin publicar | Aparcado: dependen del encargo `avatar-link-spa`. Mientras tanto, `p/<id>.html` redirige con un script mínimo y los enlaces internos son `<a data-ruta>` con `?s=` (`js/ruta.js`). |
 
-### Del kit (`is-webcomponents`, SHA `22f5a6bbc66c34916edfefc0396dd84974815ce5`)
+### Del kit (`is-webcomponents`, SHA `6fa802527b7c7e9a6d056df8e4ffea9c58b0064a`)
 
-`iswc-details`, `iswc-button`, `iswc-heading`, `iswc-carousel`, `iswc-carousel-item`, `iswc-icon`, `iswc-select`, `iswc-option`, `iswc-slider`, `iswc-input`, `iswc-badge`, `iswc-tag`, `iswc-divider`, `iswc-empty-state`, `iswc-figure`, `iswc-drawer`, `iswc-theme-toggle`, `iswc-palette-selector`, `iswc-switch`, `iswc-skeleton`. La lista viva es `TAGS` en `js/app.js`.
+`iswc-icon` (el resto de `iswc-*` sale del plugin iswc-ui-kit, de la fila anterior). La lista viva es el bloque `data-iswc-plugin` de `index.html` y `TAGS` en `js/app.js`.
 
 ## Regla de reuso por plugin
 

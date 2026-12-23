@@ -45,18 +45,31 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/is-base.min.css"
+      href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/is-base.min.css"
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/palettes.min.css"
+      href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/palettes.min.css"
     />
     <link rel="stylesheet" href="css/ameh.css" />
     <!-- Íconos publicados por la propia web (scripts/generar.py → iconos/); va antes del loader para que el kit no ponga los suyos. -->
     <script>document.documentElement.dataset.icons = new URL('iconos/', document.baseURI).href;</script>
+    <!-- Plugins que usa la tienda (loader.md, forma declarativa): los componentes salen del plugin iswc-ui-kit (pin por SHA de 40)
+         y "paletas" lista, explícitas, las que ofrece el selector. -->
+    <script type="application/json" data-iswc-plugin>
+      [
+        {
+          "usuario": "Jeff-Aporta",
+          "repo": "iswc-ui-kit",
+          "sha": "6e5dd1896c618376b2a30b41a396719d3cd29178",
+          "tags": ["iswc-details", "iswc-button", "iswc-heading", "iswc-carousel", "iswc-carousel-item", "iswc-select", "iswc-option", "iswc-slider", "iswc-input", "iswc-badge", "iswc-tag", "iswc-divider", "iswc-empty-state", "iswc-figure", "iswc-drawer", "iswc-theme-toggle", "iswc-palette-selector", "iswc-switch", "iswc-skeleton", "iswc-share-button", "iswc-toast"],
+          "paletas": ["delfin", "cardenal", "iguana", "rubi", "esmeralda", "zafiro", "citrino", "orquidea", "turquesa", "marte", "granate", "neptuno", "peridoto", "jade", "aguamarina", "amatista", "menta", "luna", "jupiter", "flamenco", "lapislazuli", "cobre", "tanzanita", "olivino", "ambar"]
+        }
+      ]
+    </script>
     <script
       type="module"
-      src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@22f5a6bbc66c34916edfefc0396dd84974815ce5/dist/cdn/core/loader.min.mjs"
+      src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/core/loader.min.mjs"
     ></script>
     <script type="module" src="js/app.js"></script>
   </head>

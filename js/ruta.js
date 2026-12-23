@@ -1,7 +1,7 @@
 // Navegación SPA por `?s=` (estándar ISWC de webs estáticas): el estado de la vista es un JSON en base64url.
 // Los helpers `leerEstado` y `codificarEstado` NO se copian: salen del kit por CDN, con el mismo SHA del core que fija index.html.
 
-const SHA_CORE = '22f5a6bbc66c34916edfefc0396dd84974815ce5';
+const SHA_CORE = '6fa802527b7c7e9a6d056df8e4ffea9c58b0064a';
 const KIT_ESTADO = `https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${SHA_CORE}/dist/cdn/core/doc-demo-estado.min.mjs`;
 const { codificarEstado, leerEstado } = await import(KIT_ESTADO);
 
