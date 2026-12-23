@@ -360,6 +360,11 @@ def escribir_manifest(tienda):
     print('favicon.ico, íconos 192/maskable y manifest.webmanifest')
 
 
+def miniaturas():
+    """Variantes -160/-320/-640.webp de cada foto: las genera el kit (scripts/thumbs.sh, SHA pineado)."""
+    subprocess.run(['bash', str(RAIZ / 'scripts' / 'thumbs.sh')], check=True)
+
+
 def main():
     tienda, categorias, productos = leer()
     escribir_json(tienda, categorias, productos)
@@ -369,10 +374,16 @@ def main():
         escribir_og(tienda, productos)
         escribir_favicons(tienda)
     escribir_manifest(tienda)
+    if '--sin-thumbs' not in sys.argv:
+        miniaturas()
     if '--sin-paginas' not in sys.argv:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import paginas
         paginas.main(tienda['color'])
+    if '--sin-prerender' not in sys.argv:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import prerender
+        prerender.main()
 
 
 if __name__ == '__main__':

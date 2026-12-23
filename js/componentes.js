@@ -2,6 +2,8 @@
 // Cada uno traduce datos del catálogo a etiquetas del kit ISWC; no inventan UI.
 
 import { crear, pesos } from './dom.js';
+import { srcsetDe } from './imagenes.js';
+import { porTrozos } from './reposo.js';
 import { hrefDe, ir, reescribir, estadoActual } from './ruta.js';
 
 const LOTE = 20;
@@ -81,10 +83,15 @@ function precio(producto, clase = '') {
 }
 
 /** Foto del producto o, si no hay, el ícono de su categoría sobre la vitrina. */
-function foto(datos, producto, { clase = '', indice = 0, perezosa = true } = {}) {
+function foto(datos, producto, { clase = '', indice = 0, perezosa = true, sizes = '100vw' } = {}) {
   const src = producto.imagenes?.[indice];
   if (src) {
-    return crear('iswc-figure', { clase, src, alt: producto.nombre, fit: 'contain', variant: 'plain', loading: perezosa ? 'lazy' : null, decoding: 'async' });
+    const props = {
+      clase, src, alt: producto.nombre, fit: 'contain', variant: 'plain',
+      loading: perezosa ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetDe(src), sizes,
+    };
+    if (!perezosa) props.fetchpriority = 'high';
+    return crear('iswc-figure', props);
   }
   return crear('div', { clase: `${clase} foto-vacia`, role: 'img', 'aria-label': producto.nombre },
     crear('iswc-icon', { icon: categoriaDe(datos, producto.categoria).icono }),
@@ -119,7 +126,7 @@ export class AmeProductoCard extends AmeBase {
           'aria-label': `${producto.nombre}, ${Number.isFinite(producto.precio) ? pesos(producto.precio) : 'consultar precio'}`,
         },
           crear('div', { clase: 'tarjeta-media' },
-            foto(tienda, producto, { clase: 'tarjeta-foto' }),
+            foto(tienda, producto, { clase: 'tarjeta-foto', sizes: '(max-width: 600px) 45vw, 200px' }),
             producto.obsequio ? crear('span', { clase: 'chip-obsequio' }, crear('iswc-icon', { icon: 'mdi:gift-outline' }), 'Obsequio') : null,
           ),
           crear('div', { clase: 'tarjeta-cuerpo' },
@@ -177,7 +184,7 @@ export class AmeFeed extends HTMLElement {
         if (guardado) { inicial = Math.max(LOTE, guardado.n); posicion = guardado.y; }
       } catch { /* sin estado guardado */ }
     }
-    this.cargar(inicial, false);
+    this.cargar(inicial, false).then(() => this.pintarPie());
     if (posicion) {
       // La altura final tarda (imágenes y esqueletos): se reintenta unos cuadros hasta llegar a la posición guardada.
       let intentos = 0;
@@ -193,7 +200,6 @@ export class AmeFeed extends HTMLElement {
       }, { rootMargin: '1200px 0px' });
       this._io.observe(this._centinela);
     }
-    this.pintarPie();
   }
 
   guardar() {
@@ -206,26 +212,33 @@ export class AmeFeed extends HTMLElement {
     if (this._n >= ids.length) return;
     if (automatico && this._auto >= LOTES_AUTO) return;
     this._auto = automatico ? this._auto + 1 : 0;
-    this.cargar(LOTE, true);
-    this.pintarPie();
+    this.cargar(LOTE, true).then(() => this.pintarPie());
     // El observador solo avisa cuando cambia la intersección: se re-observa para encadenar lotes si aún cabe.
     if (this._io) { this._io.unobserve(this._centinela); this._io.observe(this._centinela); }
   }
 
+  /** Encola el pintado de un lote: los lotes nunca se pisan (el orden del feed se respeta). */
   cargar(cantidad, anunciar) {
+    this._cadena = (this._cadena ?? Promise.resolve()).then(() => this.pintarLote(cantidad, anunciar));
+    return this._cadena;
+  }
+
+  /** Pinta un lote en trozos cortos (porTrozos): sin tareas largas que peguen el hilo. */
+  async pintarLote(cantidad, anunciar) {
     const { datos, ids } = this._config;
     const lote = ids.slice(this._n, this._n + cantidad);
+    if (!lote.length) return;
+    this._n += lote.length;
     const esqueletos = Array.from({ length: 4 }, () => crear('iswc-skeleton', { clase: 'esqueleto-tarjeta' }));
     this._rejilla.append(...esqueletos);
     const filas = Math.max(1, Math.round(this._rejilla.clientWidth / 200));
-    lote.forEach((id, i) => {
+    await porTrozos(lote, (id, i) => {
       const producto = productoPorId(datos, id);
       if (!producto) return;
       const tarjeta = crear('ame-producto-card', { 'data-id': id, datos: { producto, tienda: datos }, style: `--ame-retraso:${Math.floor(i / filas) * 40}ms` });
       this._rejilla.append(tarjeta);
-    });
+    }, { presupuesto: 8 });
     esqueletos.forEach((e) => e.remove());
-    this._n += lote.length;
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
   }
 
@@ -255,13 +268,13 @@ export class AmeGaleria extends AmeBase {
     if (!producto) return;
     const imagenes = producto.imagenes ?? [];
     if (imagenes.length < 2) {
-      this.replaceChildren(crear('div', { clase: 'galeria-una', 'data-iswc-surface': 'paper' }, foto(tienda, producto, { clase: 'foto-galeria', perezosa: false })));
+      this.replaceChildren(crear('div', { clase: 'galeria-una', 'data-iswc-surface': 'paper' }, foto(tienda, producto, { clase: 'foto-galeria', perezosa: false, sizes: '(max-width: 900px) 100vw, 600px' })));
       return;
     }
     const contador = crear('span', { clase: 'galeria-contador', 'aria-live': 'polite' }, `1/${imagenes.length}`);
     const tira = crear('div', { clase: 'galeria-tira', tabindex: '0', 'aria-label': 'Fotos del producto' },
       ...imagenes.map((src, i) => crear('div', { clase: 'galeria-lamina' },
-        crear('iswc-figure', { clase: 'foto-galeria', src, alt: `${producto.nombre}, vista ${i + 1}`, fit: 'contain', variant: 'plain', loading: i ? 'lazy' : null }))));
+        crear('iswc-figure', { clase: 'foto-galeria', src, alt: `${producto.nombre}, vista ${i + 1}`, fit: 'contain', variant: 'plain', loading: i ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetDe(src), sizes: '(max-width: 900px) 100vw, 600px' }))));
     const ir = (i) => tira.scrollTo({ left: i * tira.clientWidth, behavior: 'smooth' });
     tira.addEventListener('scroll', () => {
       const i = Math.round(tira.scrollLeft / Math.max(1, tira.clientWidth));
@@ -269,7 +282,7 @@ export class AmeGaleria extends AmeBase {
     }, { passive: true });
     this.replaceChildren(crear('div', { clase: 'galeria', 'data-iswc-surface': 'paper' },
       crear('div', { clase: 'galeria-miniaturas' }, ...imagenes.map((src, i) => crear('button', { type: 'button', clase: 'miniatura', 'aria-label': `Ver foto ${i + 1}`, on: { click: () => ir(i) } },
-        crear('iswc-figure', { src, alt: '', fit: 'contain', variant: 'plain', loading: 'lazy' })))),
+        crear('iswc-figure', { src, alt: '', fit: 'contain', variant: 'plain', loading: 'lazy', decoding: 'async', srcset: srcsetDe(src), sizes: '80px' })))),
       crear('div', { clase: 'galeria-principal' }, tira, contador)));
   }
 }
@@ -298,7 +311,7 @@ export class AmeInicio extends AmeBase {
           crear('h2', { clase: 'banner-titulo' }, p.nombre),
           precio(p, 'precio-grande'),
           enlace({ v: 'producto', id: p.id }, { clase: 'banner-cta' }, 'Ver producto')),
-        crear('div', { clase: 'banner-foto' }, foto(datos, p, { clase: 'banner-img', perezosa: false }))));
+        crear('div', { clase: 'banner-foto' }, foto(datos, p, { clase: 'banner-img', perezosa: false, sizes: '14rem' }))));
     const bannerPdf = crear('iswc-carousel-item', { label: 'Catálogo en PDF' },
       crear('div', { clase: 'banner', 'data-iswc-surface': 'paper' },
         crear('div', { clase: 'banner-texto' },

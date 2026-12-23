@@ -39,10 +39,24 @@
     <!-- /seo:inicio -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <!-- Las fuentes no bloquean el pintado: se descargan en segundo plano y se aplican al llegar. -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Outfit:wght@600;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Outfit:wght@600;800&display=swap" /></noscript>
+    <!-- El catálogo se pide al empezar: se precarga para que el fetch lo reutilice. -->
+    <link rel="preload" href="data/productos.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="js/app.js" />
+    <link rel="modulepreload" href="js/componentes.js" />
+    <link rel="modulepreload" href="js/dom.js" />
+    <link rel="modulepreload" href="js/ruta.js" />
+    <link rel="modulepreload" href="js/datos.js" />
+    <link rel="modulepreload" href="js/reposo.js" />
+    <link rel="modulepreload" href="js/imagenes.js" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/is-base.min.css"
@@ -79,7 +93,21 @@
     <!-- /seo:noscript -->
     <ame-nieve class="nieve"></ame-nieve>
     <ame-cabecera id="cabecera"></ame-cabecera>
-    <main id="vista" class="vista"></main>
+    <main id="vista" class="vista">
+<!-- pre:inicio -->
+<section class="banners">
+<div class="banner" data-iswc-surface="paper">
+<div class="banner-texto">
+<span class="banner-pill">Refrigeración</span>
+<h2 class="banner-titulo">Nevecón LG side by side 635L plata instaview thinq</h2>
+<span class="precio-actual precio-grande">$14.647.900</span>
+<a class="banner-cta" href="?s=eyJ2IjoicHJvZHVjdG8iLCJpZCI6ImxnLWdzNjZzeHNjIn0">Ver producto</a>
+</div>
+<div class="banner-foto"><img class="banner-img" src="img/p/lg-gs66sxsc-1.webp" srcset="img/p/lg-gs66sxsc-1-160.webp 160w, img/p/lg-gs66sxsc-1-320.webp 320w, img/p/lg-gs66sxsc-1-640.webp 640w" sizes="14rem" width="900" height="900" alt="Nevecón LG side by side 635L plata instaview thinq" loading="eager" decoding="async" fetchpriority="high"></div>
+</div>
+</section>
+<!-- /pre:inicio -->
+    </main>
     <ame-pie></ame-pie>
     <ame-nav-inferior></ame-nav-inferior>
     <iswc-toast></iswc-toast>

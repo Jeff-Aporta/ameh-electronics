@@ -10,7 +10,8 @@ let cache = null;
 export async function obtenerDatos() {
   if (cache) return cache;
   const url = new URL("../data/productos.json", import.meta.url);
-  const respuesta = await fetch(url, { cache: 'no-cache' });
+  // Sin `cache: 'no-cache'`: el <link rel="preload" as="fetch" crossorigin> del index se reutiliza.
+  const respuesta = await fetch(url);
   if (!respuesta.ok) throw new Error(`No se pudo cargar ${url.pathname}`);
   cache = await respuesta.json();
   return cache;

@@ -9,6 +9,7 @@
 | [README.md](README.md) | Qué es el catálogo, cómo correrlo y cómo regenerar JSON, PDF, páginas, imágenes y sitemap desde el SQLite. Enlaza la demo. |
 | [DISENO.md](DISENO.md) | Lineamientos de diseño obligatorios: color derivado de la paleta, contraste, panda, movimiento, imágenes, disposición y feed. |
 | [PLAN.md](PLAN.md) | Estructura funcional: datos, rutas, vistas y avance del rediseño UX. |
+| [out.md](out.md) | Informe del encargo de rendimiento y páginas para compartir: qué se hizo, mediciones antes/después y lo que queda para el autor. |
 | [view/demo/components/ame-producto-card.md](view/demo/components/ame-producto-card.md) | Ficha de `ame-producto-card`: propósito, atributos, eventos y ejemplo. |
 | [view/demo/components/ame-feed.md](view/demo/components/ame-feed.md) | Ficha de `ame-feed`: propósito, atributos, eventos y ejemplo. |
 | [view/demo/components/ame-galeria.md](view/demo/components/ame-galeria.md) | Ficha de `ame-galeria`: propósito, atributos, eventos y ejemplo. |
@@ -50,7 +51,7 @@ La demo con playground de cada componente propio está en `view/demo/` (publicad
 | Tag | Plugin | SHA (40) | Estado |
 |---|---|---|---|
 | `iswc-details`, `iswc-button`, `iswc-heading`, `iswc-carousel`, `iswc-carousel-item`, `iswc-select`, `iswc-option`, `iswc-slider`, `iswc-input`, `iswc-badge`, `iswc-tag`, `iswc-divider`, `iswc-empty-state`, `iswc-figure`, `iswc-drawer`, `iswc-theme-toggle`, `iswc-palette-selector`, `iswc-switch`, `iswc-skeleton`, `iswc-share-button`, `iswc-toast` | `Jeff-Aporta/iswc-ui-kit` | `6e5dd1896c618376b2a30b41a396719d3cd29178` | En uso por el bloque `data-iswc-plugin` de `index.html`, con `paletas` explícitas (las 25 del kit). Trae el selector sin autofocus en táctil y con flechas con el selector cerrado (fase 4 del plan de paletas). |
-| `av-link`, `av-spa-redirect` | `Jeff-Aporta/frontend-avatar` | sin publicar | Aparcado: dependen del encargo `avatar-link-spa`. Mientras tanto, `p/<id>.html` redirige con un script mínimo y los enlaces internos son `<a data-ruta>` con `?s=` (`js/ruta.js`). |
+| `av-link`, `av-spa-redirect` | `Jeff-Aporta/frontend-avatar` | sin publicar | Aparcado: dependen del encargo `avatar-link-spa`. Mientras tanto, la ficha estática `p/<id>/` no redirige sola (el paso a la SPA es por clic y conserva los `utm_*`) y los enlaces internos son `<a data-ruta>` con `?s=` (`js/ruta.js`). |
 
 ### Del kit (`is-webcomponents`, SHA `6fa802527b7c7e9a6d056df8e4ffea9c58b0064a`)
 
@@ -68,6 +69,8 @@ Antes de crear un `ame-*` se revisa el catálogo del ecosistema (skill `iswc-bas
 | `fotos.py` | Fotos de los productos en `img/p/` (lo ejecuta el encargo de fotos; no existe aún en este repo). |
 | `relacionados.py` | Relacionados por embeddings en `data/rel/<id>.json`. |
 | `generar.py` | JSON, PDF, OG del sitio, íconos, manifest y, al final, `paginas.py` (`--sin-paginas` lo omite; `--sin-pdf` omite PDF e imágenes con Chromium). |
-| `paginas.py` | `p/<id>.html`, `img/og/<id>.jpg`, `sitemap.xml`, `robots.txt` y el bloque SEO del home. |
+| `paginas.py` | La ficha estática de cada producto en `p/<id>/index.html` (URL canónica) y `p/<id>.html` (la misma ficha): metadatos, `og:*`, JSON-LD Product, `img/og/<id>.jpg`, `sitemap.xml`, `robots.txt` y el bloque SEO del home. Ninguna redirige sola: el paso a la SPA es por clic. |
+| `prerender.py` | Escribe en `index.html` (entre `<!-- pre:inicio -->`) el HTML estático del primer banner del inicio: el elemento LCP se pinta sin esperar al JavaScript. |
+| `thumbs.sh` | Variantes `-160/-320/-640.webp` de cada foto de `img/p` con el generador del kit pineado por SHA (`SHA_KIT_THUMBS`). |
 
 Kit (contexto externo): [is-webcomponents/AGENTS.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/main/AGENTS.md) · lineamientos canónicos: `agents/specs/diseno.md` del kit.

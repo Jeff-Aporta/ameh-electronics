@@ -2,6 +2,7 @@
 
 import { obtenerDatos } from './datos.js';
 import { iniciarEfectos } from './efectos.js';
+import { enReposo, trasPrimerPintado } from './reposo.js';
 import { estadoActual, iniciarRuta } from './ruta.js';
 
 const TAGS = [
@@ -64,11 +65,20 @@ async function arrancar() {
   await import('./componentes.js');
   iniciarRuta();
   const datos = (datosGlobales = await obtenerDatos());
-  for (const tag of ['ame-cabecera', 'ame-nav-inferior', 'ame-pie']) document.querySelector(tag).datos = datos;
-  iniciarEfectos(document.getElementById('vista'));
+  const cabecera = document.querySelector('ame-cabecera');
+  if (cabecera) cabecera.datos = datos;
   window.addEventListener('ame:ruta', (e) => pintar(e.detail));
   await pintar();
   document.documentElement.setAttribute('data-listo', '');
+  // Lo que NO es crítico (pie, navegación inferior y efectos) espera al primer pintado y a un rato
+  // libre del hilo: menos tareas largas y menos TBT.
+  trasPrimerPintado().then(() => enReposo(() => {
+    const nav = document.querySelector('ame-nav-inferior');
+    const pie = document.querySelector('ame-pie');
+    if (nav) nav.datos = datos;
+    if (pie) pie.datos = datos;
+    iniciarEfectos(document.getElementById('vista'));
+  }));
 }
 
 arrancar().catch((error) => {
