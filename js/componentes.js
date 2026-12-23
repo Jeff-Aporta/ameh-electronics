@@ -23,7 +23,7 @@ export function productoPorId(datos, id) {
 }
 
 /** URL absoluta de la página estática de un producto (la que lleva los metadatos al compartir). */
-export const urlProducto = (id) => `${SITIO}p/${id}.html`;
+export const urlProducto = (id) => `${SITIO}p/${id}/`;
 
 /** Enlace interno: `href` real con `?s=` y `data-ruta` para que el clic navegue sin recargar. */
 function enlace(estado, props = {}, ...hijos) {

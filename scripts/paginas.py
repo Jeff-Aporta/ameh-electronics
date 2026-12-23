@@ -10,7 +10,9 @@ import base64
 import hashlib
 import html
 import json
+import shutil
 import sys
+import urllib.parse
 from datetime import date
 from pathlib import Path
 
@@ -30,6 +32,11 @@ MAX_DESCRIPCION = 155
 OG_MAX_BYTES = 70 * 1024
 FUENTE_NEGRITA = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FUENTE = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+# Kit base (is-base + paletas) con el MISMO pin que el index (regla: una sola versión).
+SHA_CORE = '6fa802527b7c7e9a6d056df8e4ffea9c58b0064a'
+KIT_CSS = f'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{SHA_CORE}/dist/cdn'
+# Anchos de las miniaturas que genera el kit (agents/scripts/rendimiento/thumbs.ts).
+ANCHOS_THUMBS = (160, 320, 640)
 MARCA_INI, MARCA_FIN = '<!-- seo:inicio -->', '<!-- /seo:inicio -->'
 RUIDO_INI, RUIDO_FIN = '<!-- seo:noscript -->', '<!-- /seo:noscript -->'
 
@@ -80,11 +87,36 @@ def estado_s(estado):
 
 
 def url_pagina(sitio, id_):
+    """URL canónica de la ficha estática: la carpeta /p/<id>/ (nunca redirige sola)."""
+    return f'{sitio}p/{id_}/'
+
+
+def url_html_pagina(sitio, id_):
+    """URL del HTML plano equivalente (misma ficha y metadatos, sin redirección)."""
     return f'{sitio}p/{id_}.html'
 
 
+def srcset_de(foto, anchos=ANCHOS_THUMBS):
+    """`srcset` de las miniaturas del kit: `img/p/x-160.webp 160w, …` (vacío si no hay foto)."""
+    if not foto:
+        return ''
+    base = foto.rsplit('.', 1)[0]
+    return ', '.join(f'{base}-{ancho}.webp {ancho}w' for ancho in anchos)
+
+
+def texto_whatsapp(p, datos):
+    """El mismo texto que `textoWhatsapp` de js/componentes.js (con la URL /p/<id>/)."""
+    saludo = f'Hola {datos["contacto"]["asesora"].split(" ")[0]}'
+    nombre = str(p.get('nombre', '')).lower()
+    referencia = p.get('referencia') or ''
+    ref = f' (ref. {referencia})' if referencia and referencia.lower() not in nombre else ''
+    valor = f' de {pesos(p["precio"])}' if p.get('precio') is not None else ''
+    url = url_pagina(datos['tienda']['url'], p['id'])
+    return f'{saludo}, me interesa {p["nombre"]}{ref}{valor}, que vi en el catálogo de AMEH Electronics.\n{url}'
+
+
 def json_ld_producto(p, tienda, categoria, sitio, imagen_abs):
-    """JSON-LD Product + BreadcrumbList. Sin `availability` ni `aggregateRating`."""
+    """JSON-LD Product + BreadcrumbList. La oferta lleva precio, moneda COP y disponibilidad."""
     url = url_pagina(sitio, p['id'])
     org = {'@type': 'Organization', 'name': tienda['tienda']['nombre'], 'url': sitio}
     producto = {
@@ -99,7 +131,8 @@ def json_ld_producto(p, tienda, categoria, sitio, imagen_abs):
     if gtin13_valido(p.get('codigo')):
         producto['gtin13'] = p['codigo']
     if p.get('precio') is not None:
-        producto['offers'] = {'@type': 'Offer', 'price': str(int(p['precio'])), 'priceCurrency': 'COP', 'url': url, 'seller': org}
+        producto['offers'] = {'@type': 'Offer', 'price': str(int(p['precio'])), 'priceCurrency': 'COP',
+                              'availability': 'https://schema.org/InStock', 'url': url, 'seller': org}
     migas = {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': sitio},
@@ -117,59 +150,100 @@ def sitemap_xml(sitio, entradas):
 
 # ---------------------------------------------------------------- plantilla de la página estática
 
-PLANTILLA = '''<!doctype html>
-<html lang="es">
+# La ficha es HTML estático COMPLETO (sin JS): WhatsApp y los rastreadores la ven entera.
+# `{{r}}` es el prefijo relativo a la raíz: `../` en p/<id>.html y `../../` en p/<id>/index.html.
+FICHA = '''<!doctype html>
+<html lang="es" data-theme="dark" data-palette="delfin">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo_texto}</title>
-<meta name="description" content="{descripcion}">
-<link rel="canonical" href="{url}">
+<title>{{titulo}}</title>
+<meta name="description" content="{{descripcion}}">
+<link rel="canonical" href="{{url}}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="{color}">
-<link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="theme-color" content="{{color}}">
+<link rel="icon" href="{{r}}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{r}}img/favicon-32.png">
+<link rel="apple-touch-icon" href="{{r}}img/apple-touch-icon.png">
 <meta property="og:type" content="product">
-<meta property="og:site_name" content="{sitio_nombre}">
+<meta property="og:site_name" content="{{sitio_nombre}}">
 <meta property="og:locale" content="es_CO">
-<meta property="og:title" content="{titulo}">
-<meta property="og:description" content="{descripcion}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{imagen}">
+<meta property="og:title" content="{{titulo}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{imagen}}">
+<meta property="og:image:secure_url" content="{{imagen}}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{alt}">{precio_og}
+<meta property="og:image:alt" content="{{alt}}">{{precio_og}}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{titulo}">
-<meta name="twitter:description" content="{descripcion}">
-<meta name="twitter:image" content="{imagen}">
-<script type="application/ld+json">{json_ld}</script>
+<meta name="twitter:title" content="{{titulo}}">
+<meta name="twitter:description" content="{{descripcion}}">
+<meta name="twitter:image" content="{{imagen}}">
+<meta name="twitter:image:alt" content="{{alt}}">
+<script type="application/ld+json">{{json_ld}}</script>
+<link rel="stylesheet" href="{{kit}}is-base.min.css">
+<link rel="stylesheet" href="{{kit}}palettes.min.css">
+<link rel="stylesheet" href="{{r}}css/ameh.css">
 </head>
-<body>
+<body class="ficha">
+<header class="ficha-cabecera">
+<a class="ficha-logo" href="{{r}}index.html" aria-label="AMEH Electronics, inicio">AMEH <b>ELECTRONICS</b></a>
+<a class="ficha-volver" href="{{r}}index.html">Volver a la tienda</a>
+</header>
+<main class="ficha-main">
+<figure class="ficha-media">
+<img class="ficha-foto" src="{{foto}}" srcset="{{srcset}}" sizes="(max-width: 600px) 100vw, 480px" width="{{ancho}}" height="{{alto}}" alt="{{nombre}}" loading="eager" decoding="async" fetchpriority="high">
+</figure>
+<div class="ficha-info">
+<p class="ficha-meta"><a class="ficha-categoria" href="{{r}}index.html?s={{estado_categoria}}">{{categoria}}</a><span class="ficha-marca">{{marca}}</span></p>
+<h1 class="ficha-nombre">{{nombre}}</h1>
+<p class="ficha-precio {{clase_precio}}">{{precio}}</p>
+{{obsequio}}
+<dl class="ficha-tecnica">{{tecnica}}</dl>
+<div class="ficha-acciones">
+<a class="ficha-wa" href="{{wa}}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+<a class="ficha-tienda" href="{{r}}index.html?s={{estado}}">Ver en la tienda</a>
+</div>
+</div>
+</main>
+<footer class="ficha-pie">
+<a class="ficha-categoria-enlace" href="{{r}}index.html?s={{estado_categoria}}">Ver más productos de {{categoria}}</a>
+</footer>
 <script>
-// Los rastreadores leen los metadatos de arriba; las personas pasan a la ficha en la SPA raíz (conserva los utm_*).
-(() => {{
-  const destino = new URL('../', location.href);
-  const params = new URLSearchParams('s={estado}');
-  new URLSearchParams(location.search).forEach((v, k) => {{ if (k.startsWith('utm_')) params.set(k, v); }});
-  destino.search = params.toString();
-  location.replace(destino);
-}})();
+// Esta ficha NO navega sola: el paso a la SPA es solo por clic y conserva los utm_*.
+(() => {
+  document.addEventListener('click', (evento) => {
+    const enlace = evento.target.closest?.('a[href]');
+    if (!enlace) return;
+    const destino = new URL(enlace.href, location.href);
+    if (destino.origin !== location.origin) return;
+    let hay = false;
+    new URLSearchParams(location.search).forEach((valor, clave) => {
+      if (clave.startsWith('utm_')) { destino.searchParams.set(clave, valor); hay = true; }
+    });
+    if (hay) enlace.href = destino.href;
+  });
+})();
 </script>
-<noscript>
-<p><a href="../?s={estado}">Ver {nombre} en AMEH Electronics</a></p>{relacionados}
-</noscript>
 </body>
 </html>
 '''
 
 
-def pagina_producto(p, datos, categoria, relacionados, lastmod=None):
+def rellenar(texto, valores):
+    """Sustituye los tokens `{{clave}}` de la plantilla."""
+    for clave, valor in valores.items():
+        texto = texto.replace('{{' + clave + '}}', valor)
+    return texto
+
+
+def ficha_producto(p, datos, categoria, prefijo):
+    """La ficha estática de un producto (HTML completo, sin JS que redirija)."""
+    e = html.escape
     sitio = datos['tienda']['url']
     tienda_nombre = datos['tienda']['nombre']
-    e = html.escape
     titulo = titulo_producto(p, tienda_nombre)
     descripcion = descripcion_producto(p, datos)
     imagen = f'{sitio}img/og/{p["id"]}.jpg' if tiene_og(p) else f'{sitio}{OG_GENERAL}'
@@ -178,12 +252,43 @@ def pagina_producto(p, datos, categoria, relacionados, lastmod=None):
         precio_og = f'\n<meta property="product:price:amount" content="{int(p["precio"])}">\n<meta property="product:price:currency" content="COP">'
     ld = json_ld_producto(p, datos, categoria, sitio, imagen)
     ld_texto = json.dumps(ld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    li = ''.join(f'<li><a href="{e(r)}.html">{e(n)}</a></li>' for r, n in relacionados)
-    bloque = f'\n<ul>{li}</ul>' if li else ''
-    return PLANTILLA.format(
-        titulo=e(titulo), titulo_texto=e(titulo, quote=False), descripcion=e(descripcion), url=e(url_pagina(sitio, p['id'])), color=e(datos.get('color', '#1e90ff')),
-        sitio_nombre=e(tienda_nombre), imagen=e(imagen), alt=e(p['nombre']), precio_og=precio_og, json_ld=ld_texto,
-        estado=estado_s({'v': 'producto', 'id': p['id']}), nombre=e(p['nombre']), relacionados=bloque)
+    foto = (p.get('imagenes') or [None])[0]
+    foto_url = f'{prefijo}{foto}' if foto else ''
+    ancho = alto = 0
+    if foto and (RAIZ / foto).exists():
+        try:
+            with Image.open(RAIZ / foto) as imagen_foto:
+                ancho, alto = imagen_foto.size
+        except OSError:
+            ancho = alto = 0
+    if p.get('precio') is not None:
+        precio = pesos(p['precio'])
+        clase_precio = 'precio-actual'
+    else:
+        precio = 'Consultar precio'
+        clase_precio = 'precio-consultar'
+    obsequio = ''
+    if p.get('obsequio'):
+        obsequio = f'\n<p class="ficha-obsequio">Incluye obsequio: {e(p["obsequio"])}</p>'
+    filas = [(str(k), str(v)) for k, v in (p.get('especificaciones') or [])]
+    if p.get('referencia'):
+        filas.insert(0, ('Referencia', str(p['referencia'])))
+    tecnica = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in filas)
+    if not tecnica:
+        tecnica = '<dt>Marca</dt><dd>%s</dd>' % e(p.get('marca', ''))
+    wa = f'{datos["contacto"]["whatsapp"]}?text={urllib.parse.quote(texto_whatsapp(p, datos))}'
+    estado_categoria = estado_s({'v': 'catalogo', 'cat': categoria['id']})
+    return rellenar(FICHA, {
+        'titulo': e(titulo), 'descripcion': e(descripcion), 'url': e(url_pagina(sitio, p['id'])),
+        'color': e(datos.get('color', '#1e90ff')), 'sitio_nombre': e(tienda_nombre), 'imagen': e(imagen),
+        'alt': e(p['nombre']), 'precio_og': precio_og, 'json_ld': ld_texto, 'r': prefijo,
+        'kit': f'{KIT_CSS}/', 'foto': e(foto_url), 'srcset': e(srcset_de(foto_url)),
+        'ancho': str(ancho), 'alto': str(alto), 'nombre': e(p['nombre']), 'marca': e(p.get('marca', '')),
+        'categoria': e(categoria['nombre']), 'estado_categoria': estado_categoria,
+        'estado': estado_s({'v': 'producto', 'id': p['id']}), 'precio': e(precio), 'clase_precio': clase_precio,
+        'obsequio': obsequio, 'tecnica': tecnica, 'wa': e(wa),
+    })
+
 
 
 # ---------------------------------------------------------------- imagen OG por producto
@@ -306,7 +411,7 @@ def bloque_inicio(datos, tienda_color):
 def bloque_noscript(datos):
     e = html.escape
     cats = ''.join(f'<li><a href="{e(f"?s={estado_s({"v": "catalogo", "cat": c["id"]})}")}">{e(c["nombre"])}</a></li>' for c in datos['categorias'])
-    prods = ''.join(f'<li><a href="p/{e(p["id"])}.html">{e(p["nombre"])}</a></li>' for p in datos['productos'])
+    prods = ''.join(f'<li><a href="p/{e(p["id"])}/">{e(p["nombre"])}</a></li>' for p in datos['productos'])
     return (f'{RUIDO_INI}\n    <noscript><h1>{e(datos["tienda"]["nombre"])} · Catálogo de electrodomésticos</h1>'
             f'<ul>{cats}</ul><ul>{prods}</ul></noscript>\n    {RUIDO_FIN}')
 
@@ -335,7 +440,7 @@ def main(color='#1e90ff'):
     nombres = {p['id']: p['nombre'] for p in productos}
     lm = actualizar_lastmod(productos)
     PAGINAS.mkdir(exist_ok=True)
-    escritas = regeneradas = 0
+    written = regeneradas = 0
     for p in productos:
         if imagen_og(p, color):
             regeneradas += 1
@@ -343,15 +448,26 @@ def main(color='#1e90ff'):
         ruta_rel = REL / f'{p["id"]}.json'
         if ruta_rel.exists():
             rel = [(r, nombres[r]) for r in json.loads(ruta_rel.read_text(encoding='utf-8')).get('rel', [])[:12] if r in nombres]
-        contenido = pagina_producto(p, datos, cats.get(p['categoria'], {'id': p['categoria'], 'nombre': p['categoria']}), rel)
-        destino = PAGINAS / f'{p["id"]}.html'
-        if not destino.exists() or destino.read_text(encoding='utf-8') != contenido:
-            destino.write_text(contenido, encoding='utf-8')
-            escritas += 1
+    for p in productos:
+        if imagen_og(p, color):
+            regeneradas += 1
+        categoria = cats.get(p['categoria'], {'id': p['categoria'], 'nombre': p['categoria']})
+        # La ficha vive en p/<id>/index.html (URL canónica) y en p/<id>.html (misma ficha, prefijo relativo propio).
+        destino_dir = PAGINAS / p['id'] / 'index.html'
+        destino_plano = PAGINAS / f'{p["id"]}.html'
+        for destino, prefijo in ((destino_dir, '../../'), (destino_plano, '../')):
+            contenido = ficha_producto(p, datos, categoria, prefijo)
+            if not destino.exists() or destino.read_text(encoding='utf-8') != contenido:
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                destino.write_text(contenido, encoding='utf-8')
+                written += 1
     ids = {p['id'] for p in productos}
     for viejo in PAGINAS.glob('*.html'):
         if viejo.stem not in ids:
             viejo.unlink()
+    for viejo in PAGINAS.iterdir():
+        if viejo.is_dir() and viejo.name not in ids:
+            shutil.rmtree(viejo, ignore_errors=True)
     for viejo in OG.glob('*.jpg'):
         if viejo.stem not in ids:
             viejo.unlink()
@@ -360,7 +476,7 @@ def main(color='#1e90ff'):
     (RAIZ / 'sitemap.xml').write_text(sitemap_xml(sitio, entradas), encoding='utf-8')
     (RAIZ / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {sitio}sitemap.xml\n', encoding='utf-8')
     actualizar_index(datos)
-    print(f'p/: {len(productos)} páginas ({escritas} cambiadas), img/og/: {regeneradas} regeneradas, sitemap.xml: {len(entradas)} URLs')
+    print(f'p/: {len(productos)} fichas ({written} cambiadas), img/og/: {regeneradas} regeneradas, sitemap.xml: {len(entradas)} URLs')
 
 
 if __name__ == '__main__':
