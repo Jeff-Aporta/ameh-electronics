@@ -3,7 +3,7 @@
 Catálogo de electrodomésticos en GitHub Pages: SPA solo front con el kit ISWC por CDN, rutas por `?s=` (JSON en base64url, helpers del kit) y contacto por WhatsApp con la asesora (Ana Hernández, 300 483 2643).
 
 - Publicado: https://jeff-aporta.github.io/ameh-electronics/
-- Demo de componentes (playground de cada ): https://jeff-aporta.github.io/ameh-electronics/view/demo/
+- Demo de componentes (playground de cada componente propio): https://jeff-aporta.github.io/ameh-electronics/view/demo/
 - Local: `python -m http.server 8766` y abrir http://localhost:8766
 
 ## Datos: un SQLite editable genera todo lo estático
