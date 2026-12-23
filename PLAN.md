@@ -10,6 +10,9 @@
 8. Producto: galería, precio de lista (o «Consultar precio»), obsequio, ficha técnica y CTA de WhatsApp con la referencia.
 9. Sin carrito ni pagos: todo pedido va por WhatsApp a la asesora. El PDF se descarga desde inicio, catálogo, contacto y pie.
 
-## Avance UX (ameh-ux-front)
-- U2 integrado en main (bfe4e56): feed infinito, ficha con relacionados, ?s=, nav inferior, PDF en pestana nueva; tests/verificar.cjs 56/56 en verde local.
-- Pendiente: U2b ameh-seo-paginas (p/<id>.html, sitemap, av-link por plugin, iswc-share-button), U2c ameh-demo-agents, U3 ameh-ux-auditoria; capturas ux-capturas y verificacion contra Pages.
+## Avance UX
+- U2 ameh-ux-front: en main (bfe4e56, 3bc82ec). Feed infinito, ficha con relacionados, `?s=`, nav inferior, PDF en pestana nueva.
+- U2b ameh-seo-paginas: en main (36bfc2b, ce795d2). `p/<id>.html` x544, OG por producto, sitemap (545 URLs), robots, manifest, favicon e `iswc-share-button`.
+- U2c ameh-demo-agents: en main (bbb524d). `view/demo/` con los 13 `ame-*`, fichas `.md`, AGENTS.md y `tests/test_gobernanza.py`.
+- U3 ameh-ux-auditoria: veredicto OK sobre Pages (104 casos), informe en `ameh-fotos/auditoria/ux/`.
+- Aparcado: `av-link` y `av-spa-redirect` por plugin (esperan a `avatar-link-spa`); mientras tanto `p/<id>.html` redirige con un script minimo y los enlaces son `<a data-ruta>`.
