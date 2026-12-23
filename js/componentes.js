@@ -474,7 +474,7 @@ export class AmeProducto extends AmeBase {
     const tabla = crear('dl', { clase: 'ficha' });
     const pintarTabla = (todas) => tabla.replaceChildren(...filas.slice(0, todas ? filas.length : FILAS_FICHA).flatMap(([k, v]) => [crear('dt', {}, k), crear('dd', {}, v)]));
     pintarTabla(false);
-    const carrilRel = crear('div', { clase: 'seccion-rel', hidden: '' });
+    const carrilRel = crear('div', { hidden: '' });
     const feedRel = crear('div', { clase: 'seccion-feed', hidden: '' });
     const wa = enlaceWhatsapp(datos, p);
     this.replaceChildren(
@@ -505,7 +505,7 @@ export class AmeProducto extends AmeBase {
       if (this._pintado !== llave) return;
       const lista = ids.map((id) => productoPorId(datos, id)).filter(Boolean);
       carrilRel.hidden = false;
-      carrilRel.className = 'seccion';
+      carrilRel.className = 'seccion seccion-rel';
       carrilRel.dataset.iswcSurface = 'paper';
       carrilRel.replaceChildren(crear('h2', { clase: 'seccion-titulo' }, 'Productos relacionados'), carril(datos, lista.slice(0, RELACIONADOS_CARRIL)));
       feedRel.hidden = false;

@@ -55,7 +55,8 @@ function desdeHash(hash) {
 
 /** Un clic en cualquier `[data-ruta]` (también dentro de shadow roots) navega por pushState. */
 function alHacerClic(evento) {
-  if (evento.defaultPrevented || evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+  // No se mira defaultPrevented: el <a> interno de iswc-figure lo previene siempre y taparía el clic de la tarjeta.
+  if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
   const nodo = evento.composedPath().find((n) => n instanceof Element && n.hasAttribute?.('data-ruta'));
   if (!nodo) return;
   const destino = nodo.getAttribute('href');

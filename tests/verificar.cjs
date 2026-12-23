@@ -33,12 +33,18 @@ async function hastaElFinal(page, ambito = 'ame-feed') {
 async function main() {
   const navegador = await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});
   const contexto = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
-  const page = await contexto.newPage();
+  let page;
   const errores = [];
   const faltantes = new Set();
-  page.on('console', (m) => { if (m.type() === 'error') errores.push(`console: ${m.text()}`); });
-  page.on('pageerror', (e) => errores.push(`pageerror: ${e.message}`));
-  page.on('response', (r) => { if (r.status() === 404 && r.url().startsWith(BASE)) faltantes.add(r.url().slice(BASE.length)); });
+  // Pestaña nueva (libera la memoria de los feeds completos de pasos anteriores).
+  const nuevaPagina = async () => {
+    if (page) await page.close();
+    page = await contexto.newPage();
+    page.on('console', (m) => { if (m.type() === 'error') errores.push(`console: ${m.text()}`); });
+    page.on('pageerror', (e) => errores.push(`pageerror: ${e.message}`));
+    page.on('response', (r) => { if (r.status() === 404 && r.url().startsWith(BASE)) faltantes.add(r.url().slice(BASE.length)); });
+  };
+  await nuevaPagina();
 
   const datos = await (await fetch(`${BASE}/data/productos.json`)).json();
   const total = datos.productos.length;
@@ -85,6 +91,7 @@ async function main() {
   anotar(`el feed «También te puede interesar» llega a ${total - 1} sin repetir ni incluir el actual`, finRel && idsRel.length === total - 1 && new Set(idsRel).size === idsRel.length && !idsRel.includes(muestra.id), `hay ${idsRel.length}`);
 
   // Volver atrás desde la tarjeta 60 restaura cantidad y scroll.
+  await nuevaPagina();
   await abrir(BASE + '/');
   for (let i = 0; i < 20 && (await tarjetas(page)) < 60; i += 1) {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -188,7 +195,7 @@ async function main() {
     const lienzo = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const rgb = (c) => { lienzo.clearRect(0, 0, 1, 1); lienzo.fillStyle = '#000'; lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1); return [...lienzo.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
     const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-    return [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => {
+    return [...document.querySelectorAll('a.wa[href*="wa.me"]')].map((a) => {
       const cs = getComputedStyle(a);
       const f = rgb(cs.backgroundColor), t = rgb(cs.color);
       const [a1, a2] = [lum(f), lum(t)].sort((x, y) => y - x);

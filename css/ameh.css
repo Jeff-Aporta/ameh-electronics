@@ -33,7 +33,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 body {
   margin: 0;
@@ -204,7 +204,7 @@ ame-feed { display: block; }
 .filtros-escritorio:empty { display: none; }
 .catalogo-resultados { min-width: 0; }
 .barra-catalogo { display: flex; align-items: flex-end; gap: 0.8rem; margin: 0 0 0.75rem; }
-.buscador { flex: 1; }
+.buscador { flex: 1; min-width: 0; }
 .boton-filtros { display: none; }
 .panel-filtros { display: grid; gap: 1rem; padding: 1.1rem; border: 1px solid var(--ame-velo-borde); border-radius: var(--ame-radio); background: var(--ame-papel); }
 .cuenta-catalogo { margin: 0 0 0.75rem; color: var(--iswc-text-page-soft); font-weight: 600; font-size: 0.8125rem; }
