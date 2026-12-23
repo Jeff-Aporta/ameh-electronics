@@ -9,3 +9,7 @@
 7. Catálogo: búsqueda por nombre, marca o referencia; filtros de categoría, marca, precio, obsequio y orden; 24 por página con «Ver más». En móvil los filtros van en `iswc-drawer`.
 8. Producto: galería, precio de lista (o «Consultar precio»), obsequio, ficha técnica y CTA de WhatsApp con la referencia.
 9. Sin carrito ni pagos: todo pedido va por WhatsApp a la asesora. El PDF se descarga desde inicio, catálogo, contacto y pie.
+
+## Avance UX (ameh-ux-front)
+- U2 integrado en main (bfe4e56): feed infinito, ficha con relacionados, ?s=, nav inferior, PDF en pestana nueva; tests/verificar.cjs 56/56 en verde local.
+- Pendiente: U2b ameh-seo-paginas (p/<id>.html, sitemap, av-link por plugin, iswc-share-button), U2c ameh-demo-agents, U3 ameh-ux-auditoria; capturas ux-capturas y verificacion contra Pages.
