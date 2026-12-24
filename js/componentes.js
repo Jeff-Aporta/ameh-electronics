@@ -2,7 +2,7 @@
 // Cada uno traduce datos del catálogo a etiquetas del kit ISWC; no inventan UI.
 
 import { crear, pesos } from './dom.js';
-import { srcsetOf } from './imagenes.js';
+import { fallbackSrc, srcsetOf } from './imagenes.js';
 import { porTrozos } from './reposo.js';
 import { hrefDe, ir, reescribir, estadoActual } from './ruta.js';
 
@@ -87,7 +87,8 @@ function foto(datos, producto, { clase = '', indice = 0, perezosa = true, sizes 
   const src = producto.imagenes?.[indice];
   if (src) {
     const props = {
-      clase, src, alt: producto.nombre, fit: 'contain', variant: 'plain',
+      // El src es la variante de 640 px: la original pesa 4 veces más y el feed largo se come la memoria.
+      clase, src: fallbackSrc(src), alt: producto.nombre, fit: 'contain', variant: 'plain',
       loading: perezosa ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetOf(src), sizes,
     };
     if (!perezosa) props.fetchpriority = 'high';

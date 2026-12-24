@@ -14,6 +14,15 @@ export function variantName(src, ancho) {
   return `${base}-${ancho}.webp${query ?? ''}`;
 }
 
+/** Ancho de la variante que se usa como `src` mientras el kit no acepte el `srcset` (la foto grande pesa 4×). */
+export const ANCHO_FALLBACK = 640;
+
+/** `src` de reserva: la variante de 640 px (si el kit acepta el `srcset`, el navegador elige la mejor). */
+export function fallbackSrc(src, ancho = ANCHO_FALLBACK) {
+  if (!src) return '';
+  return variantName(src, ancho);
+}
+
 /** `srcset` con las variantes de `src` (`a-160.webp 160w, a-320.webp 320w, …`). */
 export function srcsetOf(src, anchos = ANCHOS) {
   if (!src) return '';
