@@ -153,7 +153,7 @@ def sitemap_xml(sitio, entradas):
 # La ficha es HTML estático COMPLETO (sin JS): WhatsApp y los rastreadores la ven entera.
 # `{{r}}` es el prefijo relativo a la raíz: `../` en p/<id>.html y `../../` en p/<id>/index.html.
 FICHA = '''<!doctype html>
-<html lang="es" data-theme="dark" data-palette="delfin">
+<html lang="es" data-theme="dark" data-palette="delfin" data-listo>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

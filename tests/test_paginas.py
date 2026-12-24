@@ -172,6 +172,12 @@ class Publicado(unittest.TestCase):
                 self.assertNotIn('location.replace', html, ruta.name)
                 self.assertNotIn('http-equiv="refresh"', html, ruta.name)
 
+    def test_la_ficha_marca_que_la_app_ya_listo(self):
+        """`data-listo`: sin él, la pantalla de carga del CSS tapa la ficha y bloquea los clics."""
+        for p in self.productos[:40]:
+            html = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')
+            self.assertIn('data-listo', html, p['id'])
+
     def test_la_ficha_tiene_el_contenido_completo(self):
         for p in self.productos[:40]:
             html = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')

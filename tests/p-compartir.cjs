@@ -37,23 +37,28 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
   const propio = browser ?? await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});
   const contexto = await propio.newContext({ viewport: { width: 1366, height: 768 } });
   const page = await contexto.newPage();
-  for (const caso of casos) {
-    await page.goto(`${caso.url}?utm_source=facebook&utm_medium=social`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(3000);
-    const quieta = new URL(page.url());
-    registrar(`${caso.sufijo} no navega sola en 3 s`, quieta.pathname.includes(caso.sufijo) && (await page.locator('.ficha-nombre').count()) === 1, quieta.pathname);
-    registrar(`${caso.sufijo} muestra la ficha sin la SPA`, (await page.locator('#vista').count()) === 0);
-    await page.locator('a.ficha-tienda').first().click();
-    await page.waitForLoadState('domcontentloaded');
-    await page.waitForTimeout(800);
-    const destino = new URL(page.url());
-    const estado = estadoDe(destino.href);
-    registrar(`«Ver en la tienda» lleva a la SPA con ?s= del producto`, destino.pathname === '/' || destino.pathname === '/index.html', destino.pathname);
-    registrar(`«Ver en la tienda» conserva el estado del producto`, Boolean(estado && estado.v === 'producto' && estado.id === caso.id), JSON.stringify(estado));
-    registrar(`«Ver en la tienda» conserva los utm_*`, destino.searchParams.get('utm_source') === 'facebook', destino.search);
+  try {
+    for (const caso of casos) {
+      await page.goto(`${caso.url}?utm_source=facebook&utm_medium=social`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(3000);
+      const quieta = new URL(page.url());
+      registrar(`${caso.sufijo} no navega sola en 3 s`, quieta.pathname.includes(caso.sufijo) && (await page.locator('.ficha-nombre').count()) === 1, quieta.pathname);
+      registrar(`${caso.sufijo} muestra la ficha sin la SPA`, (await page.locator('#vista').count()) === 0);
+      const enlace = page.locator('a.ficha-tienda').first();
+      await enlace.scrollIntoViewIfNeeded();
+      await enlace.click();
+      await page.waitForLoadState('domcontentloaded');
+      await page.waitForTimeout(800);
+      const destino = new URL(page.url());
+      const estado = estadoDe(destino.href);
+      registrar(`«Ver en la tienda» lleva a la SPA con ?s= del producto`, destino.pathname === '/' || destino.pathname === '/index.html', destino.pathname);
+      registrar(`«Ver en la tienda» conserva el estado del producto`, Boolean(estado && estado.v === 'producto' && estado.id === caso.id), JSON.stringify(estado));
+      registrar(`«Ver en la tienda» conserva los utm_*`, destino.searchParams.get('utm_source') === 'facebook', destino.search);
+    }
+  } finally {
+    await contexto.close();
+    if (!browser) await propio.close();
   }
-  await contexto.close();
-  if (!browser) await propio.close();
   return { pasos, fallos };
 }
 
