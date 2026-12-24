@@ -74,6 +74,7 @@ async function main() {
   // Home: 20 al empezar, 544 al final, sin duplicados, en el orden de ordenInicio.
   await abrir(BASE + '/');
   await page.waitForSelector('ame-feed ame-producto-card');
+  await page.waitForFunction(() => document.querySelectorAll('ame-feed ame-producto-card').length >= 20, null, { timeout: 30000 }).catch(() => {});
   anotar('el feed del home empieza con 20 tarjetas', (await tarjetas(page)) === 20, `hay ${await tarjetas(page)}`);
   const llego = await hastaElFinal(page);
   const ids = await page.locator('ame-feed ame-producto-card').evaluateAll((n) => n.map((x) => x.dataset.id));
@@ -306,11 +307,13 @@ async function main() {
   await nuevaPagina();
   await page.goto(`${BASE}/p/${muestra.id}.html`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.ficha-nombre', { timeout: 30000 }).catch(() => {});
+  await page.waitForSelector('a.ficha-tienda', { timeout: 30000 }).catch(() => {});
   const finalUrl = new URL(page.url());
   anotar('abrir p/<id>.html NO navega solo: se queda en la ficha estática', finalUrl.pathname.includes('/p/') && (await page.locator('.ficha-nombre').count()) === 1, finalUrl.href);
   anotar('la ficha estática ofrece «Ver en la tienda» a la SPA con su ?s=', (await page.locator('a.ficha-tienda').count()) === 1 && new URL(page.locator('a.ficha-tienda').getAttribute('href'), page.url()).searchParams.get('s') !== null);
 
   // Compartir: iswc-share-button en tarjetas y ficha con la URL de la página estática.
+  await abrir(estado({ v: 'producto', id: muestra.id }));
   const urlsComp = await page.locator('.caja-compra iswc-share-button, .barra-compra iswc-share-button').evaluateAll((n) => n.map((x) => x.getAttribute('url')));
   anotar('la ficha tiene iswc-share-button con la URL de su página estática', urlsComp.length >= 1 && urlsComp.every((u) => u === `${sitioAbs}/p/${muestra.id}/`), urlsComp.join(','));
   const comp = await page.evaluate(async () => {

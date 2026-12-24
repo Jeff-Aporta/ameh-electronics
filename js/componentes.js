@@ -185,21 +185,7 @@ export class AmeFeed extends HTMLElement {
       } catch { /* sin estado guardado */ }
     }
     this.cargar(inicial, false).then(() => this.pintarPie());
-    if (posicion) {
-      // La altura final tarda (imágenes y esqueletos): se reintenta unos cuadros hasta llegar a la posición guardada.
-      let intentos = 0;
-      const ir = () => {
-        window.scrollTo({ top: posicion, behavior: 'instant' });
-        if (Math.abs(window.scrollY - posicion) > 2 && intentos++ < 60) requestAnimationFrame(ir);
-      };
-      requestAnimationFrame(ir);
-    }
-    if ('IntersectionObserver' in window) {
-      this._io = new IntersectionObserver((entradas) => {
-        if (entradas.some((e) => e.isIntersecting)) this.siguiente(true);
-      }, { rootMargin: '1200px 0px' });
-      this._io.observe(this._centinela);
-    }
+    this._posicion = posicion;
   }
 
   guardar() {
@@ -240,6 +226,40 @@ export class AmeFeed extends HTMLElement {
     }, { presupuesto: 8 });
     esqueletos.forEach((e) => e.remove());
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
+    await this.altosEstables();
+    this.observarCentinela();
+    if (this._posicion) this.irAPosicion();
+  }
+
+  /** Espera a que las tarjetas pintadas tengan su alto (lo dan las fotos): si no, el centinela ya está a la vista y se carga todo de golpe. */
+  async altosEstables() {
+    let anterior = -1;
+    for (let i = 0; i < 90; i += 1) {
+      const alto = this._rejilla.offsetHeight;
+      if (alto > 0 && alto === anterior) return;
+      anterior = alto;
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+  }
+
+  /** Arma el observador del centinela (una vez): avisa cuando el final del feed está cerca. */
+  observarCentinela() {
+    if (this._io || !('IntersectionObserver' in window)) return;
+    this._io = new IntersectionObserver((entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) this.siguiente(true);
+    }, { rootMargin: '600px 0px' });
+    this._io.observe(this._centinela);
+  }
+
+  /** Vuelve a la posición guardada: la altura final tarda (fotos y esqueletos), así que se reintenta unos cuadros. */
+  irAPosicion() {
+    const posicion = this._posicion;
+    let intentos = 0;
+    const ir = () => {
+      window.scrollTo({ top: posicion, behavior: 'instant' });
+      if (Math.abs(window.scrollY - posicion) > 2 && intentos++ < 180) requestAnimationFrame(ir);
+    };
+    requestAnimationFrame(ir);
   }
 
   pintarPie() {
