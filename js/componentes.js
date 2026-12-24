@@ -205,8 +205,8 @@ export class AmeFeed extends HTMLElement {
 
   /** Encola el pintado de un lote: los lotes nunca se pisan (el orden del feed se respeta). */
   cargar(cantidad, anunciar) {
-    this._cadena = (this._cadena ?? Promise.resolve()).then(() => this.paintBatch(cantidad, anunciar));
-    return this._cadena;
+    this._chain = (this._chain ?? Promise.resolve()).then(() => this.paintBatch(cantidad, anunciar));
+    return this._chain;
   }
 
   /** Pinta un lote en trozos cortos (porTrozos): sin tareas largas que peguen el hilo. */
