@@ -226,17 +226,36 @@ export class AmeFeed extends HTMLElement {
     }, { presupuesto: 8 });
     esqueletos.forEach((e) => e.remove());
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
+    await this.esperarFotos();
     await this.altosEstables();
     this.observarCentinela();
     if (this._posicion) this.irAPosicion();
   }
 
+  /** Espera a que las fotos visibles estén cargadas: sin ellas las tarjetas no tienen alto, el feed salta y el centinela ya está a la vista. */
+  async esperarFotos() {
+    const limite = performance.now() + 2500;
+    while (performance.now() < limite) {
+      const pendientes = [...this._rejilla.querySelectorAll('iswc-figure')]
+        .map((f) => f.shadowRoot?.querySelector('img'))
+        .filter((i) => i && !i.complete && i.getBoundingClientRect().top < innerHeight * 2);
+      if (!pendientes.length) return;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  }
+
   /** Espera a que las tarjetas pintadas tengan su alto (lo dan las fotos): si no, el centinela ya está a la vista y se carga todo de golpe. */
   async altosEstables() {
     let anterior = -1;
-    for (let i = 0; i < 90; i += 1) {
+    let estables = 0;
+    for (let i = 0; i < 120; i += 1) {
       const alto = this._rejilla.offsetHeight;
-      if (alto > 0 && alto === anterior) return;
+      if (alto > 0 && alto === anterior) {
+        estables += 1;
+        if (estables >= 10) return;
+      } else {
+        estables = 0;
+      }
       anterior = alto;
       await new Promise((r) => requestAnimationFrame(r));
     }
