@@ -38,6 +38,8 @@ async function main() {
   const navegador = await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});
   navegadorAbierto = navegador;
   const contexto = await navegador.newContext({ viewport: { width: 1366, height: 768 } });
+  // El portapapeles es lo que usa el botón de compartir cuando no hay Web Share.
+  await contexto.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE }).catch(() => {});
   contexto.setDefaultTimeout(30000);
   contexto.setDefaultNavigationTimeout(30000);
   let page;
@@ -310,7 +312,9 @@ async function main() {
   await page.waitForSelector('a.ficha-tienda', { timeout: 30000 }).catch(() => {});
   const finalUrl = new URL(page.url());
   anotar('abrir p/<id>.html NO navega solo: se queda en la ficha estática', finalUrl.pathname.includes('/p/') && (await page.locator('.ficha-nombre').count()) === 1, finalUrl.href);
-  anotar('la ficha estática ofrece «Ver en la tienda» a la SPA con su ?s=', (await page.locator('a.ficha-tienda').count()) === 1 && new URL(page.locator('a.ficha-tienda').getAttribute('href'), page.url()).searchParams.get('s') !== null);
+  const hrefTienda = await page.locator('a.ficha-tienda').first().getAttribute('href');
+  const nTienda = await page.locator('a.ficha-tienda').count();
+  anotar('la ficha estática ofrece «Ver en la tienda» a la SPA con su ?s=', nTienda === 1 && new URL(hrefTienda, page.url()).searchParams.get('s') !== null, `hay ${nTienda}, href ${hrefTienda}, url ${page.url()}`);
 
   // Compartir: iswc-share-button en tarjetas y ficha con la URL de la página estática.
   await abrir(estado({ v: 'producto', id: muestra.id }));
@@ -328,7 +332,12 @@ async function main() {
     Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
     const b = document.querySelector('.caja-compra iswc-share-button');
     b.share?.();
-    await new Promise((r) => setTimeout(r, 600));
+    // El aviso aparece cuando el portapapeles responde: se espera a que el toast lo diga.
+    for (let i = 0; i < 40; i += 1) {
+      await new Promise((r) => setTimeout(r, 100));
+      const texto = document.querySelector('iswc-toast')?.textContent ?? '';
+      if (texto.includes('Enlace copiado')) return texto;
+    }
     return document.querySelector('iswc-toast')?.textContent ?? document.body.innerText;
   });
   anotar('sin Web Share aparece «Enlace copiado»', /Enlace copiado/.test(copiado));
