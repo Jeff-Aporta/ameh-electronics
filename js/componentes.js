@@ -226,10 +226,11 @@ export class AmeFeed extends HTMLElement {
     }, { presupuesto: 8 });
     esqueletos.forEach((e) => e.remove());
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
+    // La posición guardada se recupera ya: el bucle la reintenta mientras las fotos dan su alto.
+    if (this._posicion) this.irAPosicion();
     await this.esperarFotos();
     await this.altosEstables();
     this.observarCentinela();
-    if (this._posicion) this.irAPosicion();
   }
 
   /** Espera a que las fotos visibles estén cargadas: sin ellas las tarjetas no tienen alto, el feed salta y el centinela ya está a la vista. */
@@ -273,10 +274,12 @@ export class AmeFeed extends HTMLElement {
   /** Vuelve a la posición guardada: la altura final tarda (fotos y esqueletos), así que se reintenta unos cuadros. */
   irAPosicion() {
     const posicion = this._posicion;
+    if (!posicion) return;
     let intentos = 0;
     const ir = () => {
       window.scrollTo({ top: posicion, behavior: 'instant' });
       if (Math.abs(window.scrollY - posicion) > 2 && intentos++ < 180) requestAnimationFrame(ir);
+      else this._posicion = 0;
     };
     requestAnimationFrame(ir);
   }
