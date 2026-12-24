@@ -47,10 +47,10 @@ export function trasPrimerPintado() {
  * Recorre `items` en trozos que no pasan de `presupuesto` ms y cede el hilo entre trozos.
  * @param {Iterable} items elementos a recorrer
  * @param {Function} fn tarea de cada elemento
- * @param {{budget?: number}} [options] budget por trozo
+ * @param {{budget?: number}} [options] presupuesto por trozo
  * @returns {Promise<void>} termina cuando se recorrió todo
  */
-export async function porTrozos(items, fn, opciones = {}) {
+export async function porTrozos(items, fn, options = {}) {
   const budget = options.budget ?? 8;
   let i = 0;
   let start = performance.now();
