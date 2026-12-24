@@ -44,7 +44,7 @@ async function medir(url, movil) {
   const { launch } = await import(pathToFileURL(join(DIR, 'node_modules', 'chrome-launcher', 'dist', 'index.js')).href);
   const navegador = await launch({ chromePath: chrome(), chromeFlags: ['--headless=new', '--no-sandbox'] });
   try {
-    const resultado = await lighthouse(url, {
+    const run = await lighthouse(url, {
       port: navegador.port,
       output: 'json',
       logLevel: 'error',
@@ -59,7 +59,7 @@ async function medir(url, movil) {
         : { rttMs: 40, throughputKbps: 10240, cpuSlowdownMultiplier: 1 },
       maxWaitForLoad: 60000,
     });
-    const lhr = resultado.lhr;
+    const lhr = run.lhr;
     return {
       lcp: lhr.audits['largest-contentful-paint'].numericValue,
       fcp: lhr.audits['first-contentful-paint'].numericValue,
@@ -72,10 +72,10 @@ async function medir(url, movil) {
   }
 }
 
-const METRICAS = [['LCP', 'lcp'], ['FCP', 'fcp'], ['TBT', 'tbt'], ['Peso', 'peso']];
+const METRICS = [['LCP', 'lcp'], ['FCP', 'fcp'], ['TBT', 'tbt'], ['Peso', 'peso']];
 
 async function main() {
-  const filas = [];
+  const rows = [];
   for (const movil of [true, false]) {
     const tomas = [];
     for (let i = 0; i < CORRIDAS; i += 1) {
@@ -83,21 +83,21 @@ async function main() {
       tomas.push(t);
       console.log(`  ${movil ? 'móvil' : 'escritorio'} corrida ${i + 1}: LCP ${Math.round(t.lcp)} ms, FCP ${Math.round(t.fcp)} ms, TBT ${Math.round(t.tbt)} ms, peso ${Math.round(t.peso / 1024)} KiB`);
     }
-    const fila = { modo: movil ? 'móvil' : 'escritorio' };
-    for (const [nombre, clave] of METRICAS) fila[nombre] = mediana(tomas.map((t) => t[clave]));
-    fila.elemento = tomas[0].elemento;
-    filas.push(fila);
+    const row = { mode: movil ? 'mobile' : 'desktop' };
+    for (const [name, key] of METRICS) row[name] = mediana(tomas.map((t) => t[key]));
+    row.element = tomas[0].element;
+    rows.push(row);
   }
   console.log('\n| Medida | Móvil (mediana) | Escritorio (mediana) |');
   console.log('|---|---|---|');
-  for (const [nombre] of METRICAS) {
-    const movil = filas[0][nombre];
-    const escritorio = filas[1][nombre];
-    const unidad = nombre === 'Peso' ? ' KiB' : ' ms';
-    const fmt = (v) => (nombre === 'Peso' ? Math.round(v / 1024) : Math.round(v));
-    console.log(`| ${nombre} | ${fmt(movil)}${unidad} | ${fmt(escritorio)}${unidad} |`);
+  for (const [name] of METRICS) {
+    const movil = rows[0][name];
+    const escritorio = rows[1][name];
+    const unit = name === 'Peso' ? ' KiB' : ' ms';
+    const fmt = (v) => (name === 'Peso' ? Math.round(v / 1024) : Math.round(v));
+    console.log(`| ${name} | ${fmt(movil)}${unit} | ${fmt(escritorio)}${unit} |`);
   }
-  console.log(`\nElemento LCP: ${filas[0].elemento}`);
+  console.log(`\nElemento LCP: ${rows[0].element}`);
   console.log(`\nBase: ${BASE} (${CORRIDAS} corridas por modo)`);
 }
 

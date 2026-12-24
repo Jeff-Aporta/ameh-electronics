@@ -335,8 +335,8 @@ async function main() {
     // El aviso aparece cuando el portapapeles responde: se espera a que el toast lo diga.
     for (let i = 0; i < 40; i += 1) {
       await new Promise((r) => setTimeout(r, 100));
-      const texto = document.querySelector('iswc-toast')?.textContent ?? '';
-      if (texto.includes('Enlace copiado')) return texto;
+      const message = document.querySelector('iswc-toast')?.textContent ?? '';
+      if (message.includes('Enlace copiado')) return message;
     }
     return document.querySelector('iswc-toast')?.textContent ?? document.body.innerText;
   });

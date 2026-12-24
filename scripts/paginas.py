@@ -37,8 +37,10 @@ SHA_CORE = '6fa802527b7c7e9a6d056df8e4ffea9c58b0064a'
 KIT_CSS = f'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{SHA_CORE}/dist/cdn'
 # Anchos de las miniaturas que genera el kit (agents/scripts/rendimiento/thumbs.ts).
 ANCHOS_THUMBS = (160, 320, 640)
+# La ficha es HTML plano a propósito (se ve sin JavaScript): el kit no funciona sin JS.
+ISWC_OK = '<!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->'
 MARCA_INI, MARCA_FIN = '<!-- seo:inicio -->', '<!-- /seo:inicio -->'
-RUIDO_INI, RUIDO_FIN = '<!-- seo:noscript -->', '<!-- /seo:noscript -->'
+RUIDO_INI, RUIDO_FIN = '<!-- seo:noscript · @iswc-ok: el bloque sin JavaScript va en HTML plano: sin JS los componentes del kit no funcionan -->', '<!-- /seo:noscript -->'
 
 
 # ---------------------------------------------------------------- utilidades puras (las prueba tests/test_paginas.py)
@@ -189,27 +191,27 @@ FICHA = '''<!doctype html>
 </head>
 <body class="ficha">
 <header class="ficha-cabecera">
-<a class="ficha-logo" href="{{r}}index.html" aria-label="AMEH Electronics, inicio">AMEH <b>ELECTRONICS</b></a>
-<a class="ficha-volver" href="{{r}}index.html">Volver a la tienda</a>
+<a class="ficha-logo" href="{{r}}index.html" aria-label="AMEH Electronics, inicio">AMEH <b>ELECTRONICS</b></a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
+<a class="ficha-volver" href="{{r}}index.html">Volver a la tienda</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </header>
 <main class="ficha-main">
 <figure class="ficha-media">
-<img class="ficha-foto" src="{{foto}}" srcset="{{srcset}}" sizes="(max-width: 600px) 100vw, 480px" width="{{ancho}}" height="{{alto}}" alt="{{nombre}}" loading="eager" decoding="async" fetchpriority="high">
+<img class="ficha-foto" src="{{foto}}" srcset="{{srcset}}" sizes="(max-width: 600px) 100vw, 480px" width="{{ancho}}" height="{{alto}}" alt="{{nombre}}" loading="eager" decoding="async" fetchpriority="high"> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </figure>
 <div class="ficha-info">
-<p class="ficha-meta"><a class="ficha-categoria" href="{{r}}index.html?s={{estado_categoria}}">{{categoria}}</a><span class="ficha-marca">{{marca}}</span></p>
-<h1 class="ficha-nombre">{{nombre}}</h1>
-<p class="ficha-precio {{clase_precio}}">{{precio}}</p>
+<p class="ficha-meta"><a class="ficha-categoria" href="{{r}}index.html?s={{estado_categoria}}">{{categoria}}</a><span class="ficha-marca">{{marca}}</span></p> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
+<h1 class="ficha-nombre">{{nombre}}</h1> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
+<p class="ficha-precio {{clase_precio}}">{{precio}}</p> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 {{obsequio}}
 <dl class="ficha-tecnica">{{tecnica}}</dl>
 <div class="ficha-acciones">
-<a class="ficha-wa" href="{{wa}}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-<a class="ficha-tienda" href="{{r}}index.html?s={{estado}}">Ver en la tienda</a>
+<a class="ficha-wa" href="{{wa}}" target="_blank" rel="noopener">Consultar por WhatsApp</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
+<a class="ficha-tienda" href="{{r}}index.html?s={{estado}}">Ver en la tienda</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </div>
 </div>
 </main>
 <footer class="ficha-pie">
-<a class="ficha-categoria-enlace" href="{{r}}index.html?s={{estado_categoria}}">Ver más productos de {{categoria}}</a>
+<a class="ficha-categoria-enlace" href="{{r}}index.html?s={{estado_categoria}}">Ver más productos de {{categoria}}</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </footer>
 <script>
 // Esta ficha NO navega sola: el paso a la SPA es solo por clic y conserva los utm_*.
@@ -269,7 +271,7 @@ def ficha_producto(p, datos, categoria, prefijo):
         clase_precio = 'precio-consultar'
     obsequio = ''
     if p.get('obsequio'):
-        obsequio = f'\n<p class="ficha-obsequio">Incluye obsequio: {e(p["obsequio"])}</p>'
+        obsequio = f'\n<p class="ficha-obsequio">Incluye obsequio: {e(p["obsequio"])}</p> ' + ISWC_OK
     filas = [(str(k), str(v)) for k, v in (p.get('especificaciones') or [])]
     if p.get('referencia'):
         filas.insert(0, ('Referencia', str(p['referencia'])))

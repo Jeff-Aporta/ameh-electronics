@@ -7,7 +7,7 @@
 export const ANCHOS = [160, 320, 640];
 
 /** Nombre de la variante de `src` con ancho `ancho`: `a/b.webp` → `a/b-320.webp`. */
-export function nombreVariante(src, ancho) {
+export function variantName(src, ancho) {
   const [ruta = '', query] = src.split(/(?=[?#])/);
   const punto = ruta.lastIndexOf('.');
   const base = punto > ruta.lastIndexOf('/') ? ruta.slice(0, punto) : ruta;
@@ -15,7 +15,7 @@ export function nombreVariante(src, ancho) {
 }
 
 /** `srcset` con las variantes de `src` (`a-160.webp 160w, a-320.webp 320w, …`). */
-export function srcsetDe(src, anchos = ANCHOS) {
+export function srcsetOf(src, anchos = ANCHOS) {
   if (!src) return '';
-  return anchos.map((ancho) => `${nombreVariante(src, ancho)} ${ancho}w`).join(', ');
+  return anchos.map((ancho) => `${variantName(src, ancho)} ${ancho}w`).join(', ');
 }

@@ -72,7 +72,7 @@ class Codigo(unittest.TestCase):
 
     def test_las_fotos_llevan_srcset_y_sizes(self):
         codigo = (RAIZ / 'js' / 'componentes.js').read_text(encoding='utf-8')
-        self.assertIn('srcset: srcsetDe(src)', codigo)
+        self.assertIn('srcset: srcsetOf(src)', codigo)
         self.assertIn("(max-width: 600px) 45vw, 200px", codigo)
         self.assertIn("(max-width: 900px) 100vw, 600px", codigo)
         self.assertIn("sizes: '14rem'", codigo)

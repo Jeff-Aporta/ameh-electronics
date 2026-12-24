@@ -15,6 +15,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 JSON_DATOS = RAIZ / 'data' / 'productos.json'
 INDEX = RAIZ / 'index.html'
 PRE_INI = '<!-- pre:inicio -->'
+# El banner pre-renderizado es HTML plano: sin JavaScript los componentes del kit no funcionan.
+ISWC_OK = '<!-- @iswc-ok: banner pre-renderizado: sin JS los componentes del kit no funcionan -->'
 PRE_FIN = '<!-- /pre:inicio -->'
 
 sys.path.insert(0, str(RAIZ / 'scripts'))
@@ -38,14 +40,14 @@ def banner_html(producto, categoria, datos):
     precio = pesos(producto['precio']) if producto.get('precio') is not None else 'Consultar precio'
     estado = estado_s({'v': 'producto', 'id': producto['id']})
     imagen = (f'<img class="banner-img" src="{e(foto)}" srcset="{e(srcset_de(foto))}" sizes="14rem" '
-              f'width="900" height="900" alt="{e(producto["nombre"])}" loading="eager" decoding="async" fetchpriority="high">')
+              f'width="900" height="900" alt="{e(producto["nombre"])}" loading="eager" decoding="async" fetchpriority="high"> {ISWC_OK}')
     return (f'<section class="banners">\n'
             f'<div class="banner" data-iswc-surface="paper">\n'
             f'<div class="banner-texto">\n'
-            f'<span class="banner-pill">{e(categoria["nombre"])}</span>\n'
-            f'<h2 class="banner-titulo">{e(producto["nombre"])}</h2>\n'
-            f'<span class="precio-actual precio-grande">{e(precio)}</span>\n'
-            f'<a class="banner-cta" href="?s={estado}">Ver producto</a>\n'
+            f'<span class="banner-pill">{e(categoria["nombre"])}</span> {ISWC_OK}\n'
+            f'<h2 class="banner-titulo">{e(producto["nombre"])}</h2> {ISWC_OK}\n'
+            f'<span class="precio-actual precio-grande">{e(precio)}</span> {ISWC_OK}\n'
+            f'<a class="banner-cta" href="?s={estado}">Ver producto</a> {ISWC_OK}\n'
             f'</div>\n'
             f'<div class="banner-foto">{imagen}</div>\n'
             f'</div>\n</section>')

@@ -2,7 +2,7 @@
 // Cada uno traduce datos del catálogo a etiquetas del kit ISWC; no inventan UI.
 
 import { crear, pesos } from './dom.js';
-import { srcsetDe } from './imagenes.js';
+import { srcsetOf } from './imagenes.js';
 import { porTrozos } from './reposo.js';
 import { hrefDe, ir, reescribir, estadoActual } from './ruta.js';
 
@@ -88,7 +88,7 @@ function foto(datos, producto, { clase = '', indice = 0, perezosa = true, sizes 
   if (src) {
     const props = {
       clase, src, alt: producto.nombre, fit: 'contain', variant: 'plain',
-      loading: perezosa ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetDe(src), sizes,
+      loading: perezosa ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetOf(src), sizes,
     };
     if (!perezosa) props.fetchpriority = 'high';
     return crear('iswc-figure', props);
@@ -185,7 +185,7 @@ export class AmeFeed extends HTMLElement {
       } catch { /* sin estado guardado */ }
     }
     this.cargar(inicial, false).then(() => this.pintarPie());
-    this._posicion = posicion;
+    this._scrollTarget = posicion;
   }
 
   guardar() {
@@ -205,12 +205,12 @@ export class AmeFeed extends HTMLElement {
 
   /** Encola el pintado de un lote: los lotes nunca se pisan (el orden del feed se respeta). */
   cargar(cantidad, anunciar) {
-    this._cadena = (this._cadena ?? Promise.resolve()).then(() => this.pintarLote(cantidad, anunciar));
+    this._cadena = (this._cadena ?? Promise.resolve()).then(() => this.paintBatch(cantidad, anunciar));
     return this._cadena;
   }
 
   /** Pinta un lote en trozos cortos (porTrozos): sin tareas largas que peguen el hilo. */
-  async pintarLote(cantidad, anunciar) {
+  async paintBatch(cantidad, anunciar) {
     const { datos, ids } = this._config;
     const lote = ids.slice(this._n, this._n + cantidad);
     if (!lote.length) return;
@@ -227,43 +227,43 @@ export class AmeFeed extends HTMLElement {
     esqueletos.forEach((e) => e.remove());
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
     // La posición guardada se recupera ya: el bucle la reintenta mientras las fotos dan su alto.
-    if (this._posicion) this.irAPosicion();
-    await this.esperarFotos();
-    await this.altosEstables();
-    this.observarCentinela();
+    if (this._scrollTarget) this.restoreScroll();
+    await this.waitForImages();
+    await this.waitForStableHeight();
+    this.observeSentinel();
   }
 
   /** Espera a que las fotos visibles estén cargadas: sin ellas las tarjetas no tienen alto, el feed salta y el centinela ya está a la vista. */
-  async esperarFotos() {
+  async waitForImages() {
     const limite = performance.now() + 2500;
     while (performance.now() < limite) {
-      const pendientes = [...this._rejilla.querySelectorAll('iswc-figure')]
+      const pending = [...this._rejilla.querySelectorAll('iswc-figure')]
         .map((f) => f.shadowRoot?.querySelector('img'))
         .filter((i) => i && !i.complete && i.getBoundingClientRect().top < innerHeight * 2);
-      if (!pendientes.length) return;
+      if (!pending.length) return;
       await new Promise((r) => setTimeout(r, 100));
     }
   }
 
   /** Espera a que las tarjetas pintadas tengan su alto (lo dan las fotos): si no, el centinela ya está a la vista y se carga todo de golpe. */
-  async altosEstables() {
-    let anterior = -1;
-    let estables = 0;
+  async waitForStableHeight() {
+    let prevHeight = -1;
+    let stable = 0;
     for (let i = 0; i < 120; i += 1) {
       const alto = this._rejilla.offsetHeight;
-      if (alto > 0 && alto === anterior) {
-        estables += 1;
-        if (estables >= 10) return;
+      if (alto > 0 && alto === prevHeight) {
+        stable += 1;
+        if (stable >= 10) return;
       } else {
-        estables = 0;
+        stable = 0;
       }
-      anterior = alto;
+      prevHeight = alto;
       await new Promise((r) => requestAnimationFrame(r));
     }
   }
 
   /** Arma el observador del centinela (una vez): avisa cuando el final del feed está cerca. */
-  observarCentinela() {
+  observeSentinel() {
     if (this._io || !('IntersectionObserver' in window)) return;
     this._io = new IntersectionObserver((entradas) => {
       if (entradas.some((e) => e.isIntersecting)) this.siguiente(true);
@@ -272,14 +272,14 @@ export class AmeFeed extends HTMLElement {
   }
 
   /** Vuelve a la posición guardada: la altura final tarda (fotos y esqueletos), así que se reintenta unos cuadros. */
-  irAPosicion() {
-    const posicion = this._posicion;
+  restoreScroll() {
+    const posicion = this._scrollTarget;
     if (!posicion) return;
-    let intentos = 0;
+    let attempts = 0;
     const ir = () => {
-      window.scrollTo({ top: posicion, behavior: 'instant' });
-      if (Math.abs(window.scrollY - posicion) > 2 && intentos++ < 180) requestAnimationFrame(ir);
-      else this._posicion = 0;
+      window.scrollTo({ top: target, behavior: 'instant' });
+      if (Math.abs(window.scrollY - target) > 2 && attempts++ < 180) requestAnimationFrame(ir);
+      else this._scrollTarget = 0;
     };
     requestAnimationFrame(ir);
   }
@@ -316,7 +316,7 @@ export class AmeGaleria extends AmeBase {
     const contador = crear('span', { clase: 'galeria-contador', 'aria-live': 'polite' }, `1/${imagenes.length}`);
     const tira = crear('div', { clase: 'galeria-tira', tabindex: '0', 'aria-label': 'Fotos del producto' },
       ...imagenes.map((src, i) => crear('div', { clase: 'galeria-lamina' },
-        crear('iswc-figure', { clase: 'foto-galeria', src, alt: `${producto.nombre}, vista ${i + 1}`, fit: 'contain', variant: 'plain', loading: i ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetDe(src), sizes: '(max-width: 900px) 100vw, 600px' }))));
+        crear('iswc-figure', { clase: 'foto-galeria', src, alt: `${producto.nombre}, vista ${i + 1}`, fit: 'contain', variant: 'plain', loading: i ? 'lazy' : 'eager', decoding: 'async', srcset: srcsetOf(src), sizes: '(max-width: 900px) 100vw, 600px' }))));
     const ir = (i) => tira.scrollTo({ left: i * tira.clientWidth, behavior: 'smooth' });
     tira.addEventListener('scroll', () => {
       const i = Math.round(tira.scrollLeft / Math.max(1, tira.clientWidth));
@@ -324,7 +324,7 @@ export class AmeGaleria extends AmeBase {
     }, { passive: true });
     this.replaceChildren(crear('div', { clase: 'galeria', 'data-iswc-surface': 'paper' },
       crear('div', { clase: 'galeria-miniaturas' }, ...imagenes.map((src, i) => crear('button', { type: 'button', clase: 'miniatura', 'aria-label': `Ver foto ${i + 1}`, on: { click: () => ir(i) } },
-        crear('iswc-figure', { src, alt: '', fit: 'contain', variant: 'plain', loading: 'lazy', decoding: 'async', srcset: srcsetDe(src), sizes: '80px' })))),
+        crear('iswc-figure', { src, alt: '', fit: 'contain', variant: 'plain', loading: 'lazy', decoding: 'async', srcset: srcsetOf(src), sizes: '80px' })))),
       crear('div', { clase: 'galeria-principal' }, tira, contador)));
   }
 }

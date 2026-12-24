@@ -4,25 +4,25 @@
 // que el navegador no puede importar, así que esta app lo lleva mientras el autor lo sube a dist/ESM.
 
 /** Opciones de una tarea diferida. */
-const REPOSO = { timeout: 2000 };
+const DEFAULT_OPTIONS = { timeout: 2000 };
 
 /**
  * Corre `fn` en un rato libre del hilo (o al vencer `timeout`). Devuelve una promesa con su resultado.
  * @param {Function} fn tarea a diferir
- * @param {{timeout?: number}} [opciones] tope de espera
+ * @param {{timeout?: number}} [options] espera máxima
  * @returns {Promise<any>} el resultado de la tarea
  */
-export function enReposo(fn, opciones = REPOSO) {
-  return new Promise((resolver, rechazar) => {
-    const correr = (deadline) => {
+export function enReposo(fn, options = DEFAULT_OPTIONS) {
+  return new Promise((resolve, reject) => {
+    const run = (deadline) => {
       try {
-        resolver(fn(deadline));
+        resolve(fn(deadline));
       } catch (error) {
-        rechazar(error);
+        reject(error);
       }
     };
-    if (typeof globalThis.requestIdleCallback === 'function') globalThis.requestIdleCallback(correr, { timeout: opciones.timeout });
-    else setTimeout(() => correr({ didTimeout: false, timeRemaining: () => 16 }), 1);
+    if (typeof globalThis.requestIdleCallback === 'function') globalThis.requestIdleCallback(run, { timeout: options.timeout });
+    else setTimeout(() => run({ didTimeout: false, timeRemaining: () => 16 }), 1);
   });
 }
 
@@ -47,19 +47,19 @@ export function trasPrimerPintado() {
  * Recorre `items` en trozos que no pasan de `presupuesto` ms y cede el hilo entre trozos.
  * @param {Iterable} items elementos a recorrer
  * @param {Function} fn tarea de cada elemento
- * @param {{presupuesto?: number}} [opciones] presupuesto por trozo
+ * @param {{budget?: number}} [options] budget por trozo
  * @returns {Promise<void>} termina cuando se recorrió todo
  */
 export async function porTrozos(items, fn, opciones = {}) {
-  const presupuesto = opciones.presupuesto ?? 8;
+  const budget = options.budget ?? 8;
   let i = 0;
-  let t0 = performance.now();
+  let start = performance.now();
   for (const item of items) {
     fn(item, i);
     i += 1;
-    if (performance.now() - t0 >= presupuesto) {
+    if (performance.now() - start >= budget) {
       await ceder();
-      t0 = performance.now();
+      start = performance.now();
     }
   }
 }
