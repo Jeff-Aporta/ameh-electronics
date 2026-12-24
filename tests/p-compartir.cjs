@@ -31,7 +31,7 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
   const data = await (await fetch(`${base}/data/productos.json`)).json();
   const withPhoto = data.productos.filter((p) => p.imagenes?.length);
   const sample = withPhoto.slice(0, 3);
-  const old = data.products.find((p) => !p.imagenes?.length) ?? data.products[0];
+  const old = data.productos.find((p) => !p.imagenes?.length) ?? data.productos[0];
   const cases = [...sample.map((p) => ({ id: p.id, url: `${base}/p/${p.id}/`, suffix: `/p/${p.id}/` })),
     { id: old.id, url: `${base}/p/${old.id}.html`, suffix: `/p/${old.id}.html` }];
   const propio = browser ?? await chromium.launch(process.env.AMEH_CHROME ? { executablePath: process.env.AMEH_CHROME } : {});

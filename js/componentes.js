@@ -218,28 +218,30 @@ export class AmeFeed extends HTMLElement {
     const esqueletos = Array.from({ length: 4 }, () => crear('iswc-skeleton', { clase: 'esqueleto-tarjeta' }));
     this._rejilla.append(...esqueletos);
     const filas = Math.max(1, Math.round(this._rejilla.clientWidth / 200));
+    const cards = [];
     await porTrozos(lote, (id, i) => {
       const producto = productoPorId(datos, id);
       if (!producto) return;
       const tarjeta = crear('ame-producto-card', { 'data-id': id, datos: { producto, tienda: datos }, style: `--ame-retraso:${Math.floor(i / filas) * 40}ms` });
       this._rejilla.append(tarjeta);
-    }, { presupuesto: 8 });
+      cards.push(tarjeta);
+    }, { budget: 8 });
     esqueletos.forEach((e) => e.remove());
     if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
     // La posición guardada se recupera ya: el bucle la reintenta mientras las fotos dan su alto.
     if (this._scrollTarget) this.restoreScroll();
-    await this.waitForImages();
+    await this.waitForImages(cards);
     await this.waitForStableHeight();
     this.observeSentinel();
   }
 
   /** Espera a que las fotos visibles estén cargadas: sin ellas las tarjetas no tienen alto, el feed salta y el centinela ya está a la vista. */
-  async waitForImages() {
-    const limite = performance.now() + 2500;
-    while (performance.now() < limite) {
-      const pending = [...this._rejilla.querySelectorAll('iswc-figure')]
-        .map((f) => f.shadowRoot?.querySelector('img'))
-        .filter((i) => i && !i.complete && i.getBoundingClientRect().top < innerHeight * 2);
+  async waitForImages(cards) {
+    const deadline = performance.now() + 2500;
+    while (performance.now() < deadline) {
+      const pending = cards
+        .map((card) => card.querySelector('iswc-figure')?.shadowRoot?.querySelector('img'))
+        .filter((img) => img && !img.complete && img.getBoundingClientRect().top < innerHeight * 2);
       if (!pending.length) return;
       await new Promise((r) => setTimeout(r, 100));
     }
