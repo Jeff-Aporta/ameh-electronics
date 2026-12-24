@@ -196,7 +196,7 @@ FICHA = '''<!doctype html>
 </header>
 <main class="ficha-main">
 <figure class="ficha-media">
-<img class="ficha-foto" src="{{foto}}" srcset="{{srcset}}" sizes="(max-width: 600px) 100vw, 480px" width="{{ancho}}" height="{{alto}}" alt="{{nombre}}" loading="eager" decoding="async" fetchpriority="high"> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
+{{media}}
 </figure>
 <div class="ficha-info">
 <p class="ficha-meta"><a class="ficha-categoria" href="{{r}}index.html?s={{estado_categoria}}">{{categoria}}</a><span class="ficha-marca">{{marca}}</span></p> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
@@ -278,6 +278,12 @@ def ficha_producto(p, datos, categoria, prefijo):
     tecnica = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in filas)
     if not tecnica:
         tecnica = '<dt>Marca</dt><dd>%s</dd>' % e(p.get('marca', ''))
+    if foto_url:
+        media = (f'<img class="ficha-foto" src="{e(foto_url)}" srcset="{e(srcset_de(foto_url))}" sizes="(max-width: 48em) 90vw, 32rem" '
+                 f'width="{ancho}" height="{alto}" alt="{e(p["nombre"])}" loading="eager" decoding="async" fetchpriority="high"> ' + ISWC_OK)
+    else:
+        # Sin foto: la inicial de la marca sobre la vitrina (nunca un <img> con src vacío).
+        media = f'<span class="ficha-media-vacia" role="img" aria-label="{e(p["nombre"])}">{e((p.get("marca") or p["nombre"])[:1].upper())}</span> ' + ISWC_OK
     wa = f'{datos["contacto"]["whatsapp"]}?text={urllib.parse.quote(texto_whatsapp(p, datos))}'
     estado_categoria = estado_s({'v': 'catalogo', 'cat': categoria['id']})
     return rellenar(FICHA, {
@@ -288,7 +294,7 @@ def ficha_producto(p, datos, categoria, prefijo):
         'ancho': str(ancho), 'alto': str(alto), 'nombre': e(p['nombre']), 'marca': e(p.get('marca', '')),
         'categoria': e(categoria['nombre']), 'estado_categoria': estado_categoria,
         'estado': estado_s({'v': 'producto', 'id': p['id']}), 'precio': e(precio), 'clase_precio': clase_precio,
-        'obsequio': obsequio, 'tecnica': tecnica, 'wa': e(wa),
+        'obsequio': obsequio, 'tecnica': tecnica, 'wa': e(wa), 'media': media,
     })
 
 

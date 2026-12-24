@@ -280,8 +280,8 @@ export class AmeFeed extends HTMLElement {
     if (!posicion) return;
     let attempts = 0;
     const ir = () => {
-      window.scrollTo({ top: target, behavior: 'instant' });
-      if (Math.abs(window.scrollY - target) > 2 && attempts++ < 180) requestAnimationFrame(ir);
+      window.scrollTo({ top: posicion, behavior: 'instant' });
+      if (Math.abs(window.scrollY - posicion) > 2 && attempts++ < 180) requestAnimationFrame(ir);
       else this._scrollTarget = 0;
     };
     requestAnimationFrame(ir);
@@ -636,7 +636,7 @@ export class AmeCabecera extends AmeBase {
         crear('iswc-theme-toggle', { slot: 'actions', scope: 'root', dark: '', clase: 'cab-tema' }),
         botonWa(datos.contacto.whatsapp, '', 'wa-redondo wa-cab'),
       ),
-      crear('nav', { clase: 'cab-chips', 'data-iswc-surface': 'bar', 'aria-label': 'Categorías' },
+      crear('iswc-adaptive-menu', { clase: 'cab-chips', 'data-iswc-surface': 'bar', label: 'Categorías', 'more-label': 'Más' },
         enlace({ v: 'catalogo' }, { clase: 'chip-cat' }, 'Todas'),
         ...datos.categorias.map((c) => enlace({ v: 'catalogo', cat: c.id }, { clase: 'chip-cat', 'data-cat': c.id }, crear('iswc-icon', { icon: c.icono }), c.nombre)),
         crear('a', { clase: 'chip-cat solo-escritorio', href: datos.pdf, target: '_blank', rel: 'noopener' }, 'Catálogo PDF'),
@@ -659,6 +659,7 @@ export class AmeCabecera extends AmeBase {
       a.toggleAttribute('data-activo', activa);
       if (activa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    this.querySelector('iswc-adaptive-menu')?.redistribuir?.();
     if (this.buscador) this.buscador.value = estado.v === 'catalogo' ? (estado.q ?? '') : '';
   }
 }
