@@ -65,17 +65,18 @@ async function arrancar() {
   await import('./componentes.js');
   iniciarRuta();
   const datos = (datosGlobales = await obtenerDatos());
-  const cabecera = document.querySelector('ame-cabecera');
-  if (cabecera) cabecera.datos = datos;
+  // La navegación (cabecera y barra inferior) sale con la primera vista: `pintar` marca en ella la ruta actual.
+  for (const tag of ['ame-cabecera', 'ame-nav-inferior']) {
+    const barra = document.querySelector(tag);
+    if (barra) barra.datos = datos;
+  }
   window.addEventListener('ame:ruta', (e) => pintar(e.detail));
   await pintar();
   document.documentElement.setAttribute('data-listo', '');
-  // Lo que NO es crítico (pie, navegación inferior y efectos) espera al primer pintado y a un rato
+  // Lo que NO es crítico (pie y efectos) espera al primer pintado y a un rato
   // libre del hilo: menos tareas largas y menos TBT.
   trasPrimerPintado().then(() => enReposo(() => {
-    const nav = document.querySelector('ame-nav-inferior');
     const pie = document.querySelector('ame-pie');
-    if (nav) nav.datos = datos;
     if (pie) pie.datos = datos;
     iniciarEfectos(document.getElementById('vista'));
   }));

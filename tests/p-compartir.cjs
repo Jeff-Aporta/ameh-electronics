@@ -51,7 +51,7 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
       await page.waitForTimeout(800);
       const destino = new URL(page.url());
       const state = stateOf(destino.href);
-      registrar(`«Ver en la tienda» lleva a la SPA con ?s= del producto`, destino.pathname === '/' || destino.pathname === '/index.html', destino.pathname);
+      registrar(`«Ver en la tienda» lleva a la SPA con ?s= del producto`, /^(\/ameh-electronics)?\/(index\.html)?$/.test(destino.pathname), destino.pathname);
       registrar(`«Ver en la tienda» conserva el estado del producto`, Boolean(state && state.v === 'producto' && state.id === item.id), JSON.stringify(state));
       registrar(`«Ver en la tienda» conserva los utm_*`, destino.searchParams.get('utm_source') === 'facebook', destino.search);
     }

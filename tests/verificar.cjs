@@ -173,6 +173,7 @@ async function main() {
   await page.setViewportSize({ width: 375, height: 812 });
   await abrir(BASE + '/');
   anotar('en móvil la navegación inferior es visible en el home', await page.locator('ame-nav-inferior .nav-fila').isVisible());
+  anotar('la navegación inferior marca «Inicio» en el home', await page.locator('ame-nav-inferior [data-pestana="inicio"][data-activo]').count() === 1);
   await abrir(estado({ v: 'producto', id: muestra.id }));
   anotar('en móvil la barra de compra es visible en la ficha', await page.locator('.barra-compra').isVisible());
   anotar('en móvil la navegación inferior se oculta en la ficha', !(await page.locator('ame-nav-inferior .nav-fila').isVisible()));

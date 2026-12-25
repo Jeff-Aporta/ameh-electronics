@@ -25,6 +25,7 @@ PY
 comprobar() {
   local etiqueta="$1" url="$2" agente="$3"
   local salida codigo redireccion cuerpo
+  cuerpo=$(mktemp)
   salida=$(curl -sS -A "$agente" -o "$cuerpo" -w '%{http_code} %{redirect_url}' "$url")
   codigo=${salida%% *}
   redireccion=${salida#* }
