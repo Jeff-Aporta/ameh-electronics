@@ -287,7 +287,7 @@ ame-pie { display: block; }
   .galeria-miniaturas { display: none; }
   .pie-rejilla { grid-template-columns: 1fr 1fr; }
   .pie-rejilla .pie-col:first-child { grid-column: 1 / -1; }
-  .banner { grid-template-columns: minmax(0, 1fr); }
+  .banner { grid-template-columns: minmax(0, 1fr); padding-inline: 2.75rem; }   /* el texto no queda bajo las flechas */
   .banner-foto { display: none; }
 }
 @media (max-width: 37.4375em) {
