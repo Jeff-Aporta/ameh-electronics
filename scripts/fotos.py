@@ -545,7 +545,7 @@ class FuenteLg(Fuente):
             if medidas and not valida_calidad(int(medidas[1]), int(medidas[2]))[0]:
                 continue
             salida.append(urllib.parse.urlunsplit(partes._replace(path=urllib.parse.quote(camino), query="")))
-        return salida
+        return list(dict.fromkeys(salida))
 
     def buscar(self, producto: dict[str, Any], cliente: Cliente) -> list[Candidato]:
         variantes = variantes_referencia(producto.get("referencia"))
