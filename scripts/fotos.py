@@ -27,10 +27,10 @@ Adaptadores por fuente (investigados a mano con curl, respetando robots.txt):
   pide como `/ids/<n>-1000-1000/`.
 - `jlc` (jlc-electronics.com): WooCommerce Store API
   `/wp-json/wc/store/v1/products?search=<referencia>`.
-- `lg` (oficial, lg.com/co): NO tiene adaptador. Su buscador es una SPA que
-  depende de Adobe Target y sus endpoints (`/ncms/api/v1/proxy/retrieveProductList`)
-  no devuelven datos a un crawler honesto. Los productos LG se resuelven por
-  EAN en las tiendas (alkosto, ktronix, VTEX).
+- `lg` (oficial, lg.com/co): su buscador es una SPA que no devuelve datos a un
+  crawler honesto, pero `/co/sitemap.xml` lista las páginas de producto con el
+  modelo en el slug. De la página salen las fotos `/content/dam/` cuyo archivo
+  nombra ese modelo; el tamaño suele ir en el nombre (`2010x1334`).
 - `homecenter` (homecenter.com.co): vetado, responde 403 de Cloudflare; no se usa.
 
 Reglas aplicadas (ver PLAN-AMEH-FOTOS.md §Reglas de fuentes):
@@ -93,6 +93,10 @@ RE_OG_IMAGE_ALT = re.compile(
     r"<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+property=[\"']og:image[\"']", re.I
 )
 RE_TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
+RE_IMAGEN_LG = re.compile(
+    r"((?:https://www\.lg\.com)?/content/dam[^\"'\<>]+?\.(?:jpg|jpeg|png))", re.I
+)
+RE_MEDIDAS = re.compile(r"(\d{3,4})x(\d{3,4})")
 RE_IMAGEN_SAMSUNG = re.compile(
     r"https://images\.samsung\.com/is/image/samsung/[^\"'\\\s]+", re.I
 )
@@ -519,6 +523,56 @@ class FuenteSamsung(Fuente):
         return candidatos
 
 
+class FuenteLg(Fuente):
+    """Sitio oficial de LG: sitemap + fotos de la página que nombran el modelo."""
+
+    nombre = "lg"
+    dominios = ("lg.com",)
+    SITEMAP = "https://www.lg.com/co/sitemap.xml"
+
+    @staticmethod
+    def imagenes(html: str, variantes: list[str]) -> list[str]:
+        """Fotos de la página cuyo archivo nombra el modelo, sin iconos ni banners."""
+        salida: list[str] = []
+        # La primera buena es la que se guarda: la que la página declara como principal, de frente. El resto de la
+        # galería mezcla detalles e interiores.
+        for url in dict.fromkeys([og_image(html), *RE_IMAGEN_LG.findall(html)]):
+            partes = urllib.parse.urlsplit(urllib.parse.urljoin("https://www.lg.com", url))
+            camino = urllib.parse.unquote(partes.path)
+            if "/content/dam/" not in camino or not any(v in normaliza_texto(camino) for v in variantes):
+                continue
+            medidas = RE_MEDIDAS.search(camino)
+            if medidas and not valida_calidad(int(medidas[1]), int(medidas[2]))[0]:
+                continue
+            salida.append(urllib.parse.urlunsplit(partes._replace(path=urllib.parse.quote(camino), query="")))
+        return salida
+
+    def buscar(self, producto: dict[str, Any], cliente: Cliente) -> list[Candidato]:
+        variantes = variantes_referencia(producto.get("referencia"))
+        if not variantes:
+            return []
+        status, datos = cliente.get(self.SITEMAP)
+        if status != 200:
+            return []
+        candidatos: list[Candidato] = []
+        for url in dict.fromkeys(RE_SITEMAP_LOC.findall(datos.decode("utf-8", "ignore"))):
+            slug = urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+            if not any(v in normaliza_texto(slug) for v in variantes):
+                continue
+            status, pagina = cliente.get(url)
+            if status != 200:
+                continue
+            html = pagina.decode("utf-8", "ignore")
+            titulo = titulo_html(html)
+            candidatos.extend(
+                Candidato(pagina=url, url_imagen=imagen, titulo=titulo, sku=slug)
+                for imagen in self.imagenes(html, variantes)[:5]
+            )
+            if candidatos:
+                break
+        return candidatos
+
+
 class FuenteRimax(Fuente):
     """Tienda oficial Rimax (Shopify): /products.json con barcode por variante."""
 
@@ -808,6 +862,7 @@ def registra_fuentes() -> dict[str, Fuente]:
     """Devuelve las fuentes por nombre, en el orden de preferencia."""
     fuentes = [
         FuenteSamsung(),
+        FuenteLg(),
         FuenteRimax(),
         _fuente_alkosto(),
         _fuente_ktronix(),
@@ -824,7 +879,7 @@ def registra_fuentes() -> dict[str, Fuente]:
 FUENTES_POR_MARCA: dict[str, list[str]] = {
     "samsung": ["samsung"],
     "rimax": ["rimax"],
-    "lg": [],
+    "lg": ["lg"],
     "mabe": [],
     "whirlpool": ["vtex-whirlpool.com.co"],
     "haceb": ["vtex-haceb.com"],
@@ -858,7 +913,7 @@ FUENTES_TIENDAS = [
 
 def fuentes_para_marca(marca: str) -> list[str]:
     """Lista de fuentes a probar para una marca: oficial primero, luego tiendas."""
-    oficial = FUENTES_POR_MARCA.get(normaliza_texto(marca), [])
+    oficial = FUENTES_POR_MARCA.get(normaliza_texto(marca).lower(), [])
     lista = list(oficial)
     for tienda in FUENTES_TIENDAS:
         if tienda not in lista:

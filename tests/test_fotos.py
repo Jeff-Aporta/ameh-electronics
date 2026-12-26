@@ -174,6 +174,26 @@ class AdaptadoresSinRed(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(modo, 'referencia')
 
+    def test_cada_marca_prueba_primero_su_fuente_oficial(self):
+        for marca, oficial in (('LG', 'lg'), ('Samsung', 'samsung'), ('Rimax', 'rimax'), ('Haceb', 'vtex-haceb.com')):
+            self.assertEqual(fotos.fuentes_para_marca(marca)[0], oficial, marca)
+
+    def test_adapter_lg_trae_la_foto_del_modelo_y_no_la_de_un_vecino_ni_un_banner(self):
+        base = 'https://www.lg.com/co/televisores/4k-uhd/'
+        cliente = ClienteFalso({
+            'https://www.lg.com/co/sitemap.xml': fixture('lg-sitemap.xml'),
+            base + '50nu855bpsa/': fixture('lg-producto.html'),
+        })
+        producto = {'id': 'lg-1', 'referencia': '50NU855BPSA.AWC', 'codigo': None, 'marca': 'LG', 'nombre': 'Televisor 50'}
+        candidatos = fotos.FuenteLg().buscar(producto, cliente)
+        self.assertNotIn(base + '43nu855bpsa/', cliente.pedidas)
+        dam = 'https://www.lg.com/content/dam/channel/wcms/co/tv/50nu855bpsa/'
+        self.assertEqual([c.url_imagen for c in candidatos], [
+            dam + 'gallery/50NU855BPSA-DZ-01%20frente-2010x1334.jpg',
+            dam + 'feature/50NU855BPSA-mando-1000x800.jpg',
+        ])
+        self.assertEqual(fotos.valida_coincidencia(producto, candidatos[0]), (True, 'referencia'))
+
     def test_adapter_sitemap_tienda_encuentra_por_ean(self):
         cliente = ClienteFalso({
             'https://www.alkosto.com/sitemap-productos.xml': fixture('alkosto-sitemap.xml'),
