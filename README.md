@@ -21,6 +21,7 @@ regenera `data/productos.json` (lo que lee la app, con `ordenInicio` del feed), 
 - `python scripts/generar.py --sin-pdf` solo rehace el JSON.
 - `python scripts/importar.py <catalogo.json>` rehace la base desde un catálogo unido (solo para reimportar una lista de precios completa).
 - Fotos: `img/p/<id>-<n>.webp` (900 px); el PDF usa miniaturas JPEG que se cachean en `.cache/`.
+- `scripts/fotos.py`: busca fotos faltantes desde fuentes oficiales (marca y tiendas), valida coincidencia y calidad, y escribe `manifiesto.json`, `faltantes.json` e `img/`.
 
 Tienda: feed infinito de los 544 productos en el home (lotes de 20), ficha con relacionados (carrusel y feed), catálogo con filtros, barra de compra fija en móvil y caja sticky en escritorio, navegación inferior en móvil, todo a ancho completo. El PDF abre en pestaña nueva.
 
