@@ -132,6 +132,8 @@ def publicar_iconos(categorias):
         destino = SALIDA_ICONOS / familia / f'{clave}.svg'
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ICONOS / f'{familia}-{clave}.svg', destino)
+    # Índice que lee el kit: pide a esta carpeta solo los íconos que lista.
+    (SALIDA_ICONOS / 'icons.json').write_text(json.dumps(nombres, ensure_ascii=False), encoding='utf-8')
     print(f'iconos/: {len(nombres)} íconos')
 
 

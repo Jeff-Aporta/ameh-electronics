@@ -51,9 +51,9 @@ La demo con playground de cada componente propio está en `view/demo/` (publicad
 | Tag | Plugin | SHA (40) | Estado |
 |---|---|---|---|
 | `iswc-details`, `iswc-button`, `iswc-heading`, `iswc-carousel`, `iswc-carousel-item`, `iswc-select`, `iswc-option`, `iswc-slider`, `iswc-input`, `iswc-badge`, `iswc-tag`, `iswc-divider`, `iswc-empty-state`, `iswc-figure`, `iswc-drawer`, `iswc-theme-toggle`, `iswc-palette-selector`, `iswc-switch`, `iswc-skeleton`, `iswc-share-button`, `iswc-toast` | `Jeff-Aporta/iswc-ui-kit` | `6e5dd1896c618376b2a30b41a396719d3cd29178` | En uso por el bloque `data-iswc-plugin` de `index.html`, con `paletas` explícitas (las 25 del kit). Trae el selector sin autofocus en táctil y con flechas con el selector cerrado (fase 4 del plan de paletas). |
-| `av-link`, `av-spa-redirect` | `Jeff-Aporta/frontend-avatar` | sin publicar | Aparcado: dependen del encargo `avatar-link-spa`. Mientras tanto, la ficha estática `p/<id>/` no redirige sola (el paso a la SPA es por clic y conserva los `utm_*`) y los enlaces internos son `<a data-ruta>` con `?s=` (`js/ruta.js`). |
+| `av-link`, `av-spa-redirect` | `Jeff-Aporta/frontend-avatar` | `0a6f5ce461b0d7ceea08bca8c74e2ccf9caf227d` | En uso. `av-link` envuelve los enlaces internos (`enlace()` en `js/componentes.js`) y navega por `?s=`; `av-spa-redirect` pasa a las personas de `p/<id>/` a la tienda, sin mover a los rastreadores. |
 
-### Del kit (`is-webcomponents`, SHA `6fa802527b7c7e9a6d056df8e4ffea9c58b0064a`)
+### Del kit (`is-webcomponents`, SHA `bb82895435a48247daf557a27c32bb9011ca08be`)
 
 `iswc-icon` (el resto de `iswc-*` sale del plugin iswc-ui-kit, de la fila anterior). La lista viva es el bloque `data-iswc-plugin` de `index.html` y `TAGS` en `js/app.js`.
 

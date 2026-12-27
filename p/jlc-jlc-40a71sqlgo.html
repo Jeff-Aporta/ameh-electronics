@@ -31,8 +31,8 @@
 <meta name="twitter:image" content="https://jeff-aporta.github.io/ameh-electronics/img/og/jlc-jlc-40a71sqlgo.jpg">
 <meta name="twitter:image:alt" content="Televisor JLC QLED 40″ Smart Google TV HD">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Product","name":"Televisor JLC QLED 40″ Smart Google TV HD","description":"Disfruta de una experiencia visual impresionante con el televisor JLC QLED de 40 pulgadas. $1.872.900 (precio de lista). Asesoría por WhatsApp con Ana…","url":"https://jeff-aporta.github.io/ameh-electronics/p/jlc-jlc-40a71sqlgo/","image":["https://jeff-aporta.github.io/ameh-electronics/img/og/jlc-jlc-40a71sqlgo.jpg"],"category":"TV y video","brand":{"@type":"Brand","name":"JLC"},"sku":"JLC-40A71SQLGO","offers":{"@type":"Offer","price":"1872900","priceCurrency":"COP","availability":"https://schema.org/InStock","url":"https://jeff-aporta.github.io/ameh-electronics/p/jlc-jlc-40a71sqlgo/","seller":{"@type":"Organization","name":"AMEH Electronics","url":"https://jeff-aporta.github.io/ameh-electronics/"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://jeff-aporta.github.io/ameh-electronics/"},{"@type":"ListItem","position":2,"name":"TV y video","item":"https://jeff-aporta.github.io/ameh-electronics/?s=eyJ2IjoiY2F0YWxvZ28iLCJjYXQiOiJ0di12aWRlbyJ9"},{"@type":"ListItem","position":3,"name":"Televisor JLC QLED 40″ Smart Google TV HD","item":"https://jeff-aporta.github.io/ameh-electronics/p/jlc-jlc-40a71sqlgo/"}]}]</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/is-base.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/palettes.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/palettes.min.css">
 <link rel="stylesheet" href="../css/ameh.css">
 </head>
 <body class="ficha">
@@ -59,21 +59,14 @@
 <footer class="ficha-pie">
 <a class="ficha-categoria-enlace" href="../index.html?s=eyJ2IjoiY2F0YWxvZ28iLCJjYXQiOiJ0di12aWRlbyJ9">Ver más productos de TV y video</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </footer>
-<script>
-// Esta ficha NO navega sola: el paso a la SPA es solo por clic y conserva los utm_*.
-(() => {
-  document.addEventListener('click', (evento) => {
-    const enlace = evento.target.closest?.('a[href]');
-    if (!enlace) return;
-    const destino = new URL(enlace.href, location.href);
-    if (destino.origin !== location.origin) return;
-    let hay = false;
-    new URLSearchParams(location.search).forEach((valor, clave) => {
-      if (clave.startsWith('utm_')) { destino.searchParams.set(clave, valor); hay = true; }
-    });
-    if (hay) enlace.href = destino.href;
-  });
-})();
+<av-spa-redirect estado='{&quot;v&quot;:&quot;producto&quot;,&quot;id&quot;:&quot;jlc-jlc-40a71sqlgo&quot;}' raiz="../"></av-spa-redirect>
+<script>document.documentElement.dataset.icons = new URL('../iconos/', location.href).href;</script>
+<script type="importmap">{"imports":{"zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/lib/zod.min.mjs"}}</script>
+<script type="application/json" data-iswc-plugin>{"usuario":"Jeff-Aporta","repo":"frontend-avatar","sha":"0a6f5ce461b0d7ceea08bca8c74e2ccf9caf227d","tipo":"componentes","tags":["av-spa-redirect"]}</script>
+<script type="module">
+// Las personas pasan solas a la tienda; WhatsApp, Facebook y Google leen esta ficha (av-spa-redirect no los mueve).
+await import('https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/core/loader.min.mjs');
+await globalThis.iswcLoader.cargarDeclarativos();
 </script>
 </body>
 </html>

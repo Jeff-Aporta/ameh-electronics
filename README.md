@@ -27,7 +27,7 @@ Tienda: feed infinito de los 544 productos en el home (lotes de 20), ficha con r
 
 Pruebas: `python -m unittest discover tests` y, con el servidor local en el puerto 8766, `NODE_PATH=<node_modules con playwright> node tests/verificar.cjs` (también contra Pages con `AMEH_BASE`). Además:
 
-- `node tests/p-compartir.cjs` (e2e): la ficha de `p/<id>/` no navega sola y el paso a la SPA conserva los `utm_*` (va enganchado dentro de `verificar.cjs`).
+- `node tests/p-compartir.cjs` (e2e): la ficha de `p/<id>/` queda quieta para WhatsApp y pasa sola a la tienda para las personas, con los `utm_*` (va enganchado dentro de `verificar.cjs`).
 - `tests/rastreador.sh <base-url>`: 3 fichas nuevas y 1 vieja con el agente de WhatsApp y el de Facebook: 200 sin redirección y con los `og:*`.
 - `node tests/medir.mjs` (Lighthouse 12 en un tmp) y `node tests/medir-hilo.cjs` (trazas del hilo principal).
 

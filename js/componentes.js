@@ -27,9 +27,9 @@ export function productoPorId(datos, id) {
 /** URL absoluta de la página estática de un producto (la que lleva los metadatos al compartir). */
 export const urlProducto = (id) => `${SITIO}p/${id}/`;
 
-/** Enlace interno: `href` real con `?s=` y `data-ruta` para que el clic navegue sin recargar. */
+/** Enlace interno: `av-link` (plugin frontend-avatar) envuelve un `<a>` con `href` real y navega por `?s=` sin recargar. */
 function enlace(estado, props = {}, ...hijos) {
-  return crear('a', { ...props, href: hrefDe(estado), 'data-ruta': '' }, ...hijos);
+  return crear('av-link', { estado: JSON.stringify(estado) }, crear('a', { ...props, href: hrefDe(estado) }, ...hijos));
 }
 
 /** Texto de WhatsApp de un producto: la referencia aparece una sola vez y la URL va en su propia línea. */
@@ -172,7 +172,7 @@ export class AmeFeed extends HTMLElement {
     this._pie = crear('div', { clase: 'feed-pie' });
     this._centinela = crear('div', { clase: 'feed-centinela', 'aria-hidden': 'true' });
     this.replaceChildren(this._rejilla, this._centinela, this._pie, this._estado);
-    if (!this._escucha) { this._escucha = true; this.addEventListener('ame:antes-de-ir', () => this.guardar()); }
+    if (!this._escucha) { this._escucha = true; this.addEventListener('av-antes-de-ir', () => this.guardar()); }
     if (!ids.length) {
       this._rejilla.replaceChildren(crear('iswc-empty-state', { icono: 'mdi:magnify', titulo: 'Sin productos con esos filtros', texto: 'Prueba otra búsqueda, otra marca o amplía el rango de precio.' }));
       return;
@@ -676,7 +676,7 @@ export class AmeNavInferior extends AmeBase {
     const pestana = (icono, texto, props, hijo) => crear(props.href ? 'a' : 'button', { type: props.href ? null : 'button', clase: 'pestana', ...props }, crear('iswc-icon', { icon: icono }), crear('span', {}, texto), hijo);
     this.replaceChildren(
       crear('nav', { clase: 'nav-fila', 'data-iswc-surface': 'bar', 'aria-label': 'Navegación principal' },
-        pestana('mdi:home-outline', 'Inicio', { href: hrefDe({ v: 'inicio' }), 'data-ruta': '', 'data-pestana': 'inicio' }),
+        enlace({ v: 'inicio' }, { clase: 'pestana', 'data-pestana': 'inicio' }, crear('iswc-icon', { icon: 'mdi:home-outline' }), crear('span', {}, 'Inicio')),
         pestana('mdi:view-grid-outline', 'Categorías', { on: { click: () => drawer.show() } }),
         pestana('mdi:file-pdf-box', 'Catálogo PDF', { href: datos.pdf, target: '_blank', rel: 'noopener' }),
         pestana('mdi:whatsapp', 'WhatsApp', { href: enlaceWhatsapp(datos), target: '_blank', rel: 'noopener', clase: 'pestana pestana-wa' })),

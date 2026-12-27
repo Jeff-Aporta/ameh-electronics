@@ -3,7 +3,7 @@
 # El generador es el del kit (iswc-ui-kit, agents/scripts/rendimiento/thumbs.ts) con el SHA pineado
 # en UNA constante (SHA_KIT_THUMBS). Uso:  scripts/thumbs.sh [carpeta]
 set -euo pipefail
-SHA_KIT_THUMBS='d012d96f7986e1328b053ef1c5a066a7db41f00d'
+SHA_KIT_THUMBS='356afe7e0382cce5b50fc20351a1865625b95551'
 URL_THUMBS="https://raw.githubusercontent.com/Jeff-Aporta/iswc-ui-kit/${SHA_KIT_THUMBS}/agents/scripts/rendimiento/thumbs.ts"
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 CARPETA="${1:-$RAIZ/img/p}"

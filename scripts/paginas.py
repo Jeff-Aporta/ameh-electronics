@@ -33,7 +33,9 @@ OG_MAX_BYTES = 70 * 1024
 FUENTE_NEGRITA = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FUENTE = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 # Kit base (is-base + paletas) con el MISMO pin que el index (regla: una sola versión).
-SHA_CORE = '6fa802527b7c7e9a6d056df8e4ffea9c58b0064a'
+SHA_CORE = 'bb82895435a48247daf557a27c32bb9011ca08be'
+# Plugin con `av-link` y `av-spa-redirect` (el MISMO pin que el bloque data-iswc-plugin del index).
+SHA_AVATAR = '0a6f5ce461b0d7ceea08bca8c74e2ccf9caf227d'
 KIT_CSS = f'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@{SHA_CORE}/dist/cdn'
 # Anchos de las miniaturas que genera el kit (agents/scripts/rendimiento/thumbs.ts).
 ANCHOS_THUMBS = (160, 320, 640)
@@ -89,12 +91,12 @@ def estado_s(estado):
 
 
 def url_pagina(sitio, id_):
-    """URL canónica de la ficha estática: la carpeta /p/<id>/ (nunca redirige sola)."""
+    """URL canónica de la ficha estática: la carpeta /p/<id>/ (las personas pasan solas a la tienda; los rastreadores la leen entera)."""
     return f'{sitio}p/{id_}/'
 
 
 def url_html_pagina(sitio, id_):
-    """URL del HTML plano equivalente (misma ficha y metadatos, sin redirección)."""
+    """URL del HTML plano equivalente (misma ficha y metadatos)."""
     return f'{sitio}p/{id_}.html'
 
 
@@ -213,21 +215,14 @@ FICHA = '''<!doctype html>
 <footer class="ficha-pie">
 <a class="ficha-categoria-enlace" href="{{r}}index.html?s={{estado_categoria}}">Ver más productos de {{categoria}}</a> <!-- @iswc-ok: ficha estática sin JavaScript: sin JS los componentes del kit no funcionan -->
 </footer>
-<script>
-// Esta ficha NO navega sola: el paso a la SPA es solo por clic y conserva los utm_*.
-(() => {
-  document.addEventListener('click', (evento) => {
-    const enlace = evento.target.closest?.('a[href]');
-    if (!enlace) return;
-    const destino = new URL(enlace.href, location.href);
-    if (destino.origin !== location.origin) return;
-    let hay = false;
-    new URLSearchParams(location.search).forEach((valor, clave) => {
-      if (clave.startsWith('utm_')) { destino.searchParams.set(clave, valor); hay = true; }
-    });
-    if (hay) enlace.href = destino.href;
-  });
-})();
+<av-spa-redirect estado='{{estado_json}}' raiz="{{r}}"></av-spa-redirect>
+<script>document.documentElement.dataset.icons = new URL('{{r}}iconos/', location.href).href;</script>
+<script type="importmap">{"imports":{"zod":"{{kit}}lib/zod.min.mjs"}}</script>
+<script type="application/json" data-iswc-plugin>{"usuario":"Jeff-Aporta","repo":"frontend-avatar","sha":"{{sha_avatar}}","tipo":"componentes","tags":["av-spa-redirect"]}</script>
+<script type="module">
+// Las personas pasan solas a la tienda; WhatsApp, Facebook y Google leen esta ficha (av-spa-redirect no los mueve).
+await import('{{kit}}core/loader.min.mjs');
+await globalThis.iswcLoader.cargarDeclarativos();
 </script>
 </body>
 </html>
@@ -242,7 +237,7 @@ def rellenar(texto, valores):
 
 
 def ficha_producto(p, datos, categoria, prefijo):
-    """La ficha estática de un producto (HTML completo, sin JS que redirija)."""
+    """La ficha estática de un producto (HTML completo sin JS; `av-spa-redirect` lleva a las personas a la tienda)."""
     e = html.escape
     sitio = datos['tienda']['url']
     tienda_nombre = datos['tienda']['nombre']
@@ -293,6 +288,7 @@ def ficha_producto(p, datos, categoria, prefijo):
         'kit': f'{KIT_CSS}/', 'foto': e(foto_url), 'srcset': e(srcset_de(foto_url)),
         'ancho': str(ancho), 'alto': str(alto), 'nombre': e(p['nombre']), 'marca': e(p.get('marca', '')),
         'categoria': e(categoria['nombre']), 'estado_categoria': estado_categoria,
+        'estado_json': e(json.dumps({'v': 'producto', 'id': p['id']}, separators=(',', ':'))), 'sha_avatar': SHA_AVATAR,
         'estado': estado_s({'v': 'producto', 'id': p['id']}), 'precio': e(precio), 'clase_precio': clase_precio,
         'obsequio': obsequio, 'tecnica': tecnica, 'wa': e(wa), 'media': media,
     })

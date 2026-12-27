@@ -357,9 +357,9 @@ body.ficha { min-height: 100vh; display: flex; flex-direction: column; backgroun
 .ficha-categoria { color: var(--iswc-brand-text); text-decoration: none; }
 .ficha-categoria:hover { text-decoration: underline; }
 .ficha-marca { padding: 0.2em 0.65em; border-radius: 999px; background: var(--ame-velo); border: 1px solid var(--ame-velo-borde); color: var(--iswc-text); }
-.ficha-nombre { margin: 0; font-family: var(--ame-titulos); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.15; text-wrap: balance; color: var(--iswc-text); }
+.ficha-nombre { margin: 0; font-family: var(--ame-titulos); font-weight: 600; font-size: clamp(1.15rem, 1.6vw, 1.6rem); line-height: 1.25; text-wrap: balance; color: var(--iswc-text); }
 .ficha-precio { margin: 0; }
-.ficha-precio.precio-actual { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.ficha-precio.precio-actual { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .ficha-precio.precio-consultar { font-weight: 700; font-size: 1.15rem; color: var(--iswc-brand-text); }
 .ficha-obsequio { margin: 0; display: inline-flex; align-items: center; gap: 0.45em; justify-self: start; padding: 0.45em 0.9em; border-radius: var(--ame-radio); background: color-mix(in srgb, var(--ame-acento) 18%, transparent); border: 1px solid color-mix(in srgb, var(--ame-acento) 40%, transparent); font-weight: 600; font-size: 0.875rem; color: var(--iswc-text); }
 .ficha-obsequio::before { content: '🎁'; }

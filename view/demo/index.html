@@ -6,17 +6,21 @@
 <title>AMEH Electronics · componentes</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon.ico" sizes="any">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/is-base.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/palettes.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/is-base.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/palettes.min.css">
 <link rel="stylesheet" href="../../css/ameh.css">
+<!-- `zod` lo importan los plugins por su nombre: sale del kit, con el mismo pin. Va antes de cualquier módulo. -->
+<script type="importmap">{"imports":{"zod":"https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/lib/zod.min.mjs"}}</script>
 <script>document.documentElement.dataset.icons = new URL('../../iconos/', document.baseURI).href;</script>
-<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/core/loader.min.mjs"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/core/loader.min.mjs"></script>
 </head>
 <body>
   <!-- La demo es la del kit: shell <iswc-doc-demo> + galería compartida. Solo aporta su catálogo (manifest.json). -->
   <iswc-doc-demo brand="AMEH Electronics" brand-icon="mdi:lightning-bolt-circle" brand-href="../../" sheets-cache="ameh-sheets" storage-key-nav="ameh-nav"></iswc-doc-demo>
+  <script type="application/json" data-iswc-plugin>{"usuario":"Jeff-Aporta","repo":"frontend-avatar","sha":"0a6f5ce461b0d7ceea08bca8c74e2ccf9caf227d","tipo":"componentes","tags":["av-link"]}</script>
   <script type="module">
-    const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@6fa802527b7c7e9a6d056df8e4ffea9c58b0064a/dist/cdn/';
+    const KIT = 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bb82895435a48247daf557a27c32bb9011ca08be/dist/cdn/';
+    await globalThis.iswcLoader.cargarDeclarativos();
     await import('./registrar.js');
     const { montarDemoCompartida } = await import(KIT + 'preview/demo-compartida.min.mjs');
     await montarDemoCompartida({

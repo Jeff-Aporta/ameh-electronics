@@ -24,7 +24,7 @@ Tarjeta de un producto: foto, marca y referencia, nombre y precio de lista. Toda
 
 | Evento | Notas |
 | --- | --- |
-| `ame:antes-de-ir` | Burbujea al navegar; el feed guarda su scroll. |
+| `av-antes-de-ir` | Burbujea al navegar; el feed guarda su scroll. |
 | `iswc-share` | Del botón de compartir (`how: shared|copied`). |
 
 ## Ejemplo

@@ -15,4 +15,4 @@
 - U2b ameh-seo-paginas: en main (36bfc2b, ce795d2). `p/<id>.html` x544, OG por producto, sitemap (545 URLs), robots, manifest, favicon e `iswc-share-button`.
 - U2c ameh-demo-agents: en main (bbb524d). `view/demo/` con los 13 `ame-*`, fichas `.md`, AGENTS.md y `tests/test_gobernanza.py`.
 - U3 ameh-ux-auditoria: veredicto OK sobre Pages (104 casos), informe en `ameh-fotos/auditoria/ux/`.
-- Aparcado: `av-link` y `av-spa-redirect` por plugin (esperan a `avatar-link-spa`); mientras tanto `p/<id>.html` redirige con un script minimo y los enlaces son `<a data-ruta>`.
+- `av-link` y `av-spa-redirect`: en uso por plugin (frontend-avatar). `p/<id>/` pasa sola a la tienda para las personas; WhatsApp, Facebook y Google leen la ficha.

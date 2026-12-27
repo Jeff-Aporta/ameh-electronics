@@ -14,6 +14,8 @@ globalThis.iswcLoader?.registerApp?.({
 }, { installSheets: false });
 
 const datos = await obtenerDatos();
+// Las fotos del catálogo son relativas a la raíz de la tienda; la demo vive dos carpetas más abajo.
+for (const p of datos.productos) p.imagenes = p.imagenes?.map((src) => new URL(`../../${src}`, import.meta.url).href);
 const primero = datos.productos.find((p) => p.imagenes?.length && Number.isFinite(p.precio));
 const porId = (id) => datos.productos.find((p) => p.id === id) ?? primero;
 

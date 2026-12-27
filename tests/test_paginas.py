@@ -1,7 +1,7 @@
 """Pruebas WHAT de scripts/paginas.py (sin red): GTIN-13, recortes, JSON-LD, sitemap y fichas estáticas.
 
 La ficha se publica en DOS rutas con la MISMA ficha y los mismos metadatos: /p/<id>/ (URL canónica)
-y /p/<id>.html (la vieja). Ninguna navega sola: el paso a la SPA es solo por clic.
+y /p/<id>.html (la vieja). Sin JavaScript la ficha está completa; `av-spa-redirect` pasa a las personas a la tienda.
 """
 import json
 import re
@@ -170,6 +170,7 @@ class Publicado(unittest.TestCase):
             for ruta in (RAIZ / 'p' / p['id'] / 'index.html', RAIZ / 'p' / f"{p['id']}.html"):
                 html = ruta.read_text(encoding='utf-8')
                 self.assertNotIn('location.replace', html, ruta.name)
+                self.assertEqual(html.count('</av-spa-redirect>'), 1, ruta.name)
                 self.assertNotIn('http-equiv="refresh"', html, ruta.name)
 
     def test_la_ficha_marca_que_la_app_ya_listo(self):

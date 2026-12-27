@@ -1,7 +1,7 @@
 // Navegación SPA por `?s=` (estándar ISWC de webs estáticas): el estado de la vista es un JSON en base64url.
 // Los helpers `leerEstado` y `codificarEstado` NO se copian: salen del kit por CDN, con el mismo SHA del core que fija index.html.
 
-const SHA_CORE = '6fa802527b7c7e9a6d056df8e4ffea9c58b0064a';
+const SHA_CORE = 'bb82895435a48247daf557a27c32bb9011ca08be';
 const KIT_ESTADO = `https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@${SHA_CORE}/dist/cdn/core/doc-demo-estado.min.mjs`;
 const { codificarEstado, leerEstado } = await import(KIT_ESTADO);
 
@@ -53,26 +53,13 @@ function desdeHash(hash) {
   return { v: 'inicio' };
 }
 
-/** Un clic en cualquier `[data-ruta]` (también dentro de shadow roots) navega por pushState. */
-function alHacerClic(evento) {
-  // No se mira defaultPrevented: el <a> interno de iswc-figure lo previene siempre y taparía el clic de la tarjeta.
-  if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
-  const nodo = evento.composedPath().find((n) => n instanceof Element && n.hasAttribute?.('data-ruta'));
-  if (!nodo) return;
-  const destino = nodo.getAttribute('href');
-  if (!destino || nodo.getAttribute('target') === '_blank') return;
-  evento.preventDefault();
-  nodo.dispatchEvent(new CustomEvent('ame:antes-de-ir', { bubbles: true, composed: true }));
-  history.pushState({}, '', destino);
-  avisar({ estado: estadoActual(), popstate: false });
-}
-
-/** Arranca el ruteo: traduce un `#/…` viejo (una sola vez) y engancha clic y popstate. */
+/** Arranca el ruteo: traduce un `#/…` viejo (una sola vez) y escucha a `av-link` y a popstate. */
 export function iniciarRuta() {
   if (location.hash.startsWith('#/') || location.hash === '#') {
     history.replaceState({}, '', hrefDe(desdeHash(location.hash)));
   }
-  window.addEventListener('click', alHacerClic);
+  // El clic en los enlaces lo atiende `av-link`: cambia la URL y avisa con `iswc:ruta`.
+  window.addEventListener('iswc:ruta', () => avisar({ estado: estadoActual(), popstate: false }));
   window.addEventListener('popstate', () => avisar({ estado: estadoActual(), popstate: true }));
   window.addEventListener('hashchange', () => {
     if (location.hash.startsWith('#/')) {
