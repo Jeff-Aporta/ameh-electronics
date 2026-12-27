@@ -3,6 +3,7 @@
 // Base por defecto: http://localhost:8766 (python3 -m http.server 8766). AMEH_BASE apunta a otro sitio; AMEH_CHROME, a otro Chromium.
 
 const { chromium } = require('playwright');
+const pedir = require('./pedir.cjs');
 
 const BASE = (process.env.AMEH_BASE ?? 'http://localhost:8766').replace(/\/$/, '');
 const fallos = [];
@@ -16,7 +17,7 @@ function anotar(nombre, ok, detalle = '') {
 }
 
 /** Código HTTP consumiendo el cuerpo (si no, undici deja el parser en pausa y revienta). */
-const codigo = async (u) => { const r = await fetch(u); await r.arrayBuffer(); return r.status; };
+const codigo = async (u) => { const r = await pedir(u); await r.arrayBuffer(); return r.status; };
 const estado = (obj) => `${BASE}/?s=${Buffer.from(JSON.stringify(obj)).toString('base64url')}`;
 const tarjetas = (page) => page.locator('ame-feed ame-producto-card').count();
 
@@ -55,7 +56,7 @@ async function main() {
   };
   await nuevaPagina();
 
-  const datos = await (await fetch(`${BASE}/data/productos.json`)).json();
+  const datos = await (await pedir(`${BASE}/data/productos.json`)).json();
   const total = datos.productos.length;
   const sinPrecio = (p) => !Number.isFinite(p.precio);
   const muestra = datos.productos.find((p) => p.referencia && p.precio);
@@ -86,7 +87,7 @@ async function main() {
   anotar(`aparece «Viste los ${total} productos»`, ((await page.locator('ame-feed .feed-fin').textContent()) ?? '').includes(`Viste los ${total} productos`));
 
   // Ficha: carrusel de relacionados y feed completo, ambos en el orden de data/rel.
-  const rel = await (await fetch(`${BASE}/data/rel/${muestra.id}.json`)).json().catch(() => null);
+  const rel = await (await pedir(`${BASE}/data/rel/${muestra.id}.json`)).json().catch(() => null);
   await abrir(estado({ v: 'producto', id: muestra.id }));
   await page.waitForSelector('.seccion-feed ame-feed ame-producto-card', { timeout: 15000 }).catch(() => {});
   const carril = await page.locator('.seccion-rel .carril ame-producto-card').evaluateAll((n) => n.map((x) => x.dataset.id ?? x.querySelector('a')?.getAttribute('href')));
@@ -270,7 +271,7 @@ async function main() {
   const idsTodos = datos.productos.map((p) => p.id);
   for (let i = 0; i < idsTodos.length; i += 24) {
     await Promise.all(idsTodos.slice(i, i + 24).map(async (id) => {
-      const r = await fetch(`${BASE}/p/${id}/`);
+      const r = await pedir(`${BASE}/p/${id}/`);
       const h = await r.text();
       const meta = (re) => (h.match(re) ?? [])[1];
       const ld = (h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) ?? [])[1];
@@ -291,15 +292,15 @@ async function main() {
   anotar(`existen ${total} páginas p/<id>/ con title, description, canonical, og:image, JSON-LD Product válido y la ficha, sin redirección`, malas.length === 0, malas.slice(0, 3).join(','));
   anotar('los ids de los productos son cortos (base 36, hasta 3 caracteres)', idsTodos.every((id) => /^[0-9a-z]{1,3}$/.test(id)));
   const sinImagen = [];
-  for (const u of imagenes) { const r = await fetch(aLocal(u)); await r.arrayBuffer(); if (r.status !== 200) sinImagen.push(u); }
+  for (const u of imagenes) { const r = await pedir(aLocal(u)); await r.arrayBuffer(); if (r.status !== 200) sinImagen.push(u); }
   anotar('todas las og:image responden 200', sinImagen.length === 0, sinImagen.slice(0, 2).join(','));
-  const mapa = await (await fetch(`${BASE}/sitemap.xml`)).text();
+  const mapa = await (await pedir(`${BASE}/sitemap.xml`)).text();
   anotar(`sitemap.xml lista ${total + 1} URLs`, (mapa.match(/<loc>/g) ?? []).length === total + 1);
-  const robots = await (await fetch(`${BASE}/robots.txt`)).text();
+  const robots = await (await pedir(`${BASE}/robots.txt`)).text();
   anotar('robots.txt apunta al sitemap', /Sitemap: .*sitemap\.xml/.test(robots));
   const estaticos = await Promise.all(['favicon.ico', 'manifest.webmanifest', 'img/icono-192.png', 'img/icono-512.png', 'img/icono-maskable-512.png'].map(async (r) => [r, (await codigo(`${BASE}/${r}`))]));
   anotar('favicon.ico, manifest e íconos responden 200', estaticos.every(([, c]) => c === 200), JSON.stringify(estaticos.filter(([, c]) => c !== 200)));
-  const manifiesto = await (await fetch(`${BASE}/manifest.webmanifest`)).json();
+  const manifiesto = await (await pedir(`${BASE}/manifest.webmanifest`)).json();
   anotar('el manifest tiene íconos 192 y 512 normales y maskable', ['192x192', '512x512'].every((t) => ['any', 'maskable'].every((f) => manifiesto.icons.some((i) => i.sizes === t && i.purpose === f))));
   await nuevaPagina();
   // Compartir: iswc-share-button en tarjetas y ficha con la URL de la página estática.
@@ -334,7 +335,7 @@ async function main() {
   // Demo de componentes (view/demo): la galería compartida lista y renderiza cada ame-*.
   await nuevaPagina();
   const antesDemo = errores.length;
-  const manifiestoDemo = await (await fetch(`${BASE}/view/demo/manifest.json`)).json();
+  const manifiestoDemo = await (await pedir(`${BASE}/view/demo/manifest.json`)).json();
   const tagDemo = manifiestoDemo.map((m) => m.tag);
   await page.goto(`${BASE}/view/demo/`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction((n) => document.body.innerText.includes('<ame-feed>') && document.querySelectorAll('iswc-doc-demo').length >= 1 && n > 0, tagDemo.length, { timeout: 40000 }).catch(() => {});

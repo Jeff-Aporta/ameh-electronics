@@ -5,6 +5,7 @@
 // Como módulo:  await require('./enlaces.cjs').correr({ base, browser, anotar });
 
 const { chromium } = require('playwright');
+const pedir = require('./pedir.cjs');
 
 const BASE = (process.env.AMEH_BASE ?? 'http://localhost:8766').replace(/\/$/, '');
 
@@ -14,7 +15,7 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
     console.log(`${ok ? 'OK   ' : 'FALLO'} ${nombre}${detalle ? ` — ${detalle}` : ''}`);
     if (!ok) fallos.push(nombre);
   });
-  const datos = await (await fetch(`${base}/data/productos.json`)).json();
+  const datos = await (await pedir(`${base}/data/productos.json`)).json();
   const productos = new Set(datos.productos.flatMap((p) => [p.id, p.slug]));
   const categorias = new Set(datos.categorias.map((c) => c.id));
   const visto = new Map();
@@ -31,7 +32,7 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
       if (e.cat && !categorias.has(e.cat)) return `categoría inexistente «${e.cat}»`;
     }
     const limpia = `${u.origin}${u.pathname}`;
-    if (!visto.has(limpia)) visto.set(limpia, fetch(limpia).then(async (r) => { await r.arrayBuffer(); return r.status === 200 ? '' : `responde ${r.status}`; }, (e) => e.message));
+    if (!visto.has(limpia)) visto.set(limpia, pedir(limpia).then(async (r) => { await r.arrayBuffer(); return r.status === 200 ? '' : `responde ${r.status}`; }, (e) => e.message));
     return visto.get(limpia);
   };
   const enTandas = async (lista, tarea) => { for (let i = 0; i < lista.length; i += 32) await Promise.all(lista.slice(i, i + 32).map(tarea)); };
@@ -40,7 +41,7 @@ async function correr({ base = BASE, browser = null, anotar = null } = {}) {
   const rotas = [];
   const enlaces = new Map();
   await enTandas(paginas, async (ruta) => {
-    const r = await fetch(`${base}/${ruta}`);
+    const r = await pedir(`${base}/${ruta}`);
     const h = await r.text();
     if (r.status !== 200) { rotas.push(`${ruta} responde ${r.status}`); return; }
     const raiz = new URL((h.match(/<base href="([^"]+)"/) ?? [])[1] ?? '.', `${base}/${ruta}`);
