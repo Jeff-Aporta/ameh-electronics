@@ -1,13 +1,13 @@
 // Registrador de la demo: registra los ame-* y les da datos de muestra tomados de data/productos.json,
 // para que cada componente se vea solo en el playground de la galería compartida del kit.
 import { obtenerDatos } from '../../js/datos.js';
-import { AmeProductoCard, AmeFeed, AmeGaleria, AmeInicio, AmeCatalogo, AmeProducto, AmeContacto, AmeCabecera, AmeNavInferior, AmePie } from '../../js/componentes.js';
+import { AmeProductoCard, AmeFeed, AmeGaleria, AmeInicio, AmeCatalogo, AmeProducto, AmeContacto, AmeCabecera, AmeCategorias, AmeNavInferior, AmePie } from '../../js/componentes.js';
 import '../../js/efectos.js';
 
 // Los tags de la app fuera del catálogo del kit: el loader los conoce y no avisa de «sin precargar».
 const componentes = new URL('../../js/componentes.js', import.meta.url).href;
 const efectos = new URL('../../js/efectos.js', import.meta.url).href;
-const tagsApp = ['ame-producto-card', 'ame-feed', 'ame-galeria', 'ame-inicio', 'ame-catalogo', 'ame-producto', 'ame-contacto', 'ame-cabecera', 'ame-nav-inferior', 'ame-pie'];
+const tagsApp = ['ame-producto-card', 'ame-feed', 'ame-galeria', 'ame-inicio', 'ame-catalogo', 'ame-producto', 'ame-contacto', 'ame-cabecera', 'ame-categorias', 'ame-nav-inferior', 'ame-pie'];
 globalThis.iswcLoader?.registerApp?.({
   ...Object.fromEntries(tagsApp.map((t) => [t, { href: componentes, type: "module" }])),
   ...Object.fromEntries(['ame-nieve', 'ame-cuenta-regresiva', 'ame-animaciones'].map((t) => [t, { href: efectos, type: "module" }])),
@@ -24,8 +24,8 @@ const iniciales = new Map();
 const conMuestra = (clase, iniciar) => iniciales.set(clase, iniciar);
 const claseDe = (tag) => customElements.get(tag);
 
-for (const clase of [AmeInicio, AmeContacto, AmeCabecera, AmeNavInferior, AmePie]) conMuestra(clase, (el) => { el.datos = datos; });
-for (const clase of [AmeCabecera, AmeNavInferior]) {
+for (const clase of [AmeInicio, AmeContacto, AmeCabecera, AmeCategorias, AmeNavInferior, AmePie]) conMuestra(clase, (el) => { el.datos = datos; });
+for (const clase of [AmeCabecera, AmeCategorias, AmeNavInferior]) {
   Object.defineProperty(clase.prototype, 'vistaMuestra', { set(v) { this.marcar?.({ v }); } });
 }
 for (const clase of [AmeProductoCard, AmeGaleria]) {

@@ -11,6 +11,8 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from ids import siguiente
+
 RAIZ = Path(__file__).resolve().parent.parent
 BASE = RAIZ / 'datos' / 'catalogo.sqlite'
 ESQUEMA = RAIZ / 'datos' / 'esquema.sql'
@@ -47,6 +49,15 @@ CATEGORIAS = [
 def main(origen: str) -> None:
     productos = json.loads(Path(origen).read_text(encoding='utf-8'))
     BASE.parent.mkdir(parents=True, exist_ok=True)
+    # Los productos que ya tenían id corto lo conservan (por su `slug`): su URL no cambia al reimportar.
+    ids = {}
+    if BASE.exists():
+        with sqlite3.connect(BASE) as anterior:
+            ids = dict(anterior.execute('SELECT slug, id FROM productos WHERE slug IS NOT NULL'))
+    for p in productos:
+        p['slug'] = p['id']
+        p['id'] = ids.setdefault(p['slug'], None) or siguiente([i for i in ids.values() if i])
+        ids[p['slug']] = p['id']
     if BASE.exists():
         BASE.unlink()
     db = sqlite3.connect(BASE)
@@ -56,9 +67,9 @@ def main(origen: str) -> None:
                    [(c, n, i, k) for k, (c, n, i) in enumerate(CATEGORIAS)])
     for p in productos:
         db.execute(
-            'INSERT INTO productos (id, nombre, marca, categoria, linea, referencia, codigo, precio, obsequio, resumen, fuente)'
-            ' VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            (p['id'], p['nombre'], p['marca'], p['categoria'], p.get('linea') or None, p.get('referencia'), p.get('codigo'),
+            'INSERT INTO productos (id, slug, nombre, marca, categoria, linea, referencia, codigo, precio, obsequio, resumen, fuente)'
+            ' VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            (p['id'], p['slug'], p['nombre'], p['marca'], p['categoria'], p.get('linea') or None, p.get('referencia'), p.get('codigo'),
              p.get('precio'), p.get('obsequio'), p.get('resumen'), p.get('fuente')),
         )
         db.executemany('INSERT INTO especificaciones (producto, orden, clave, valor) VALUES (?, ?, ?, ?)',

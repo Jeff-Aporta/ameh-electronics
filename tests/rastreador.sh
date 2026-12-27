@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Rastreador: las fichas estáticas de /p/<slug>/ deben responder 200 SIN redirección y con los og:*.
+# Rastreador: las páginas de producto deben responder 200 SIN redirección y con los og:*.
 # Uso:  tests/rastreador.sh [base-url]      (por defecto http://localhost:8766)
-# Verifica: 3 fichas nuevas (p/<id>/) y 1 vieja (p/<id>.html) con el agente de WhatsApp y el de Facebook.
+# Verifica: 3 fichas (p/<id>/) y 1 con el nombre largo de antes (p/<slug>.html) con el agente de WhatsApp y el de Facebook.
 set -u
 BASE="${1:-http://localhost:8766}"
 BASE="${BASE%/}"
@@ -14,11 +14,11 @@ import json, sys, urllib.request
 base = sys.argv[1]
 datos = json.load(urllib.request.urlopen(f'{base}/data/productos.json'))
 con_foto = [p for p in datos['productos'] if p.get('imagenes')]
-sin_foto = [p for p in datos['productos'] if not p.get('imagenes')]
+con_slug = [p for p in datos['productos'] if p.get('slug')]
 for p in con_foto[:3]:
     print(f'nuevo {p["id"]}')
-if sin_foto:
-    print(f'viejo {sin_foto[0]["id"]}')
+if con_slug:
+    print(f'viejo {con_slug[-1]["slug"]}')
 PY
 )
 

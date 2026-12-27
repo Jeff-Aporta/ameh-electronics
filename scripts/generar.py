@@ -64,7 +64,7 @@ def leer():
         imgs.setdefault(r['producto'], []).append(r['ruta'])
     productos = []
     for r in db.execute('SELECT * FROM productos WHERE activo = 1 ORDER BY categoria, marca, precio IS NULL, precio'):
-        p = {k: r[k] for k in ('id', 'nombre', 'marca', 'categoria', 'linea', 'referencia', 'codigo', 'precio', 'obsequio', 'resumen')}
+        p = {k: r[k] for k in ('id', 'slug', 'nombre', 'marca', 'categoria', 'linea', 'referencia', 'codigo', 'precio', 'obsequio', 'resumen')}
         p = {k: v for k, v in p.items() if v not in (None, '')}
         p['especificaciones'] = especs.get(r['id'], [])
         p['imagenes'] = imgs.get(r['id'], [])

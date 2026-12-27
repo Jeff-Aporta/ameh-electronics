@@ -46,7 +46,7 @@ class Gobernanza(unittest.TestCase):
 
     def test_agents_documenta_el_catalogo(self):
         agents = (RAIZ / 'AGENTS.md').read_text(encoding='utf-8')
-        for necesario in ('iswc-share-button', 'av-link', 'av-spa-redirect', 'importar.py', 'fotos.py', 'relacionados.py', 'generar.py', 'paginas.py'):
+        for necesario in ('iswc-share-button', 'av-link', 'ids.py', 'importar.py', 'fotos.py', 'relacionados.py', 'generar.py', 'paginas.py'):
             self.assertIn(necesario, agents)
         self.assertGreaterEqual(len(re.findall(r'\b[0-9a-f]{40}\b', agents)), 2)
 

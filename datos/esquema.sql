@@ -16,7 +16,8 @@ CREATE TABLE categorias (
 );
 
 CREATE TABLE productos (
-  id         TEXT PRIMARY KEY,   -- se usa en la URL: #/producto/<id>
+  id         TEXT PRIMARY KEY,   -- consecutivo en base 36 (1, 2, … z, 10 …); es la URL p/<id>/ y no cambia. El siguiente: python scripts/ids.py
+  slug       TEXT UNIQUE,        -- nombre largo que fue la URL hasta diciembre de 2026: mantiene vivos los enlaces ya compartidos
   nombre     TEXT NOT NULL,
   marca      TEXT NOT NULL,
   categoria  TEXT NOT NULL REFERENCES categorias(id),

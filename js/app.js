@@ -1,4 +1,5 @@
-// Arranque y ruteo de la tienda: la vista sale de `?s=` (ver ruta.js) y se repinta con el evento `ame:ruta`.
+// Arranque y ruteo de la tienda: la vista sale de la URL (ver ruta.js) y se cambia con el evento `ame:ruta`.
+// La vista nueva se arma escondida y entra completa en un solo cuadro: nunca se ve a medias ni en blanco.
 
 import { obtenerDatos } from './datos.js';
 import { iniciarEfectos } from './efectos.js';
@@ -8,11 +9,16 @@ import { estadoActual, iniciarRuta } from './ruta.js';
 const TAGS = [
   'iswc-details', 'iswc-button', 'iswc-heading', 'iswc-carousel', 'iswc-carousel-item', 'iswc-select', 'iswc-option',
   'iswc-slider', 'iswc-input', 'iswc-badge', 'iswc-tag', 'iswc-divider', 'iswc-empty-state', 'iswc-figure', 'iswc-drawer',
-  'iswc-theme-toggle', 'iswc-palette-selector', 'iswc-switch', 'iswc-skeleton', 'iswc-share-button', 'iswc-toast', 'iswc-adaptive-menu',
+  'iswc-theme-toggle', 'iswc-palette-selector', 'iswc-switch', 'iswc-share-button', 'iswc-toast', 'iswc-adaptive-menu',
 ];
 
 const TITULO = 'AMEH Electronics · Catálogo de electrodomésticos';
+/** Navegación fija: se pinta una sola vez y en cada ruta solo marca lo activo. */
+const NAVEGACION = ['ame-cabecera', 'ame-categorias', 'ame-nav-inferior'];
+/** Espera máxima (ms) a que la vista nueva esté lista antes de mostrarla. */
+const ESPERA_VISTA = 400;
 let datosGlobales = null;
+let turno = 0;
 
 /** Construye el nodo de la vista que corresponde al estado. */
 function nodoVista(estado, popstate) {
@@ -32,27 +38,41 @@ function nodoVista(estado, popstate) {
   return nodo;
 }
 
-/** Pinta la vista de la ruta actual. Al entrar a una vista el scroll queda en 0; solo `popstate` restaura el feed. */
+/** Quita las vistas que se estaban armando y ya no se van a mostrar. */
+const descartar = () => document.querySelectorAll('.vista-previa').forEach((n) => n.remove());
+
+/** Cambia a la vista de la ruta actual. Al entrar el scroll queda en 0; solo `popstate` lo restaura. */
 async function pintar(detalle = {}) {
   const vista = document.getElementById('vista');
   if (!vista) return;
   const popstate = detalle.popstate === true;
+  const mio = ++turno;
   try {
     const datos = datosGlobales ?? (datosGlobales = await obtenerDatos());
     const estado = estadoActual();
     const nodo = nodoVista(estado, popstate);
+    descartar();
+    nodo.classList.add('vista-previa');
+    nodo.inert = true;
+    vista.append(nodo);
     nodo.datos = datos;
-    vista.replaceChildren(nodo);
-    for (const tag of ['ame-cabecera', 'ame-nav-inferior']) document.querySelector(tag)?.marcar(estado);
-    document.title = estado.v === 'producto' && nodo.datos ? `${datos.productos.find((p) => p.id === estado.id)?.nombre ?? 'Producto'} | AMEH Electronics` : TITULO;
-    if (!(popstate && (estado.v === 'inicio' || estado.v === 'catalogo'))) window.scrollTo({ top: 0, behavior: 'instant' });
+    await Promise.race([Promise.resolve(nodo.lista), new Promise((r) => { setTimeout(r, ESPERA_VISTA); })]);
+    if (mio !== turno) return;
+    // Todo en la misma tarea: sale la vista anterior, entra la nueva y se fija el scroll. El navegador pinta una sola vez.
+    for (const viejo of [...vista.childNodes]) if (viejo !== nodo) viejo.remove();
+    nodo.classList.remove('vista-previa');
+    nodo.inert = false;
+    for (const tag of NAVEGACION) document.querySelector(tag)?.marcar(estado);
+    const producto = estado.v === 'producto' ? datos.productos.find((p) => p.id === estado.id || p.slug === estado.id) : null;
+    document.title = estado.v === 'producto' ? `${producto?.nombre ?? 'Producto'} | AMEH Electronics` : TITULO;
+    window.scrollTo({ top: popstate ? (nodo.posicion ?? 0) : 0, behavior: 'instant' });
   } catch (error) {
-    vista.replaceChildren();
+    if (mio !== turno) return;
     const aviso = document.createElement('iswc-empty-state');
     aviso.setAttribute('icono', 'mdi:help-circle-outline');
     aviso.setAttribute('titulo', 'No pudimos cargar el catálogo');
     aviso.setAttribute('texto', 'Revisa la conexión y vuelve a intentarlo.');
-    vista.appendChild(aviso);
+    vista.replaceChildren(aviso);
     console.error(error);
   }
 }
@@ -63,10 +83,9 @@ async function arrancar() {
   await loader.cargarDeclarativos();
   await loader.load('iswc-icon', ...TAGS);
   await import('./componentes.js');
-  iniciarRuta();
   const datos = (datosGlobales = await obtenerDatos());
-  // La navegación (cabecera y barra inferior) sale con la primera vista: `pintar` marca en ella la ruta actual.
-  for (const tag of ['ame-cabecera', 'ame-nav-inferior']) {
+  iniciarRuta(datos);
+  for (const tag of NAVEGACION) {
     const barra = document.querySelector(tag);
     if (barra) barra.datos = datos;
   }

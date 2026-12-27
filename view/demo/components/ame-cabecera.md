@@ -11,7 +11,7 @@ preview: ./ame-cabecera.json
 
 ## Propósito
 
-Cabecera de la tienda: marca, buscador, tema, WhatsApp y chips de categoría que se ocultan al bajar.
+Cabecera fija de la tienda: marca, buscador y tema. Siempre mide lo mismo, sin importar el scroll.
 
 ## Atributos y propiedades
 

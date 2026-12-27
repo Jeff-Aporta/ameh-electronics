@@ -47,8 +47,9 @@ Reglas para cualquier cambio visual de esta tienda (y de cualquier app sobre el 
 
 ## 8. Disposición, feed y navegación
 - Todo a ancho completo de la ventana: sin `max-width` centrado; rejilla fluida con tamaños de texto de tarjeta ≤ 15 px (título) y ≤ 17 px (precio).
-- Estética de app móvil de marketplace: cabecera con buscador y chips de categoría, tarjetas con el radio de `iswc-card`, navegación inferior en móvil, barra de compra fija en móvil y caja sticky en escritorio.
+- Estética de app móvil de marketplace: cabecera fija con buscador, navegación por categorías arriba del cuerpo de la página, tarjetas con el radio de `iswc-card`, navegación inferior en móvil, barra de compra fija en móvil y caja sticky en escritorio.
 - Feed infinito (`ame-feed`): lotes de 20, centinela con `IntersectionObserver` y «Ver más» de respaldo; al volver atrás se restaura la cantidad y el scroll. Al entrar a una ficha el scroll queda en 0.
+- Sin parpadeo: la cabecera mide siempre lo mismo y nada cambia de alto con el scroll; una vista nueva se arma escondida y entra completa, sin fundidos ni esqueletos (`tests/parpadeo.cjs`).
 - Rutas por `?s=` (nunca `#/`); los enlaces viejos con hash se traducen una vez.
 - Botones de WhatsApp en `#25D366` con texto elegido por contraste (≥ 4.5).
-- Compartir: `iswc-share-button` comparte siempre `p/<id>.html` (la página con los metadatos), nunca el `?s=`.
+- Compartir: `iswc-share-button` comparte siempre `p/<id>/` (la misma app, con los metadatos del producto), nunca el `?s=`.

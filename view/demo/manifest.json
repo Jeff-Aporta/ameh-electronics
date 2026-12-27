@@ -32,6 +32,10 @@
     "file": "components/ame-cabecera.json"
   },
   {
+    "tag": "ame-categorias",
+    "file": "components/ame-categorias.json"
+  },
+  {
     "tag": "ame-nav-inferior",
     "file": "components/ame-nav-inferior.json"
   },

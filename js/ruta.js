@@ -18,14 +18,28 @@ export function validar(bruto) {
   return salida;
 }
 
-/** Estado de la URL actual (`?s=`). */
-export const estadoActual = () => validar(leerEstado());
+/** Raíz de la tienda: sale de dónde está este módulo, así que es la misma desde el inicio y desde `p/<id>/`. */
+export const RAIZ = new URL('../', import.meta.url).href;
 
-/** `href` relativo al documento para un estado. */
+/** Producto de una página propia (`p/<id>/`, `p/<id>.html`): la misma vista que `?s=`, sin redirigir. */
+const idDePagina = () => {
+  const base = new URL(RAIZ).pathname;
+  const camino = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : '';
+  const [, id] = camino.match(/^p\/([^/]+?)(?:\.html|\/(?:index\.html)?)?$/) ?? [];
+  return id ? decodeURIComponent(id) : '';
+};
+
+/** Estado de la URL actual: `?s=` y, si no lo hay, el producto de la página `p/<id>/`. */
+export function estadoActual() {
+  const id = new URLSearchParams(location.search).has('s') ? '' : idDePagina();
+  return validar(id ? { v: 'producto', id } : leerEstado());
+}
+
+/** URL de la tienda para un estado (siempre en la raíz, aunque se esté en `p/<id>/`). */
 export function hrefDe(estado) {
   const e = validar(estado);
-  if (e.v === 'inicio' && Object.keys(e).length === 1) return new URL('./', document.baseURI).href;
-  return `${new URL('./', document.baseURI).href}?s=${codificarEstado(e)}`;
+  if (e.v === 'inicio' && Object.keys(e).length === 1) return RAIZ;
+  return `${RAIZ}?s=${codificarEstado(e)}`;
 }
 
 const avisar = (detalle) => window.dispatchEvent(new CustomEvent('ame:ruta', { detail: detalle }));
@@ -54,7 +68,11 @@ function desdeHash(hash) {
 }
 
 /** Arranca el ruteo: traduce un `#/…` viejo (una sola vez) y escucha a `av-link` y a popstate. */
-export function iniciarRuta() {
+export function iniciarRuta(datos) {
+  // Enlaces compartidos antes de los ids cortos: `p/<nombre-largo>/` pasa a `p/<id>/` sin recargar.
+  const viejo = idDePagina();
+  const actual = viejo && datos?.productos.find((p) => p.slug === viejo);
+  if (actual) history.replaceState({}, '', `${RAIZ}p/${actual.id}/${location.search}`);
   if (location.hash.startsWith('#/') || location.hash === '#') {
     history.replaceState({}, '', hrefDe(desdeHash(location.hash)));
   }

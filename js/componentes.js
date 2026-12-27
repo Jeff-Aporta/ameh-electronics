@@ -4,13 +4,13 @@
 import { crear, pesos } from './dom.js';
 import { fallbackSrc, srcsetOf } from './imagenes.js';
 import { porTrozos } from './reposo.js';
-import { hrefDe, ir, reescribir, estadoActual } from './ruta.js';
+import { hrefDe, ir, reescribir, estadoActual, RAIZ } from './ruta.js';
 
 const LOTE = 20;
 const LOTES_AUTO = 5;
 const RELACIONADOS_CARRIL = 12;
 const FILAS_FICHA = 8;
-const SITIO = (document.querySelector('link[rel="canonical"]')?.href ?? 'https://jeff-aporta.github.io/ameh-electronics/').replace(/[^/]*$/, '');
+const SITIO = (document.querySelector('link[rel="canonical"]')?.href ?? 'https://jeff-aporta.github.io/ameh-electronics/').replace(/(p\/[^/]+\/)?[^/]*$/, '');
 
 /** Quita tildes y pasa a minúsculas: base de la búsqueda. */
 const normal = (texto) => String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -18,9 +18,9 @@ const normal = (texto) => String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/
 const categoriaDe = (datos, id) => datos.categorias.find((c) => c.id === id) ?? { id, nombre: id, icono: 'mdi:shape-outline' };
 
 const mapas = new WeakMap();
-/** Producto por id (índice armado una sola vez por catálogo). */
+/** Producto por id o por su nombre largo anterior (`slug`): los enlaces viejos siguen abriendo. */
 export function productoPorId(datos, id) {
-  if (!mapas.has(datos)) mapas.set(datos, new Map(datos.productos.map((p) => [p.id, p])));
+  if (!mapas.has(datos)) mapas.set(datos, new Map([...datos.productos.filter((p) => p.slug).map((p) => [p.slug, p]), ...datos.productos.map((p) => [p.id, p])]));
   return mapas.get(datos).get(id) ?? null;
 }
 
@@ -63,9 +63,11 @@ export function botonCompartir(datos, producto, clase = '') {
 
 const textoWa = (datos) => `${datos.contacto.asesora} · ${datos.contacto.telefonoVisible}`;
 
-/** Botón de WhatsApp en su verde de marca (`--ame-whatsapp`). */
-const botonWa = (href, etiqueta, clase = '', icono = true) => crear('a', { clase: `wa ${clase}`, href, target: '_blank', rel: 'noopener', 'aria-label': etiqueta.length ? null : 'WhatsApp' },
-  icono ? crear('iswc-icon', { icon: 'mdi:whatsapp' }) : null, etiqueta ? crear('span', {}, etiqueta) : null);
+/** Botón de WhatsApp en su verde de marca (`--ame-whatsapp`); el `title` dice quién atiende. */
+const botonWa = (datos, producto, etiqueta, clase = '') => crear('a', {
+  clase: `wa ${clase}`, href: enlaceWhatsapp(datos, producto), target: '_blank', rel: 'noopener', title: datos.contacto.asesora,
+  'aria-label': etiqueta ? null : `Preguntar por ${producto?.nombre ?? 'el catálogo'} a ${datos.contacto.asesora} por WhatsApp`,
+}, crear('iswc-icon', { icon: 'mdi:whatsapp' }), etiqueta ? crear('span', { clase: 'wa-texto' }, etiqueta) : null);
 
 /** CTA del catálogo PDF: abre en una pestaña nueva, sin `download`. */
 const botonPdf = (datos, variante = 'outlined') => crear('iswc-button', { variant: variante, href: datos.pdf, target: '_blank', rel: 'noopener', clase: 'boton-pdf' },
@@ -111,11 +113,22 @@ class AmeBase extends HTMLElement {
   }
 
   connectedCallback() {
-    this.render();
+    if (!this.firstChild) this.render();
   }
 }
 
-// Ame-producto-card: tarjeta de un producto; toda ella es un enlace a la ficha.
+/** Vista de la tienda: `lista` avisa cuándo se puede mostrar y `posicion` es el scroll guardado de su feed. */
+class AmeVista extends AmeBase {
+  get lista() {
+    return this.querySelector('ame-feed')?.lista;
+  }
+
+  get posicion() {
+    return this.querySelector('ame-feed')?.posicion ?? 0;
+  }
+}
+
+// Ame-producto-card: tarjeta de un producto; foto y datos enlazan a la ficha, y el pie lleva obsequio, compartir y WhatsApp en una sola línea.
 export class AmeProductoCard extends AmeBase {
   render() {
     const { producto, tienda } = this._datos ?? {};
@@ -134,18 +147,18 @@ export class AmeProductoCard extends AmeBase {
             crear('div', { clase: 'tarjeta-meta' }, producto.marca, producto.referencia ? ` · ${producto.referencia}` : ''),
             crear('h3', { clase: 'tarjeta-nombre' }, producto.nombre),
             precio(producto),
-            producto.obsequio ? crear('div', { clase: 'tarjeta-obsequio' }, 'Incluye obsequio') : null,
           ),
         ),
-        botonCompartir(tienda, producto, 'compartir-tarjeta'),
-        botonWa(enlaceWhatsapp(tienda, producto), '', 'wa-redondo'),
+        crear('div', { clase: 'tarjeta-pie' },
+          crear('span', { clase: 'tarjeta-obsequio' }, producto.obsequio ? 'Incluye obsequio' : ''),
+          botonCompartir(tienda, producto, 'compartir-tarjeta'),
+          botonWa(tienda, producto, '', 'wa-redondo')),
       ),
     );
-    this.querySelector('.wa').setAttribute('aria-label', `Preguntar por ${producto.nombre} en WhatsApp`);
   }
 }
 
-// Ame-feed: rejilla de tarjetas con carga continua (lotes de 20, centinela, esqueletos y «Ver más» de respaldo).
+// Ame-feed: rejilla de tarjetas con carga continua (lotes de 20, centinela y «Ver más» de respaldo). Cada lote entra completo, en un solo cuadro.
 export class AmeFeed extends HTMLElement {
   /** `{ datos, ids, restaurar, clave }`: la lista de ids ya viene ordenada. */
   set config(valor) {
@@ -153,8 +166,15 @@ export class AmeFeed extends HTMLElement {
     this.iniciar();
   }
 
+  connectedCallback() {
+    // Al salir por cualquier enlace se guarda por dónde iba: «atrás» vuelve al mismo sitio.
+    this._alSalir ??= () => this.guardar();
+    document.addEventListener('av-antes-de-ir', this._alSalir);
+  }
+
   disconnectedCallback() {
     this._io?.disconnect();
+    document.removeEventListener('av-antes-de-ir', this._alSalir);
   }
 
   clave() {
@@ -165,31 +185,46 @@ export class AmeFeed extends HTMLElement {
     const { datos, ids = [], restaurar = false } = this._config ?? {};
     if (!datos) return;
     this._io?.disconnect();
+    this._io = null;
+    this._turno = (this._turno ?? 0) + 1;
     this._n = 0;
     this._auto = 0;
-    this._rejilla = crear('div', { clase: 'rejilla-productos' });
-    this._estado = crear('div', { clase: 'feed-estado', role: 'status', 'aria-live': 'polite' });
-    this._pie = crear('div', { clase: 'feed-pie' });
-    this._centinela = crear('div', { clase: 'feed-centinela', 'aria-hidden': 'true' });
-    this.replaceChildren(this._rejilla, this._centinela, this._pie, this._estado);
-    if (!this._escucha) { this._escucha = true; this.addEventListener('av-antes-de-ir', () => this.guardar()); }
+    this.posicion = 0;
+    const armar = () => {
+      this._rejilla = crear('div', { clase: 'rejilla-productos' });
+      this._estado = crear('div', { clase: 'feed-estado', role: 'status', 'aria-live': 'polite' });
+      this._pie = crear('div', { clase: 'feed-pie' });
+      this._centinela = crear('div', { clase: 'feed-centinela', 'aria-hidden': 'true' });
+    };
     if (!ids.length) {
-      this._rejilla.replaceChildren(crear('iswc-empty-state', { icono: 'mdi:magnify', titulo: 'Sin productos con esos filtros', texto: 'Prueba otra búsqueda, otra marca o amplía el rango de precio.' }));
+      armar();
+      this._rejilla.append(crear('iswc-empty-state', { icono: 'mdi:magnify', titulo: 'Sin productos con esos filtros', texto: 'Prueba otra búsqueda, otra marca o amplía el rango de precio.' }));
+      this.replaceChildren(this._rejilla);
+      this.lista = Promise.resolve();
       return;
     }
     let inicial = LOTE;
-    let posicion = 0;
     if (restaurar) {
       try {
         const guardado = JSON.parse(sessionStorage.getItem(this.clave()) ?? 'null');
-        if (guardado) { inicial = Math.max(LOTE, guardado.n); posicion = guardado.y; }
+        if (guardado) { inicial = Math.max(LOTE, guardado.n); this.posicion = guardado.y; }
       } catch { /* sin estado guardado */ }
     }
-    this.cargar(inicial, false).then(() => this.pintarPie());
-    this._scrollTarget = posicion;
+    // La rejilla anterior sigue a la vista hasta que el primer lote nuevo está armado: cambiar un filtro no la deja en blanco.
+    const turno = this._turno;
+    this._chain = this.armarLote(inicial).then((tarjetas) => {
+      if (turno !== this._turno) return;
+      armar();
+      this._rejilla.append(...tarjetas);
+      this.replaceChildren(this._rejilla, this._centinela, this._pie, this._estado);
+      this.observar();
+      this.pintarPie();
+    });
+    this.lista = this._chain;
   }
 
   guardar() {
+    if (!this._n) return;
     try { sessionStorage.setItem(this.clave(), JSON.stringify({ n: this._n, y: window.scrollY })); } catch { /* sin almacenamiento */ }
   }
 
@@ -199,92 +234,39 @@ export class AmeFeed extends HTMLElement {
     if (this._n >= ids.length) return;
     if (automatico && this._auto >= LOTES_AUTO) return;
     this._auto = automatico ? this._auto + 1 : 0;
-    this.cargar(LOTE, true).then(() => this.pintarPie());
-    // El observador solo avisa cuando cambia la intersección: se re-observa para encadenar lotes si aún cabe.
-    if (this._io) { this._io.unobserve(this._centinela); this._io.observe(this._centinela); }
+    const turno = this._turno;
+    // Los lotes van en fila: nunca se pisan y el orden del feed se respeta.
+    this._chain = this._chain.then(async () => {
+      const tarjetas = await this.armarLote(LOTE);
+      if (turno !== this._turno || !tarjetas.length) return;
+      this._rejilla.append(...tarjetas);
+      this._estado.textContent = `Se cargaron ${tarjetas.length} productos más`;
+      this.pintarPie();
+      // El observador solo avisa cuando cambia la intersección: se re-observa para encadenar lotes si aún cabe.
+      if (this._io) { this._io.unobserve(this._centinela); this._io.observe(this._centinela); }
+    });
   }
 
-  /** Encola el pintado de un lote: los lotes nunca se pisan (el orden del feed se respeta). */
-  cargar(cantidad, anunciar) {
-    this._chain = (this._chain ?? Promise.resolve()).then(() => this.paintBatch(cantidad, anunciar));
-    return this._chain;
-  }
-
-  /** Pinta un lote en trozos cortos (porTrozos): sin tareas largas que peguen el hilo. */
-  async paintBatch(cantidad, anunciar) {
+  /** Arma un lote de tarjetas fuera de la página, en trozos cortos (porTrozos): sin tareas largas que peguen el hilo. */
+  async armarLote(cantidad) {
     const { datos, ids } = this._config;
     const lote = ids.slice(this._n, this._n + cantidad);
-    if (!lote.length) return;
     this._n += lote.length;
-    const esqueletos = Array.from({ length: 4 }, () => crear('iswc-skeleton', { clase: 'esqueleto-tarjeta' }));
-    this._rejilla.append(...esqueletos);
-    const filas = Math.max(1, Math.round(this._rejilla.clientWidth / 200));
-    const cards = [];
-    await porTrozos(lote, (id, i) => {
+    const tarjetas = [];
+    await porTrozos(lote, (id) => {
       const producto = productoPorId(datos, id);
-      if (!producto) return;
-      const tarjeta = crear('ame-producto-card', { 'data-id': id, datos: { producto, tienda: datos }, style: `--ame-retraso:${Math.floor(i / filas) * 40}ms` });
-      this._rejilla.append(tarjeta);
-      cards.push(tarjeta);
+      if (producto) tarjetas.push(crear('ame-producto-card', { 'data-id': id, datos: { producto, tienda: datos } }));
     }, { budget: 8 });
-    esqueletos.forEach((e) => e.remove());
-    if (anunciar && lote.length) this._estado.textContent = `Se cargaron ${lote.length} productos más`;
-    // La posición guardada se recupera ya: el bucle la reintenta mientras las fotos dan su alto.
-    if (this._scrollTarget) this.restoreScroll();
-    await this.waitForImages(cards);
-    await this.waitForStableHeight();
-    this.observeSentinel();
+    return tarjetas;
   }
 
-  /** Espera a que las fotos visibles estén cargadas: sin ellas las tarjetas no tienen alto, el feed salta y el centinela ya está a la vista. */
-  async waitForImages(cards) {
-    const deadline = performance.now() + 2500;
-    while (performance.now() < deadline) {
-      const pending = cards
-        .map((card) => card.querySelector('iswc-figure')?.shadowRoot?.querySelector('img'))
-        .filter((img) => img && !img.complete && img.getBoundingClientRect().top < innerHeight * 2);
-      if (!pending.length) return;
-      await new Promise((r) => setTimeout(r, 100));
-    }
-  }
-
-  /** Espera a que las tarjetas pintadas tengan su alto (lo dan las fotos): si no, el centinela ya está a la vista y se carga todo de golpe. */
-  async waitForStableHeight() {
-    let prevHeight = -1;
-    let stable = 0;
-    for (let i = 0; i < 120; i += 1) {
-      const alto = this._rejilla.offsetHeight;
-      if (alto > 0 && alto === prevHeight) {
-        stable += 1;
-        if (stable >= 10) return;
-      } else {
-        stable = 0;
-      }
-      prevHeight = alto;
-      await new Promise((r) => requestAnimationFrame(r));
-    }
-  }
-
-  /** Arma el observador del centinela (una vez): avisa cuando el final del feed está cerca. */
-  observeSentinel() {
-    if (this._io || !('IntersectionObserver' in window)) return;
+  /** Arma el observador del centinela: avisa cuando el final del feed está cerca. */
+  observar() {
+    if (!('IntersectionObserver' in window)) return;
     this._io = new IntersectionObserver((entradas) => {
-      if (entradas.some((e) => e.isIntersecting)) this.siguiente(true);
+      if (entradas.some((e) => e.isIntersecting) && !this.closest('.vista-previa')) this.siguiente(true);
     }, { rootMargin: '600px 0px' });
     this._io.observe(this._centinela);
-  }
-
-  /** Vuelve a la posición guardada: la altura final tarda (fotos y esqueletos), así que se reintenta unos cuadros. */
-  restoreScroll() {
-    const posicion = this._scrollTarget;
-    if (!posicion) return;
-    let attempts = 0;
-    const ir = () => {
-      window.scrollTo({ top: posicion, behavior: 'instant' });
-      if (Math.abs(window.scrollY - posicion) > 2 && attempts++ < 180) requestAnimationFrame(ir);
-      else this._scrollTarget = 0;
-    };
-    requestAnimationFrame(ir);
   }
 
   pintarPie() {
@@ -339,8 +321,8 @@ const carril = (datos, productos) => crear('div', { clase: 'carril' }, ...produc
 const seccionCabeza = (titulo, accion) => crear('div', { clase: 'seccion-cabeza' },
   crear('h2', { clase: 'seccion-titulo' }, titulo), accion);
 
-// Ame-inicio: banners, accesos rápidos, obsequios, catálogo PDF y el feed «Para ti».
-export class AmeInicio extends AmeBase {
+// Ame-inicio: banners, obsequios, catálogo PDF y el feed «Para ti».
+export class AmeInicio extends AmeVista {
   render() {
     const datos = this._datos;
     if (!datos) return;
@@ -366,10 +348,6 @@ export class AmeInicio extends AmeBase {
         crear('div', { clase: 'banner-foto' }, crear('iswc-icon', { icon: 'mdi:file-pdf-box', clase: 'banner-icono' }))));
     this.replaceChildren(
       crear('section', { clase: 'banners' }, crear('iswc-carousel', { loop: '', autoplay: '6000', clase: 'banners-carrusel' }, ...destacados.map(banner), bannerPdf)),
-      crear('nav', { clase: 'accesos', 'aria-label': 'Categorías' },
-        ...datos.categorias.map((c) => enlace({ v: 'catalogo', cat: c.id }, { clase: 'acceso' },
-          crear('span', { clase: 'acceso-circulo' }, crear('iswc-icon', { icon: c.icono })),
-          crear('span', { clase: 'acceso-nombre' }, c.nombre)))),
       conObsequio.length ? crear('section', { clase: 'seccion', 'data-iswc-surface': 'paper' },
         seccionCabeza('Productos con obsequio', enlace({ v: 'catalogo', obsequio: true }, { clase: 'ver-todos' }, 'Ver todos ›')),
         carril(datos, conObsequio.slice(0, RELACIONADOS_CARRIL))) : null,
@@ -384,7 +362,7 @@ export class AmeInicio extends AmeBase {
 }
 
 // Ame-catalogo: buscador, filtros (categoría, marca, precio, orden) y feed infinito.
-export class AmeCatalogo extends AmeBase {
+export class AmeCatalogo extends AmeVista {
   connectedCallback() {
     this._medio = window.matchMedia('(min-width: 60em)');
     this._alCambiarAncho = () => this.colocarPanel();
@@ -453,7 +431,7 @@ export class AmeCatalogo extends AmeBase {
     const marca = selector('Marca', 'filtro-marca', [['todas', 'Todas'], ...marcas.map((m) => [m, m])], f.marca, 'marca');
     const orden = selector('Orden', 'filtro-orden', [['relevancia', 'Destacados'], ['precio-asc', 'Precio: menor a mayor'], ['precio-desc', 'Precio: mayor a menor'], ['nombre', 'Nombre (A-Z)']], f.orden, 'orden');
     const deslizador = (label, id, valor, clave) => {
-      const s = crear('iswc-slider', { label, id, min: String(this._rango.min), max: String(this._rango.max), step: '100000', prop: { value: valor } });
+      const s = crear('iswc-slider', { label, id, min: String(this._rango.min), max: String(this._rango.max), step: '100000', value: String(valor) });
       s.addEventListener('iswc-change', (e) => { f[clave] = Number(e.detail.value); this.reiniciar(); });
       return s;
     };
@@ -522,7 +500,7 @@ export class AmeCatalogo extends AmeBase {
 /** Relacionados de un producto: `data/rel/<id>.json`; si no existe, la misma categoría por cercanía de precio. */
 async function relacionadosDe(datos, p) {
   try {
-    const r = await fetch(new URL(`../data/rel/${p.id}.json`, import.meta.url));
+    const r = await fetch(`${RAIZ}data/rel/${p.id}.json`);
     if (r.ok) {
       const { rel } = await r.json();
       if (Array.isArray(rel)) return rel.filter((id) => id !== p.id);
@@ -535,6 +513,10 @@ async function relacionadosDe(datos, p) {
 
 // Ame-producto: ficha con caja de compra, barra fija en móvil, relacionados y feed «También te puede interesar».
 export class AmeProducto extends AmeBase {
+  get posicion() {
+    return this.querySelector('.seccion-feed ame-feed')?.posicion ?? 0;
+  }
+
   set idProducto(valor) {
     this._id = valor;
     this.render();
@@ -558,7 +540,6 @@ export class AmeProducto extends AmeBase {
     pintarTabla(false);
     const carrilRel = crear('div', { hidden: '' });
     const feedRel = crear('div', { clase: 'seccion-feed', hidden: '' });
-    const wa = enlaceWhatsapp(datos, p);
     this.replaceChildren(
       crear('nav', { clase: 'ruta-miga', 'aria-label': 'Ruta de navegación' },
         enlace({ v: 'inicio' }, {}, 'Inicio'), ' › ', enlace({ v: 'catalogo', cat: cat.id }, {}, cat.nombre), p.linea ? ` › ${p.linea}` : ''),
@@ -569,7 +550,7 @@ export class AmeProducto extends AmeBase {
           precio(p, 'precio-grande'),
           Number.isFinite(p.precio) ? crear('div', { clase: 'caja-nota' }, `Precio de lista vigente en ${datos.vigencia}`) : null,
           p.obsequio ? crear('div', { clase: 'caja-obsequio' }, crear('iswc-icon', { icon: 'mdi:gift-outline' }), p.obsequio) : null,
-          crear('div', { clase: 'acciones-producto' }, botonWa(wa, 'Comprar por WhatsApp', 'wa-grande'), botonCompartir(datos, p, 'compartir-caja'),
+          crear('div', { clase: 'acciones-producto' }, botonWa(datos, p, 'Comprar por WhatsApp', 'wa-grande'), botonCompartir(datos, p, 'compartir-caja'),
             crear('a', { clase: 'llamar', href: datos.contacto.tel }, crear('iswc-icon', { icon: 'mdi:phone' }), 'Llamar')),
           crear('ul', { clase: 'beneficios' },
             crear('li', {}, crear('iswc-icon', { icon: 'mdi:headset' }), `Te asesora ${datos.contacto.asesora}`),
@@ -581,9 +562,9 @@ export class AmeProducto extends AmeBase {
       p.resumen ? crear('section', { clase: 'seccion', 'data-iswc-surface': 'paper' }, crear('h2', { clase: 'seccion-titulo' }, 'Descripción'), crear('p', { clase: 'descripcion' }, p.resumen)) : null,
       carrilRel, feedRel,
       crear('div', { clase: 'barra-compra', 'data-iswc-surface': 'paper' },
-        botonWa(wa, 'Comprar por WhatsApp', 'wa-barra'), botonCompartir(datos, p, 'compartir-barra'), crear('a', { clase: 'llamar', href: datos.contacto.tel, 'aria-label': 'Llamar' }, crear('iswc-icon', { icon: 'mdi:phone' }))),
+        botonWa(datos, p, 'Comprar por WhatsApp', 'wa-barra'), botonCompartir(datos, p, 'compartir-barra'), crear('a', { clase: 'llamar', href: datos.contacto.tel, 'aria-label': 'Llamar' }, crear('iswc-icon', { icon: 'mdi:phone' }))),
     );
-    relacionadosDe(datos, p).then((ids) => {
+    this.lista = relacionadosDe(datos, p).then((ids) => {
       if (this._pintado !== llave) return;
       const lista = ids.map((id) => productoPorId(datos, id)).filter(Boolean);
       carrilRel.hidden = false;
@@ -592,7 +573,8 @@ export class AmeProducto extends AmeBase {
       carrilRel.replaceChildren(crear('h2', { clase: 'seccion-titulo' }, 'Productos relacionados'), carril(datos, lista.slice(0, RELACIONADOS_CARRIL)));
       feedRel.hidden = false;
       feedRel.replaceChildren(crear('h2', { clase: 'seccion-titulo' }, 'También te puede interesar'),
-        crear('ame-feed', { prop: { config: { datos, ids: lista.map((x) => x.id), restaurar: false, clave: `rel-${p.id}` } } }));
+        crear('ame-feed', { prop: { config: { datos, ids: lista.map((x) => x.id), restaurar: this.restaurar === true, clave: `rel-${p.id}` } } }));
+      return feedRel.querySelector('ame-feed').lista;
     });
   }
 }
@@ -607,7 +589,7 @@ export class AmeContacto extends AmeBase {
       crear('section', { clase: 'seccion llamado', 'data-iswc-surface': 'paper' },
         crear('p', {}, `Te atiende ${datos.contacto.asesora}, tu asesora. Cuéntale qué producto buscas y te responde con precio, disponibilidad y obsequios vigentes.`),
         crear('div', { clase: 'pdf-acciones' },
-          botonWa(enlaceWhatsapp(datos), textoWa(datos), 'wa-grande'),
+          botonWa(datos, null, textoWa(datos), 'wa-grande'),
           crear('a', { clase: 'llamar', href: datos.contacto.tel }, crear('iswc-icon', { icon: 'mdi:phone' }), 'Llamar'),
           botonPdf(datos), descargarPdf(datos)),
       ),
@@ -615,7 +597,7 @@ export class AmeContacto extends AmeBase {
   }
 }
 
-// Ame-cabecera: logo, buscador y chips de categorías (se oculta al bajar y reaparece al subir).
+// Ame-cabecera: logo, buscador y tema. Queda fija arriba y siempre mide lo mismo (`--ame-cab-alto`).
 export class AmeCabecera extends AmeBase {
   render() {
     const datos = this._datos;
@@ -634,33 +616,49 @@ export class AmeCabecera extends AmeBase {
           crear('iswc-icon', { clase: 'marca-icono', icon: 'mdi:lightning-bolt-circle' }), crear('span', { clase: 'marca-nombre' }, 'AMEH')),
         buscador,
         crear('iswc-theme-toggle', { slot: 'actions', scope: 'root', dark: '', clase: 'cab-tema' }),
-        botonWa(datos.contacto.whatsapp, '', 'wa-redondo wa-cab'),
       ),
-      crear('iswc-adaptive-menu', { clase: 'cab-chips', 'data-iswc-surface': 'bar', label: 'Categorías', 'more-label': 'Más' },
-        enlace({ v: 'catalogo' }, { clase: 'chip-cat' }, 'Todas'),
-        ...datos.categorias.map((c) => enlace({ v: 'catalogo', cat: c.id }, { clase: 'chip-cat', 'data-cat': c.id }, crear('iswc-icon', { icon: c.icono }), c.nombre)),
-        crear('a', { clase: 'chip-cat solo-escritorio', href: datos.pdf, target: '_blank', rel: 'noopener' }, 'Catálogo PDF'),
-        enlace({ v: 'contacto' }, { clase: 'chip-cat solo-escritorio' }, 'Contacto')),
     );
     this.buscador = buscador;
-    let anterior = window.scrollY;
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      if (Math.abs(y - anterior) < 8) return;
-      this.classList.toggle('chips-ocultos', y > anterior && y > 120);
-      anterior = y;
-    }, { passive: true });
   }
 
-  /** Marca la categoría activa y refleja la búsqueda en el campo. */
+  /** Refleja en el campo la búsqueda de la ruta. */
   marcar(estado) {
-    this.querySelectorAll('.chip-cat').forEach((a) => {
-      const activa = estado.v === 'catalogo' && (a.dataset.cat ? a.dataset.cat === estado.cat : !a.dataset.cat && !a.classList.contains('solo-escritorio') && !estado.cat);
-      a.toggleAttribute('data-activo', activa);
-      if (activa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    this.querySelector('iswc-adaptive-menu')?.redistribuir?.();
     if (this.buscador) this.buscador.value = estado.v === 'catalogo' ? (estado.q ?? '') : '';
+  }
+}
+
+// Ame-categorias: navegación por categorías en la parte de arriba del cuerpo de la página; se desplaza con ella.
+export class AmeCategorias extends AmeBase {
+  render() {
+    const datos = this._datos;
+    if (!datos || this._pintado) return;
+    this._pintado = true;
+    const chip = (estado, cat, ...hijos) => enlace(estado, { clase: 'chip-cat', 'data-cat': cat }, ...hijos);
+    this.replaceChildren(
+      crear('iswc-adaptive-menu', { clase: 'categorias-menu', label: 'Categorías', 'more-label': 'Más' },
+        chip({ v: 'catalogo' }, 'todas', 'Todas'),
+        ...datos.categorias.map((c) => chip({ v: 'catalogo', cat: c.id }, c.id, crear('iswc-icon', { icon: c.icono }), c.nombre)),
+        crear('a', { clase: 'chip-cat', href: datos.pdf, target: '_blank', rel: 'noopener' }, crear('iswc-icon', { icon: 'mdi:file-pdf-box' }), 'Catálogo PDF'),
+        chip({ v: 'contacto' }, 'contacto', 'Contacto')),
+    );
+  }
+
+  /** Marca la categoría activa. */
+  marcar(estado) {
+    const activa = estado.v === 'contacto' ? 'contacto' : estado.v === 'catalogo' ? (estado.cat ?? 'todas') : '';
+    const menu = this.querySelector('iswc-adaptive-menu');
+    if (!menu) return;
+    this.querySelectorAll('.chip-cat').forEach((a) => {
+      const si = Boolean(activa) && a.dataset.cat === activa;
+      a.toggleAttribute('data-activo', si);
+      // El menú del kit mira `aria-current` en sus hijos directos (el `av-link`) para avisar en «Más».
+      for (const n of new Set([a, a.closest('iswc-adaptive-menu > *')])) if (si) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
+    });
+    menu.redistribuir?.();
+    // En táctil la fila es desplazable: la categoría activa queda a la vista.
+    const fila = menu.shadowRoot?.querySelector('.lista');
+    const chip = this.querySelector('.chip-cat[data-activo]');
+    if (fila && chip && fila.scrollWidth > fila.clientWidth) fila.scrollLeft += chip.getBoundingClientRect().left - fila.getBoundingClientRect().left - 16;
   }
 }
 
@@ -709,7 +707,7 @@ export class AmePie extends AmeBase {
         enlace({ v: 'contacto' }, { clase: 'pie-enlace' }, crear('iswc-icon', { icon: 'mdi:email-outline' }), 'Escríbenos'),
         crear('a', { clase: 'pie-enlace', href: datos.pdf, target: '_blank', rel: 'noopener' }, crear('iswc-icon', { icon: 'mdi:file-pdf-box' }), 'Catálogo en PDF'),
         descargarPdf(datos))),
-    ), botonWa(enlaceWhatsapp(datos), '', 'wa-redondo wa-flotante'));
+    ), botonWa(datos, null, datos.contacto.asesora, 'wa-flotante'));
   }
 }
 
@@ -722,6 +720,7 @@ const definiciones = [
   ['ame-producto', AmeProducto],
   ['ame-contacto', AmeContacto],
   ['ame-cabecera', AmeCabecera],
+  ['ame-categorias', AmeCategorias],
   ['ame-nav-inferior', AmeNavInferior],
   ['ame-pie', AmePie],
 ];

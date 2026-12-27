@@ -1,2178 +1,2178 @@
 {
-"acer-4711474461698": {
-"fecha": "2026-12-22",
-"hash": "c28431ca3711"
-},
-"acer-4711474621641": {
-"fecha": "2026-12-22",
-"hash": "14134f23b082"
-},
-"acer-4711474986085": {
-"fecha": "2026-12-23",
-"hash": "47ae726b94b4"
-},
-"acer-4711474986122": {
-"fecha": "2026-12-23",
-"hash": "de3699d60d77"
-},
-"acer-ag15-44p-r0hc": {
-"fecha": "2026-12-23",
-"hash": "c675533f91c6"
-},
-"acer-ag15-71p-57kn": {
-"fecha": "2026-12-22",
-"hash": "700912a15642"
-},
-"acer-al15-33p-37dg": {
-"fecha": "2026-12-23",
-"hash": "ec17bbd23e61"
-},
-"acer-al15-53p-79qs": {
-"fecha": "2026-12-22",
-"hash": "fc4f3f6ed284"
-},
-"acer-al15-54p-581n": {
-"fecha": "2026-12-22",
-"hash": "ef958ed64f65"
-},
-"acer-c24-2g": {
-"fecha": "2026-12-23",
-"hash": "9ac8a9b5d361"
-},
-"asus-90nb0zr1": {
-"fecha": "2026-12-22",
-"hash": "c07e79f2ad91"
-},
-"asus-e1504fa-bq5762w": {
-"fecha": "2026-12-22",
-"hash": "279e1cb2d2cf"
-},
-"asus-m1502ya-bq730w": {
-"fecha": "2026-12-22",
-"hash": "16a5e92e3afb"
-},
-"black-decker-af-e6001-wa-la": {
-"fecha": "2026-12-22",
-"hash": "e75f6f1a0ea6"
-},
-"black-decker-afbd42-3bdla": {
-"fecha": "2026-12-23",
-"hash": "ea57edb4980d"
-},
-"black-decker-bl0876-1rdla": {
-"fecha": "2026-12-23",
-"hash": "ca70ec8f8f9a"
-},
-"black-decker-bl2010wp-07la": {
-"fecha": "2026-12-23",
-"hash": "364b0b6600b2"
-},
-"black-decker-bl7019-2mpla": {
-"fecha": "2026-12-23",
-"hash": "4833bb9efa8d"
-},
-"black-decker-blbd210gb": {
-"fecha": "2026-12-23",
-"hash": "84a2a8a3e50d"
-},
-"black-decker-blbd210gr": {
-"fecha": "2026-12-23",
-"hash": "8999976a3fb4"
-},
-"black-decker-blbd210gss": {
-"fecha": "2026-12-22",
-"hash": "58bcab4b9093"
-},
-"black-decker-cj625-la": {
-"fecha": "2026-12-23",
-"hash": "d65615c20fdf"
-},
-"black-decker-cj650w": {
-"fecha": "2026-12-23",
-"hash": "34b319520899"
-},
-"black-decker-cm0916b": {
-"fecha": "2026-12-23",
-"hash": "d0c45dc79b96"
-},
-"black-decker-cm0941b": {
-"fecha": "2026-12-23",
-"hash": "4b5b6cc1b09c"
-},
-"black-decker-cm1110b-la": {
-"fecha": "2026-12-23",
-"hash": "94266c3412c8"
-},
-"black-decker-cm1331s-la": {
-"fecha": "2026-12-23",
-"hash": "74ad43c52444"
-},
-"black-decker-fp4342-0bdla": {
-"fecha": "2026-12-23",
-"hash": "babeee1bacf0"
-},
-"black-decker-hc150b": {
-"fecha": "2026-12-23",
-"hash": "eeff5e17a133"
-},
-"black-decker-hgs500": {
-"fecha": "2026-12-23",
-"hash": "25718a345d70"
-},
-"black-decker-ir3373-3apla": {
-"fecha": "2026-12-22",
-"hash": "3a7c8c28a768"
-},
-"black-decker-irbd365": {
-"fecha": "2026-12-23",
-"hash": "c8043bbb3f55"
-},
-"black-decker-mx9125-2bdla": {
-"fecha": "2026-12-23",
-"hash": "c131eae4f11e"
-},
-"black-decker-pr100sd": {
-"fecha": "2026-12-22",
-"hash": "336576541f21"
-},
-"black-decker-rc5200m": {
-"fecha": "2026-12-23",
-"hash": "d2059fb5a6ae"
-},
-"black-decker-to68d5-2spla": {
-"fecha": "2026-12-23",
-"hash": "2affb79f7d57"
-},
-"black-decker-wm1000b": {
-"fecha": "2026-12-23",
-"hash": "066064c110f6"
-},
-"brother-12502676867": {
-"fecha": "2026-12-23",
-"hash": "ed1e62b299b6"
-},
-"brother-dcpt430w": {
-"fecha": "2026-12-23",
-"hash": "c440cf5abe74"
-},
-"electrolux-7909569418642": {
-"fecha": "2026-12-22",
-"hash": "d0f676a77f2e"
-},
-"electrolux-7909569483831": {
-"fecha": "2026-12-23",
-"hash": "54055a107294"
-},
-"electrolux-abs05": {
-"fecha": "2026-12-22",
-"hash": "6a04861a9670"
-},
-"electrolux-ea20sr": {
-"fecha": "2026-12-22",
-"hash": "e6f7cef3aa3f"
-},
-"electrolux-efh10s3c5ab": {
-"fecha": "2026-12-22",
-"hash": "52303c209457"
-},
-"electrolux-efh20s3c5ab": {
-"fecha": "2026-12-22",
-"hash": "4cc1952dce77"
-},
-"electrolux-efh20s3c5aw": {
-"fecha": "2026-12-22",
-"hash": "50fb9adad9c8"
-},
-"electrolux-efh30s3c5aw": {
-"fecha": "2026-12-22",
-"hash": "4797e5c3af82"
-},
-"electrolux-efh50s3c5aw": {
-"fecha": "2026-12-22",
-"hash": "a6ca44a7cb82"
-},
-"electrolux-efh70s3c5aw": {
-"fecha": "2026-12-22",
-"hash": "a7de2ac47ed4"
-},
-"electrolux-efup22p3hrg": {
-"fecha": "2026-12-22",
-"hash": "8cbd48117eda"
-},
-"electrolux-ehff08e6msbzg": {
-"fecha": "2026-12-22",
-"hash": "1d792be583c6"
-},
-"electrolux-emdo20s3gslug": {
-"fecha": "2026-12-22",
-"hash": "db4da892a2fe"
-},
-"electrolux-emdz20s8gab": {
-"fecha": "2026-12-22",
-"hash": "2723d2fafa59"
-},
-"electrolux-erb163hb": {
-"fecha": "2026-12-22",
-"hash": "0f364d9340e5"
-},
-"electrolux-erb44": {
-"fecha": "2026-12-22",
-"hash": "e035fd27dfdd"
-},
-"electrolux-erb80": {
-"fecha": "2026-12-22",
-"hash": "7fe702173b7d"
-},
-"electrolux-erqu40e3hws": {
-"fecha": "2026-12-22",
-"hash": "bb126bbaa456"
-},
-"electrolux-ers44s3c5bi": {
-"fecha": "2026-12-23",
-"hash": "34410cea4881"
-},
-"electrolux-ers48f3c4ds": {
-"fecha": "2026-12-22",
-"hash": "12880c53e091"
-},
-"electrolux-ers53f3c5cb": {
-"fecha": "2026-12-22",
-"hash": "37983365dbdf"
-},
-"electrolux-ers65f1c5bi": {
-"fecha": "2026-12-22",
-"hash": "234df5d88215"
-},
-"electrolux-ersa44v3hvg": {
-"fecha": "2026-12-22",
-"hash": "bddbea732ae8"
-},
-"electrolux-ert20a3c6ds": {
-"fecha": "2026-12-22",
-"hash": "31e23b5c7c42"
-},
-"electrolux-es11wr": {
-"fecha": "2026-12-22",
-"hash": "827584195efa"
-},
-"electrolux-ewiy14f6xszx": {
-"fecha": "2026-12-22",
-"hash": "6e0312f0f3ff"
-},
-"electrolux-fwtm12m6buxw": {
-"fecha": "2026-12-23",
-"hash": "2edd9f1e3726"
-},
-"electrolux-wwtb07m6muww": {
-"fecha": "2026-12-23",
-"hash": "8b30a2b31e18"
-},
-"electrolux-wwtb14m6muww": {
-"fecha": "2026-12-22",
-"hash": "3026417f87aa"
-},
-"epson-l3210": {
-"fecha": "2026-12-23",
-"hash": "dec63bef9779"
-},
-"epson-l3350": {
-"fecha": "2026-12-23",
-"hash": "35c70f601cb4"
-},
-"epson-l5590": {
-"fecha": "2026-12-23",
-"hash": "6b2627c6664a"
-},
-"espumas-del-valle-bas-c-clasica-120x190x29": {
-"fecha": "2026-12-22",
-"hash": "a72cb8e452ba"
-},
-"espumas-del-valle-bas-c-clasica-120x190x29-b": {
-"fecha": "2026-12-22",
-"hash": "78e4f8159ac8"
-},
-"espumas-del-valle-bas-c-clasica-140x190x30": {
-"fecha": "2026-12-22",
-"hash": "5e207b473f09"
-},
-"espumas-del-valle-bas-c-clasica-160x190x31": {
-"fecha": "2026-12-22",
-"hash": "a1f4879c710b"
-},
-"espumas-del-valle-base-cama-conf-120x190": {
-"fecha": "2026-12-22",
-"hash": "61247a96256d"
-},
-"espumas-del-valle-base-cama-div-160x190x2": {
-"fecha": "2026-12-22",
-"hash": "c6bf6d526799"
-},
-"espumas-del-valle-base-cama-div140x190x2": {
-"fecha": "2026-12-22",
-"hash": "a14d3129f549"
-},
-"espumas-del-valle-base-cama-dv-200x200x2": {
-"fecha": "2026-12-22",
-"hash": "2ec4202fc6fa"
-},
-"espumas-del-valle-gold-plus-120x190x27-b": {
-"fecha": "2026-12-22",
-"hash": "696df3b5e4fc"
-},
-"espumas-del-valle-gold-plus-140x190x27-b": {
-"fecha": "2026-12-22",
-"hash": "a8b6495e44dc"
-},
-"espumas-del-valle-max-experience-140x190x": {
-"fecha": "2026-12-22",
-"hash": "f5133b2f5809"
-},
-"espumas-del-valle-semiortop-140x190x31": {
-"fecha": "2026-12-22",
-"hash": "fd611cca6673"
-},
-"espumas-del-valle-terra-supremo-120x190x": {
-"fecha": "2026-12-22",
-"hash": "1da0f28d72c9"
-},
-"espumas-del-valle-terra-supremo-140x190x": {
-"fecha": "2026-12-22",
-"hash": "a7e2ce1c4813"
-},
-"espumas-del-valle-terra-supremo-160x190x": {
-"fecha": "2026-12-22",
-"hash": "60ee7d5d3a9a"
-},
-"haceb-3006547": {
-"fecha": "2026-12-23",
-"hash": "770ae80f28f5"
-},
-"haceb-3022882": {
-"fecha": "2026-12-22",
-"hash": "484ffc299a1d"
-},
-"haceb-9000681": {
-"fecha": "2026-12-22",
-"hash": "cccd81fea8a0"
-},
-"haceb-9000684": {
-"fecha": "2026-12-22",
-"hash": "ccf89332bec9"
-},
-"haceb-9000689": {
-"fecha": "2026-12-22",
-"hash": "fa96b3a083e1"
-},
-"haceb-9000690": {
-"fecha": "2026-12-22",
-"hash": "8ee1415ce938"
-},
-"haceb-9000748": {
-"fecha": "2026-12-22",
-"hash": "e801fd4e189f"
-},
-"haceb-9001806": {
-"fecha": "2026-12-22",
-"hash": "a61d0dfb436e"
-},
-"haceb-9001807": {
-"fecha": "2026-12-22",
-"hash": "d05fbc2d887d"
-},
-"haceb-9001808": {
-"fecha": "2026-12-22",
-"hash": "be5fb0f032ae"
-},
-"haceb-9001809": {
-"fecha": "2026-12-22",
-"hash": "9c5ef610a8ab"
-},
-"haceb-9001811": {
-"fecha": "2026-12-22",
-"hash": "feb5cbdbf48e"
-},
-"haceb-9001812": {
-"fecha": "2026-12-22",
-"hash": "79d45f37ccce"
-},
-"haceb-9001813": {
-"fecha": "2026-12-22",
-"hash": "0926e52ef10e"
-},
-"haceb-9001814": {
-"fecha": "2026-12-22",
-"hash": "4e11f6d7b709"
-},
-"haceb-9001860": {
-"fecha": "2026-12-22",
-"hash": "5d740f4a1a0e"
-},
-"haceb-9001901": {
-"fecha": "2026-12-22",
-"hash": "6d64d26a5f65"
-},
-"haceb-9001902": {
-"fecha": "2026-12-22",
-"hash": "7152ef642b42"
-},
-"haceb-9001903": {
-"fecha": "2026-12-22",
-"hash": "0df3100b1db8"
-},
-"haceb-9001904": {
-"fecha": "2026-12-22",
-"hash": "0050c5fbd24d"
-},
-"haceb-9002065": {
-"fecha": "2026-12-22",
-"hash": "27c51ba9d209"
-},
-"haceb-9002115": {
-"fecha": "2026-12-22",
-"hash": "9b8b00fa8fd8"
-},
-"haceb-9002116": {
-"fecha": "2026-12-22",
-"hash": "1093a66d0768"
-},
-"haceb-9002120": {
-"fecha": "2026-12-22",
-"hash": "99a16476d290"
-},
-"haceb-9002266": {
-"fecha": "2026-12-22",
-"hash": "a58fa334752b"
-},
-"haceb-9002267": {
-"fecha": "2026-12-22",
-"hash": "8e903b903031"
-},
-"haceb-9002397": {
-"fecha": "2026-12-22",
-"hash": "31278c9f6a50"
-},
-"haceb-9002398": {
-"fecha": "2026-12-22",
-"hash": "96c4338daafe"
-},
-"haceb-9002405": {
-"fecha": "2026-12-22",
-"hash": "4985fe046a00"
-},
-"haceb-9002406": {
-"fecha": "2026-12-22",
-"hash": "fe923a886ae1"
-},
-"haceb-9002411": {
-"fecha": "2026-12-22",
-"hash": "7018e600ed90"
-},
-"haceb-9002412": {
-"fecha": "2026-12-22",
-"hash": "a8dceb8c3be5"
-},
-"haceb-9002650": {
-"fecha": "2026-12-23",
-"hash": "26916eff3772"
-},
-"haceb-9002651": {
-"fecha": "2026-12-23",
-"hash": "387bc44a3eaf"
-},
-"haceb-9002739": {
-"fecha": "2026-12-22",
-"hash": "a2b2a5022e03"
-},
-"haceb-9002749": {
-"fecha": "2026-12-22",
-"hash": "ebdaa2522947"
-},
-"haceb-9002966": {
-"fecha": "2026-12-22",
-"hash": "a541ab490129"
-},
-"haceb-9002994": {
-"fecha": "2026-12-22",
-"hash": "c9f1fee17c65"
-},
-"haceb-9003009": {
-"fecha": "2026-12-22",
-"hash": "82ef8ae9bb58"
-},
-"haceb-9003115": {
-"fecha": "2026-12-22",
-"hash": "2a18f7c42383"
-},
-"haceb-9003118": {
-"fecha": "2026-12-22",
-"hash": "f3b1eccc439b"
-},
-"haceb-9003123": {
-"fecha": "2026-12-23",
-"hash": "37d310e71a6d"
-},
-"haceb-9003151": {
-"fecha": "2026-12-22",
-"hash": "28d26df3ef90"
-},
-"haceb-9003162": {
-"fecha": "2026-12-22",
-"hash": "f9b7d966af7f"
-},
-"haceb-9003189": {
-"fecha": "2026-12-22",
-"hash": "39830e78b1d9"
-},
-"haceb-9003282": {
-"fecha": "2026-12-23",
-"hash": "7bbf3ac67ca5"
-},
-"haceb-9003283": {
-"fecha": "2026-12-23",
-"hash": "74ef836d554c"
-},
-"haceb-9003284": {
-"fecha": "2026-12-23",
-"hash": "9d30085bcbc4"
-},
-"haceb-9003285": {
-"fecha": "2026-12-23",
-"hash": "2f65859f3eeb"
-},
-"haceb-9003288": {
-"fecha": "2026-12-23",
-"hash": "ee79242d09cc"
-},
-"haceb-9003289": {
-"fecha": "2026-12-23",
-"hash": "b9e712cef22d"
-},
-"haceb-9003304": {
-"fecha": "2026-12-22",
-"hash": "e5e18cbb63b4"
-},
-"haceb-9003305": {
-"fecha": "2026-12-22",
-"hash": "4f52661e792d"
-},
-"haceb-9003424": {
-"fecha": "2026-12-22",
-"hash": "6d9c39079c99"
-},
-"haceb-9003425": {
-"fecha": "2026-12-22",
-"hash": "ca67eb959850"
-},
-"haceb-9003436": {
-"fecha": "2026-12-22",
-"hash": "25a5a7af23d4"
-},
-"haceb-9003439": {
-"fecha": "2026-12-22",
-"hash": "14898bbd13cb"
-},
-"haceb-9003520": {
-"fecha": "2026-12-22",
-"hash": "51a854daea0f"
-},
-"haceb-9003521": {
-"fecha": "2026-12-22",
-"hash": "bf0c51d5d3d6"
-},
-"haceb-9003524": {
-"fecha": "2026-12-22",
-"hash": "bf07a16ecd31"
-},
-"haceb-9003525": {
-"fecha": "2026-12-22",
-"hash": "86992141aeae"
-},
-"haceb-9003540": {
-"fecha": "2026-12-22",
-"hash": "2fca9a70e488"
-},
-"haceb-9003541": {
-"fecha": "2026-12-22",
-"hash": "f9f15eb83aaa"
-},
-"haceb-9003544": {
-"fecha": "2026-12-23",
-"hash": "b51f0827e7e7"
-},
-"haceb-9003546": {
-"fecha": "2026-12-23",
-"hash": "1dcd5b4a6d7a"
-},
-"haceb-9003594": {
-"fecha": "2026-12-22",
-"hash": "7651ffa44842"
-},
-"haceb-9003643": {
-"fecha": "2026-12-22",
-"hash": "6a7c38a57a0e"
-},
-"haceb-9003644": {
-"fecha": "2026-12-22",
-"hash": "fa6bf2177c89"
-},
-"haceb-9003649": {
-"fecha": "2026-12-22",
-"hash": "51c582fdb7e6"
-},
-"haceb-9003650": {
-"fecha": "2026-12-23",
-"hash": "741128738f57"
-},
-"haceb-9003651": {
-"fecha": "2026-12-23",
-"hash": "cf6a204e085a"
-},
-"haceb-9003663": {
-"fecha": "2026-12-22",
-"hash": "70fdfc83bd5b"
-},
-"haceb-9003664": {
-"fecha": "2026-12-22",
-"hash": "fa480002a0a7"
-},
-"haceb-9003667": {
-"fecha": "2026-12-22",
-"hash": "d01414fef7ce"
-},
-"hyundai-agil-max": {
-"fecha": "2026-12-22",
-"hash": "51f88e40e16b"
-},
-"hyundai-hyled1001qmg": {
-"fecha": "2026-12-23",
-"hash": "6f7ec90e7811"
-},
-"hyundai-hyled3258qr": {
-"fecha": "2026-12-23",
-"hash": "7468210deb60"
-},
-"hyundai-hyled4326qg": {
-"fecha": "2026-12-23",
-"hash": "22a849357c44"
-},
-"hyundai-hyled4328g": {
-"fecha": "2026-12-23",
-"hash": "f5d091d80e4e"
-},
-"hyundai-hyled5027qfg": {
-"fecha": "2026-12-23",
-"hash": "e6ef348745e2"
-},
-"hyundai-hyled5813qg": {
-"fecha": "2026-12-23",
-"hash": "e3fa500521b3"
-},
-"hyundai-hyled6513qg": {
-"fecha": "2026-12-23",
-"hash": "eca0fa83724b"
-},
-"hyundai-hyled7007qg": {
-"fecha": "2026-12-23",
-"hash": "cebefe89a0da"
-},
-"hyundai-hyled7503qmg": {
-"fecha": "2026-12-23",
-"hash": "da27896c6ea4"
-},
-"hyundai-hyled8503qg": {
-"fecha": "2026-12-23",
-"hash": "53a930272847"
-},
-"hyundai-hyrf91s": {
-"fecha": "2026-12-22",
-"hash": "22193e2c8b72"
-},
-"hyundai-hyspb336": {
-"fecha": "2026-12-23",
-"hash": "2c76a3836fa5"
-},
-"hyundai-hyspb336w": {
-"fecha": "2026-12-23",
-"hash": "7be34dce4572"
-},
-"hyundai-hyspbt741": {
-"fecha": "2026-12-22",
-"hash": "764b77a2babb"
-},
-"hyundai-hyspbt999": {
-"fecha": "2026-12-23",
-"hash": "c4592908af17"
-},
-"hyundai-hysw461": {
-"fecha": "2026-12-23",
-"hash": "1c2e59824430"
-},
-"hyundai-hysw462": {
-"fecha": "2026-12-23",
-"hash": "336ab2cb5fb7"
-},
-"hyundai-scooty": {
-"fecha": "2026-12-23",
-"hash": "3f010f067845"
-},
-"hyundai-scooty-pro": {
-"fecha": "2026-12-23",
-"hash": "7fc3f4184518"
-},
-"infinix-infinix-hot-50-pro-plus-2": {
-"fecha": "2026-12-22",
-"hash": "16cdc1e13647"
-},
-"jlc-07900160121": {
-"fecha": "2026-12-22",
-"hash": "ad286d25918e"
-},
-"jlc-07900160122": {
-"fecha": "2026-12-22",
-"hash": "66fccddb1f70"
-},
-"jlc-07900160203": {
-"fecha": "2026-12-22",
-"hash": "a1f8dc0fee94"
-},
-"jlc-0880009009s": {
-"fecha": "2026-12-22",
-"hash": "f378d1ac8969"
-},
-"jlc-0880009015s": {
-"fecha": "2026-12-22",
-"hash": "38c1d4034496"
-},
-"jlc-0880009027s": {
-"fecha": "2026-12-22",
-"hash": "483c89189efe"
-},
-"jlc-0880009041": {
-"fecha": "2026-12-22",
-"hash": "207c7975c9c5"
-},
-"jlc-0880009042s": {
-"fecha": "2026-12-22",
-"hash": "bba85aaa165a"
-},
-"jlc-21a6us": {
-"fecha": "2026-12-22",
-"hash": "a682ec26ed6c"
-},
-"jlc-8800090128": {
-"fecha": "2026-12-22",
-"hash": "65f909971c73"
-},
-"jlc-880009061": {
-"fecha": "2026-12-22",
-"hash": "b60d364e657a"
-},
-"jlc-880009076": {
-"fecha": "2026-12-22",
-"hash": "1ebaee883492"
-},
-"jlc-880009077": {
-"fecha": "2026-12-22",
-"hash": "5a9897e70fea"
-},
-"jlc-880009078": {
-"fecha": "2026-12-22",
-"hash": "c65649c611b0"
-},
-"jlc-880009080": {
-"fecha": "2026-12-22",
-"hash": "3318a52f48a4"
-},
-"jlc-880009083": {
-"fecha": "2026-12-22",
-"hash": "7e4e07b73f07"
-},
-"jlc-880009084": {
-"fecha": "2026-12-22",
-"hash": "acf01b6a8abf"
-},
-"jlc-880009085": {
-"fecha": "2026-12-22",
-"hash": "f656da830d71"
-},
-"jlc-880009086": {
-"fecha": "2026-12-22",
-"hash": "5f539eb296bc"
-},
-"jlc-b160u-my": {
-"fecha": "2026-12-22",
-"hash": "b98adddbde63"
-},
-"jlc-cafetera-jlc-125-cap-10": {
-"fecha": "2026-12-22",
-"hash": "98bf99ccf727"
-},
-"jlc-congelador-exhibidor-j": {
-"fecha": "2026-12-22",
-"hash": "a28312f7b753"
-},
-"jlc-congelador-jlc-249lt-h": {
-"fecha": "2026-12-22",
-"hash": "1d595e030cf7"
-},
-"jlc-congelador-jlc-288lt-h": {
-"fecha": "2026-12-23",
-"hash": "c7ee9cb5d6fe"
-},
-"jlc-congelador-jlc-418lt-h": {
-"fecha": "2026-12-22",
-"hash": "73b71446bc81"
-},
-"jlc-congelador-jlc-508lt-h": {
-"fecha": "2026-12-22",
-"hash": "53c874e69bdd"
-},
-"jlc-congelador-jlc-99lt-ho": {
-"fecha": "2026-12-22",
-"hash": "3ea2f55d8bfb"
-},
-"jlc-dvd-099": {
-"fecha": "2026-12-22",
-"hash": "4831aef9da07"
-},
-"jlc-dvd-107": {
-"fecha": "2026-12-22",
-"hash": "a5d0f1c4cd03"
-},
-"jlc-dvd-2256": {
-"fecha": "2026-12-22",
-"hash": "0190aa65b49a"
-},
-"jlc-e39df2200": {
-"fecha": "2026-12-22",
-"hash": "34e2aab0bb65"
-},
-"jlc-e50df2200": {
-"fecha": "2026-12-22",
-"hash": "6c026d818d71"
-},
-"jlc-fli-lt305-1900b": {
-"fecha": "2026-12-23",
-"hash": "82e0a6317e30"
-},
-"jlc-jlc-065": {
-"fecha": "2026-12-22",
-"hash": "6ec54b6abbdc"
-},
-"jlc-jlc-0750": {
-"fecha": "2026-12-22",
-"hash": "0d2306379282"
-},
-"jlc-jlc-085sb": {
-"fecha": "2026-12-23",
-"hash": "b26aab32a915"
-},
-"jlc-jlc-085si": {
-"fecha": "2026-12-23",
-"hash": "8c513f374e66"
-},
-"jlc-jlc-085sn": {
-"fecha": "2026-12-22",
-"hash": "af27a794775b"
-},
-"jlc-jlc-109sc": {
-"fecha": "2026-12-22",
-"hash": "57457b811457"
-},
-"jlc-jlc-1100sc": {
-"fecha": "2026-12-23",
-"hash": "6f7acf64dda4"
-},
-"jlc-jlc-1120scpmnb": {
-"fecha": "2026-12-23",
-"hash": "d9e7358e9aad"
-},
-"jlc-jlc-1120scpmnn": {
-"fecha": "2026-12-23",
-"hash": "75b808c71887"
-},
-"jlc-jlc-121mb": {
-"fecha": "2026-12-22",
-"hash": "9c3df179b526"
-},
-"jlc-jlc-12a52pro": {
-"fecha": "2026-12-22",
-"hash": "2c10fa1fceb9"
-},
-"jlc-jlc-12maxsd": {
-"fecha": "2026-12-22",
-"hash": "6047fd3f60d5"
-},
-"jlc-jlc-12prola": {
-"fecha": "2026-12-22",
-"hash": "f895a814c7da"
-},
-"jlc-jlc-132cfin": {
-"fecha": "2026-12-22",
-"hash": "90dfae94842a"
-},
-"jlc-jlc-145sc": {
-"fecha": "2026-12-22",
-"hash": "4a1fc61898c6"
-},
-"jlc-jlc-15a54pro": {
-"fecha": "2026-12-22",
-"hash": "e352ac86f946"
-},
-"jlc-jlc-15cydl": {
-"fecha": "2026-12-22",
-"hash": "5924549c252d"
-},
-"jlc-jlc-15maxsd": {
-"fecha": "2026-12-22",
-"hash": "66f1c8ed44a7"
-},
-"jlc-jlc-16a": {
-"fecha": "2026-12-23",
-"hash": "1cd8dd46aee6"
-},
-"jlc-jlc-16c": {
-"fecha": "2026-12-23",
-"hash": "deb0f83a6545"
-},
-"jlc-jlc-16gmpe": {
-"fecha": "2026-12-23",
-"hash": "778cee0b72b3"
-},
-"jlc-jlc-16gmtr": {
-"fecha": "2026-12-22",
-"hash": "c3ccd52962cf"
-},
-"jlc-jlc-186": {
-"fecha": "2026-12-22",
-"hash": "af6c6171ef51"
-},
-"jlc-jlc-188cfin": {
-"fecha": "2026-12-23",
-"hash": "1e5434c78304"
-},
-"jlc-jlc-18c": {
-"fecha": "2026-12-23",
-"hash": "a97c2295bfcf"
-},
-"jlc-jlc-18gmtr": {
-"fecha": "2026-12-22",
-"hash": "9ebe587c21df"
-},
-"jlc-jlc-18gmtrdi": {
-"fecha": "2026-12-22",
-"hash": "aeeaf9299e79"
-},
-"jlc-jlc-1915adx-l": {
-"fecha": "2026-12-22",
-"hash": "1a51261cd2f5"
-},
-"jlc-jlc-209sc": {
-"fecha": "2026-12-22",
-"hash": "d7d76ed52b51"
-},
-"jlc-jlc-20gmpi": {
-"fecha": "2026-12-22",
-"hash": "90a01b1689b8"
-},
-"jlc-jlc-20p": {
-"fecha": "2026-12-23",
-"hash": "464346442cf4"
-},
-"jlc-jlc-2108aun": {
-"fecha": "2026-12-22",
-"hash": "1c4b995c8dd9"
-},
-"jlc-jlc-21215-led-azul": {
-"fecha": "2026-12-22",
-"hash": "fef8bab10c50"
-},
-"jlc-jlc-21215-led-blan": {
-"fecha": "2026-12-22",
-"hash": "86451fa90cee"
-},
-"jlc-jlc-21215-led-neg": {
-"fecha": "2026-12-22",
-"hash": "36d66f8e8b72"
-},
-"jlc-jlc-212bts": {
-"fecha": "2026-12-22",
-"hash": "895e563529ec"
-},
-"jlc-jlc-226sc": {
-"fecha": "2026-12-22",
-"hash": "44a284b60438"
-},
-"jlc-jlc-22c": {
-"fecha": "2026-12-22",
-"hash": "6a191fe5948e"
-},
-"jlc-jlc-22c5": {
-"fecha": "2026-12-22",
-"hash": "efda20dd638f"
-},
-"jlc-jlc-235nvfa": {
-"fecha": "2026-12-23",
-"hash": "4b980758d7df"
-},
-"jlc-jlc-259": {
-"fecha": "2026-12-23",
-"hash": "24a8dd45a8c9"
-},
-"jlc-jlc-262cfin": {
-"fecha": "2026-12-22",
-"hash": "9cdcb7c0129e"
-},
-"jlc-jlc-267vf": {
-"fecha": "2026-12-22",
-"hash": "543c70cc53ae"
-},
-"jlc-jlc-281": {
-"fecha": "2026-12-22",
-"hash": "a487f7f1111d"
-},
-"jlc-jlc-300cfin": {
-"fecha": "2026-12-22",
-"hash": "f8d12cf9c987"
-},
-"jlc-jlc-310nbnfna": {
-"fecha": "2026-12-22",
-"hash": "a8512b630895"
-},
-"jlc-jlc-325nvnfia": {
-"fecha": "2026-12-22",
-"hash": "ac88fce6145a"
-},
-"jlc-jlc-326sc": {
-"fecha": "2026-12-22",
-"hash": "96bc8e735a44"
-},
-"jlc-jlc-32a71sgo": {
-"fecha": "2026-12-22",
-"hash": "62cd20ee9dfb"
-},
-"jlc-jlc-32a71sqlgo": {
-"fecha": "2026-12-22",
-"hash": "cdfde28d8c63"
-},
-"jlc-jlc-36215pro": {
-"fecha": "2026-12-22",
-"hash": "a0649d3ee14b"
-},
-"jlc-jlc-364nvnfia": {
-"fecha": "2026-12-22",
-"hash": "97e8d2452fc4"
-},
-"jlc-jlc-365led-stand": {
-"fecha": "2026-12-22",
-"hash": "eea4772f300e"
-},
-"jlc-jlc-372bts": {
-"fecha": "2026-12-22",
-"hash": "3f35a51098b8"
-},
-"jlc-jlc-386": {
-"fecha": "2026-12-23",
-"hash": "ae8d138cde9f"
-},
-"jlc-jlc-40a71sgo": {
-"fecha": "2026-12-22",
-"hash": "e912a3ce2675"
-},
-"jlc-jlc-40a71sqlgo": {
-"fecha": "2026-12-22",
-"hash": "d78ec507e11a"
-},
-"jlc-jlc-410fdin": {
-"fecha": "2026-12-22",
-"hash": "28a40fb555f3"
-},
-"jlc-jlc-411": {
-"fecha": "2026-12-22",
-"hash": "4cd6893580bf"
-},
-"jlc-jlc-415fsc": {
-"fecha": "2026-12-22",
-"hash": "ad983722023d"
-},
-"jlc-jlc-460nvnf": {
-"fecha": "2026-12-22",
-"hash": "eca0811b45b7"
-},
-"jlc-jlc-468nvnfia": {
-"fecha": "2026-12-22",
-"hash": "71402b748856"
-},
-"jlc-jlc-50a71sgo": {
-"fecha": "2026-12-22",
-"hash": "f2ee9cd3ebf9"
-},
-"jlc-jlc-50a71sqlgo": {
-"fecha": "2026-12-22",
-"hash": "a1f9bbac780e"
-},
-"jlc-jlc-510sc": {
-"fecha": "2026-12-22",
-"hash": "8f1f5a820d40"
-},
-"jlc-jlc-5115": {
-"fecha": "2026-12-22",
-"hash": "15e6631cb8de"
-},
-"jlc-jlc-520cfv": {
-"fecha": "2026-12-22",
-"hash": "6cb688af053f"
-},
-"jlc-jlc-559nvnfia": {
-"fecha": "2026-12-23",
-"hash": "781bac44a118"
-},
-"jlc-jlc-55a71sgo": {
-"fecha": "2026-12-22",
-"hash": "b60f317fb152"
-},
-"jlc-jlc-55a71sqlgo": {
-"fecha": "2026-12-22",
-"hash": "92011c472182"
-},
-"jlc-jlc-55bo": {
-"fecha": "2026-12-23",
-"hash": "7ab63b27a19d"
-},
-"jlc-jlc-55flex": {
-"fecha": "2026-12-22",
-"hash": "780a8da532c6"
-},
-"jlc-jlc-55flexba": {
-"fecha": "2026-12-22",
-"hash": "dafa09bb4cc9"
-},
-"jlc-jlc-55ni": {
-"fecha": "2026-12-22",
-"hash": "1822f27f2b6b"
-},
-"jlc-jlc-65a71sgo": {
-"fecha": "2026-12-22",
-"hash": "ffb86e4996ed"
-},
-"jlc-jlc-65a71sqlgo": {
-"fecha": "2026-12-23",
-"hash": "0f8d1e566316"
-},
-"jlc-jlc-65mb": {
-"fecha": "2026-12-22",
-"hash": "98248a09d481"
-},
-"jlc-jlc-6615": {
-"fecha": "2026-12-22",
-"hash": "fa9307fad999"
-},
-"jlc-jlc-6615n": {
-"fecha": "2026-12-22",
-"hash": "524255381721"
-},
-"jlc-jlc-670": {
-"fecha": "2026-12-23",
-"hash": "808a031f594c"
-},
-"jlc-jlc-689nvnf": {
-"fecha": "2026-12-22",
-"hash": "e5791047324b"
-},
-"jlc-jlc-689nvnfia": {
-"fecha": "2026-12-22",
-"hash": "418ec5299e2e"
-},
-"jlc-jlc-70flex": {
-"fecha": "2026-12-22",
-"hash": "e3bf72345c0d"
-},
-"jlc-jlc-70flexba": {
-"fecha": "2026-12-22",
-"hash": "e82d0386df78"
-},
-"jlc-jlc-720scpmnb": {
-"fecha": "2026-12-22",
-"hash": "2ecda7b66042"
-},
-"jlc-jlc-720scpmnn": {
-"fecha": "2026-12-23",
-"hash": "8718575f70fe"
-},
-"jlc-jlc-810sc": {
-"fecha": "2026-12-22",
-"hash": "7c49092e87f0"
-},
-"jlc-jlc-8823": {
-"fecha": "2026-12-22",
-"hash": "1732004878c0"
-},
-"jlc-jlc-993cfd": {
-"fecha": "2026-12-22",
-"hash": "f7abc51527e3"
-},
-"jlc-jlc-af42b": {
-"fecha": "2026-12-22",
-"hash": "964902f9bc53"
-},
-"jlc-jlc-af50b": {
-"fecha": "2026-12-23",
-"hash": "7749192f1436"
-},
-"jlc-jlc-af72b": {
-"fecha": "2026-12-22",
-"hash": "6cd0a1f9842d"
-},
-"jlc-jlc-af72s": {
-"fecha": "2026-12-22",
-"hash": "10df21f4840d"
-},
-"jlc-jlc-bl400p": {
-"fecha": "2026-12-22",
-"hash": "a0b019305283"
-},
-"jlc-jlc-bl500v": {
-"fecha": "2026-12-22",
-"hash": "159a0e602702"
-},
-"jlc-jlc-bl600v": {
-"fecha": "2026-12-22",
-"hash": "362cbb2e5bc2"
-},
-"jlc-jlc-bl900v": {
-"fecha": "2026-12-22",
-"hash": "a89d612cf19f"
-},
-"jlc-jlc-hea1732": {
-"fecha": "2026-12-22",
-"hash": "074107f93fa6"
-},
-"jlc-jlc-hev1702": {
-"fecha": "2026-12-22",
-"hash": "207a30a78af5"
-},
-"jlc-jlc-ji8106n": {
-"fecha": "2026-12-22",
-"hash": "d2a1225737b2"
-},
-"jlc-jlc-jp8122n": {
-"fecha": "2026-12-23",
-"hash": "35a64eb7ec51"
-},
-"jlc-jlc-l1104": {
-"fecha": "2026-12-22",
-"hash": "7a5988abfbd5"
-},
-"jlc-jlc-l1165": {
-"fecha": "2026-12-22",
-"hash": "1c8dd44a7eb6"
-},
-"jlc-jlc-l189": {
-"fecha": "2026-12-22",
-"hash": "2a0bee0b7bf9"
-},
-"jlc-jlc-l290a": {
-"fecha": "2026-12-22",
-"hash": "97c1b3e55543"
-},
-"jlc-jlc-l299": {
-"fecha": "2026-12-22",
-"hash": "80ce70fcfab0"
-},
-"jlc-jlc-ope60": {
-"fecha": "2026-12-22",
-"hash": "6672de7af1a0"
-},
-"jlc-jlc-r213ls": {
-"fecha": "2026-12-22",
-"hash": "c54684db0ba1"
-},
-"jlc-jlc-s06b": {
-"fecha": "2026-12-22",
-"hash": "9fd3d2b72b71"
-},
-"jlc-jlc-s06b-b": {
-"fecha": "2026-12-22",
-"hash": "9172da4b811b"
-},
-"jlc-jlc-s227ng": {
-"fecha": "2026-12-23",
-"hash": "65c996791b6d"
-},
-"jlc-jlc-s227vd": {
-"fecha": "2026-12-22",
-"hash": "8f0213037a0e"
-},
-"jlc-jlc-s516": {
-"fecha": "2026-12-22",
-"hash": "f5a31187bcbc"
-},
-"jlc-jlctpw110-5006q2": {
-"fecha": "2026-12-23",
-"hash": "cbe9db5001af"
-},
-"jlc-jlctpw70-8109ps": {
-"fecha": "2026-12-23",
-"hash": "03a0d30ad763"
-},
-"jlc-jlctpw75-p1001s": {
-"fecha": "2026-12-22",
-"hash": "60372d5356d5"
-},
-"jlc-jlcw110-m1236": {
-"fecha": "2026-12-22",
-"hash": "5bc1d1f8d20a"
-},
-"jlc-jlcw140-804tps": {
-"fecha": "2026-12-22",
-"hash": "d9b2d5d1396d"
-},
-"jlc-jlcw150-804tps": {
-"fecha": "2026-12-22",
-"hash": "8ff2494c6c1e"
-},
-"jlc-jlcw160-2004tps": {
-"fecha": "2026-12-22",
-"hash": "d6efdf8b4144"
-},
-"jlc-jlcw170-2001ps": {
-"fecha": "2026-12-22",
-"hash": "8b841bde5eeb"
-},
-"jlc-jlcw18-m1858": {
-"fecha": "2026-12-23",
-"hash": "1e614584fe67"
-},
-"jlc-jlcw180-2004tps": {
-"fecha": "2026-12-22",
-"hash": "ab037ed8fbd9"
-},
-"jlc-jlcw85-m936": {
-"fecha": "2026-12-22",
-"hash": "157de0e6021a"
-},
-"jlc-l32jlc": {
-"fecha": "2026-12-23",
-"hash": "5c220ba7d1e3"
-},
-"jlc-lpt34r-22f": {
-"fecha": "2026-12-22",
-"hash": "1ec27b594ff8"
-},
-"jlc-lt201-1400": {
-"fecha": "2026-12-22",
-"hash": "255c35792bbc"
-},
-"jlc-ph968b": {
-"fecha": "2026-12-22",
-"hash": "6f79860253a0"
-},
-"jlc-pp-1915adx": {
-"fecha": "2026-12-22",
-"hash": "aa0750d8a2da"
-},
-"jlc-pp-2615aues": {
-"fecha": "2026-12-22",
-"hash": "1da61d6ba4e8"
-},
-"jlc-pp-2615aues-bt-led": {
-"fecha": "2026-12-22",
-"hash": "de578f733a45"
-},
-"jlc-producto-prueba": {
-"fecha": "2026-12-22",
-"hash": "02002116ab3e"
-},
-"jlc-rc-150g": {
-"fecha": "2026-12-23",
-"hash": "7c6e59674d25"
-},
-"jlc-rc-150k": {
-"fecha": "2026-12-22",
-"hash": "6b16f53893b9"
-},
-"jlc-rc-180g": {
-"fecha": "2026-12-23",
-"hash": "7356d741d739"
-},
-"jlc-rc-180k": {
-"fecha": "2026-12-22",
-"hash": "5e1bc39ee95f"
-},
-"jlc-tyb-1100": {
-"fecha": "2026-12-22",
-"hash": "ba031d092694"
-},
-"jlc-tyb-1100-b": {
-"fecha": "2026-12-22",
-"hash": "aa04034a9afd"
-},
-"jlc-tyb-217": {
-"fecha": "2026-12-22",
-"hash": "c03dad9cf9cb"
-},
-"jlc-tyb-2200": {
-"fecha": "2026-12-22",
-"hash": "cdfcb8a46168"
-},
-"jlc-tyb-5011": {
-"fecha": "2026-12-22",
-"hash": "c3cb2d871b2e"
-},
-"jlc-tyb-750": {
-"fecha": "2026-12-22",
-"hash": "8094ccaa998c"
-},
-"jlc-tyb-750-b": {
-"fecha": "2026-12-22",
-"hash": "0361bb289d26"
-},
-"jlc-tyb-999": {
-"fecha": "2026-12-22",
-"hash": "237d68913f84"
-},
-"jlc-tyb-y44": {
-"fecha": "2026-12-22",
-"hash": "47e9e375168f"
-},
-"lg-43lb6500psb-awc": {
-"fecha": "2026-12-23",
-"hash": "5e17f47bbb89"
-},
-"lg-50nu855bpsa-awc": {
-"fecha": "2026-12-23",
-"hash": "7f88ae793a5b"
-},
-"lg-58nu850bpsd-awcq": {
-"fecha": "2026-12-23",
-"hash": "f1a60d4eb096"
-},
-"lg-70nu850bpsd-awcq": {
-"fecha": "2026-12-23",
-"hash": "fd1f67ab7408"
-},
-"lg-75nu855bpsa-awc": {
-"fecha": "2026-12-23",
-"hash": "effad658208f"
-},
-"lg-85nu855bpsa-awc": {
-"fecha": "2026-12-23",
-"hash": "00d1b08f6fc9"
-},
-"lg-8806091742803": {
-"fecha": "2026-12-23",
-"hash": "2224b003754f"
-},
-"lg-8806096038994": {
-"fecha": "2026-12-23",
-"hash": "60988216c4b3"
-},
-"lg-98nu855bpsb-awcq": {
-"fecha": "2026-12-23",
-"hash": "16183b705f75"
-},
-"lg-gb34wpm": {
-"fecha": "2026-12-23",
-"hash": "1b215fd46fa1"
-},
-"lg-gb45spp": {
-"fecha": "2026-12-23",
-"hash": "a88fd4ed432f"
-},
-"lg-gb45wpt": {
-"fecha": "2026-12-23",
-"hash": "ec05d64f18ca"
-},
-"lg-gc30bgw": {
-"fecha": "2026-12-23",
-"hash": "7a590b24921b"
-},
-"lg-gs51bpp": {
-"fecha": "2026-12-23",
-"hash": "d9ec10c0dc36"
-},
-"lg-gs51mpd": {
-"fecha": "2026-12-23",
-"hash": "c8f99a45b4bb"
-},
-"lg-gs66spp": {
-"fecha": "2026-12-23",
-"hash": "d1dbfd8b0266"
-},
-"lg-gs66sxsc": {
-"fecha": "2026-12-23",
-"hash": "7a1ac09a4675"
-},
-"lg-mr26ga-awc": {
-"fecha": "2026-12-23",
-"hash": "30875a24299a"
-},
-"lg-ms2032gas": {
-"fecha": "2026-12-23",
-"hash": "733361d72b52"
-},
-"lg-rnc7-dcolllk": {
-"fecha": "2026-12-23",
-"hash": "ae3fec1c9aef"
-},
-"lg-rnc9-dcolllk": {
-"fecha": "2026-12-23",
-"hash": "6e32ed55d378"
-},
-"lg-vt22bpy": {
-"fecha": "2026-12-23",
-"hash": "de4b82bc2df1"
-},
-"lg-vt24bpm": {
-"fecha": "2026-12-23",
-"hash": "d56ecabf165e"
-},
-"lg-vt24bpy": {
-"fecha": "2026-12-23",
-"hash": "5c4fa9a599cd"
-},
-"lg-vt26kpm": {
-"fecha": "2026-12-23",
-"hash": "7acd1551d1c7"
-},
-"lg-vt34kpm": {
-"fecha": "2026-12-23",
-"hash": "ec7a9b5ddf26"
-},
-"lg-vt34wgpx": {
-"fecha": "2026-12-23",
-"hash": "919b58646417"
-},
-"lg-wd16egnts6p": {
-"fecha": "2026-12-23",
-"hash": "0d427b18fe3a"
-},
-"lg-wd22vv2s6br": {
-"fecha": "2026-12-23",
-"hash": "79e1a1f4199d"
-},
-"lg-wm25bv2s6br": {
-"fecha": "2026-12-23",
-"hash": "2ce7b946e57d"
-},
-"lg-wo20egnts6p": {
-"fecha": "2026-12-23",
-"hash": "d04d396f2393"
-},
-"lg-wp15bar": {
-"fecha": "2026-12-23",
-"hash": "908760f3be57"
-},
-"lg-wt13nvtb": {
-"fecha": "2026-12-23",
-"hash": "925f9823d609"
-},
-"lg-wt15obtx": {
-"fecha": "2026-12-23",
-"hash": "8ece382b584d"
-},
-"lg-wt16mvtb": {
-"fecha": "2026-12-23",
-"hash": "642519419558"
-},
-"lg-wt18mvtb": {
-"fecha": "2026-12-23",
-"hash": "b0cf616ef1f3"
-},
-"lg-wt19mvtb": {
-"fecha": "2026-12-23",
-"hash": "7f4478bf64e8"
-},
-"lg-wt20nbtx6t": {
-"fecha": "2026-12-23",
-"hash": "1a7fc6c011f3"
-},
-"lg-wt23nbtx6p": {
-"fecha": "2026-12-23",
-"hash": "be80f69d8957"
-},
-"mabe-7704712442259": {
-"fecha": "2026-12-23",
-"hash": "ffcd82b20266"
-},
-"mabe-cm6040xv0": {
-"fecha": "2026-12-23",
-"hash": "b99f514c1ec4"
-},
-"mabe-emc30kxx-6": {
-"fecha": "2026-12-23",
-"hash": "33824c21338f"
-},
-"mabe-emc5140ang0": {
-"fecha": "2026-12-23",
-"hash": "2ae288e1e7b4"
-},
-"mabe-emc5150snx1": {
-"fecha": "2026-12-23",
-"hash": "74ec445753d4"
-},
-"mabe-emc6050nfx1": {
-"fecha": "2026-12-23",
-"hash": "73006ec05f61"
-},
-"mabe-lma0220wdgab0": {
-"fecha": "2026-12-23",
-"hash": "8cd4b4cc3ce7"
-},
-"mabe-lma1120wdgab0": {
-"fecha": "2026-12-23",
-"hash": "84ad8e052a3b"
-},
-"mabe-lma4120wdgab0": {
-"fecha": "2026-12-23",
-"hash": "71546ed40b3d"
-},
-"mabe-lma7120wdgab0": {
-"fecha": "2026-12-23",
-"hash": "a1a50794c485"
-},
-"mabe-lma8120wdgab0": {
-"fecha": "2026-12-23",
-"hash": "40eb911440c6"
-},
-"mabe-lmc74215wdabo": {
-"fecha": "2026-12-23",
-"hash": "49561ee4f653"
-},
-"mabe-lmd1123hbab0": {
-"fecha": "2026-12-23",
-"hash": "2b8842079299"
-},
-"mabe-lmd3123hbab0": {
-"fecha": "2026-12-23",
-"hash": "50e8893b8a45"
-},
-"mabe-mql22lekfps": {
-"fecha": "2026-12-22",
-"hash": "b6c7b92109f7"
-},
-"mabe-pm6044enao": {
-"fecha": "2026-12-23",
-"hash": "313eaf879a3e"
-},
-"mabe-pm6044na0": {
-"fecha": "2026-12-23",
-"hash": "18751c46f329"
-},
-"mabe-pm6044ns0": {
-"fecha": "2026-12-23",
-"hash": "a544d8802311"
-},
-"mabe-pm6046v0": {
-"fecha": "2026-12-23",
-"hash": "cfb3f705b70f"
-},
-"mabe-rma247fxcc": {
-"fecha": "2026-12-23",
-"hash": "7fd12136d6e4"
-},
-"mabe-rma247fxcg": {
-"fecha": "2026-12-23",
-"hash": "bd7c76c74d28"
-},
-"mabe-rma267pycc": {
-"fecha": "2026-12-23",
-"hash": "df37aef3c1f6"
-},
-"mabe-rma313fxcc": {
-"fecha": "2026-12-23",
-"hash": "2564b5d72af4"
-},
-"mabe-rma313fxct": {
-"fecha": "2026-12-23",
-"hash": "bbcdef5b3d71"
-},
-"mabe-rmp415gcg": {
-"fecha": "2026-12-23",
-"hash": "51aa4ca828a5"
-},
-"mabe-rmp415ycm": {
-"fecha": "2026-12-22",
-"hash": "bdc9bc724e12"
-},
-"mabe-rmp470gct": {
-"fecha": "2026-12-23",
-"hash": "6cec98ca40b1"
-},
-"mabe-rmp470ycg": {
-"fecha": "2026-12-23",
-"hash": "7a06abe4c4fb"
-},
-"mabe-rmp470ycu": {
-"fecha": "2026-12-23",
-"hash": "c6a7d2614886"
-},
-"mabe-rmu210nacg1": {
-"fecha": "2026-12-23",
-"hash": "4c775927e25e"
-},
-"mabe-rmu210nacu": {
-"fecha": "2026-12-23",
-"hash": "6e4e48cabbe9"
-},
-"mabe-rmu235nacg1": {
-"fecha": "2026-12-23",
-"hash": "0b9bf36a1a00"
-},
-"mabe-rmu235nacu": {
-"fecha": "2026-12-23",
-"hash": "ff5af4de48ee"
-},
-"mabe-tx1g-7con": {
-"fecha": "2026-12-23",
-"hash": "85d6ba621062"
-},
-"oster-bls74655": {
-"fecha": "2026-12-23",
-"hash": "bda08076c340"
-},
-"oster-blstkap-brd": {
-"fecha": "2026-12-22",
-"hash": "85bd102b381a"
-},
-"oster-bvstdcs121b": {
-"fecha": "2026-12-23",
-"hash": "7530cd693393"
-},
-"oster-ckstaf401mdf": {
-"fecha": "2026-12-23",
-"hash": "ac4a9f2e4672"
-},
-"oster-ckstrcb10dfblk": {
-"fecha": "2026-12-23",
-"hash": "335658446396"
-},
-"oster-ckstsm400": {
-"fecha": "2026-12-23",
-"hash": "18e18bc46f70"
-},
-"oster-freidora-de-aire-3-8l": {
-"fecha": "2026-12-23",
-"hash": "fb192cee753a"
-},
-"oster-gcstbs3803": {
-"fecha": "2026-12-23",
-"hash": "6ff2c5e4b1ef"
-},
-"oster-gcstbs5052-01": {
-"fecha": "2026-12-23",
-"hash": "6c3280f537c2"
-},
-"remington-d3015-s1520-f": {
-"fecha": "2026-12-23",
-"hash": "744efa578491"
-},
-"remington-d3190": {
-"fecha": "2026-12-23",
-"hash": "0aefa0f05ccd"
-},
-"remington-s5520-d3015mlf": {
-"fecha": "2026-12-23",
-"hash": "7985f2435910"
-},
-"rimax-10365": {
-"fecha": "2026-12-23",
-"hash": "44a5baeb2700"
-},
-"rimax-10446": {
-"fecha": "2026-12-23",
-"hash": "a08abe9f045a"
-},
-"rimax-10807": {
-"fecha": "2026-12-23",
-"hash": "e4c340e24dd5"
-},
-"rimax-11814": {
-"fecha": "2026-12-23",
-"hash": "c226c989300b"
-},
-"rimax-11830": {
-"fecha": "2026-12-22",
-"hash": "fc64a3265476"
-},
-"rimax-11857": {
-"fecha": "2026-12-23",
-"hash": "25b60c7d9552"
-},
-"rimax-11858": {
-"fecha": "2026-12-23",
-"hash": "e0bbf69729da"
-},
-"rimax-11860": {
-"fecha": "2026-12-23",
-"hash": "3b66ebeaaec6"
-},
-"rimax-12455": {
-"fecha": "2026-12-23",
-"hash": "c8070768816d"
-},
-"rimax-12972": {
-"fecha": "2026-12-23",
-"hash": "5b8fad688541"
-},
-"rimax-13824": {
-"fecha": "2026-12-23",
-"hash": "dfd33a57b727"
-},
-"rimax-14023": {
-"fecha": "2026-12-23",
-"hash": "a793ff6c124b"
-},
-"rimax-14024": {
-"fecha": "2026-12-23",
-"hash": "aa5cad02b5ea"
-},
-"rimax-2287": {
-"fecha": "2026-12-23",
-"hash": "29a38cbf8a51"
-},
-"rimax-3231": {
-"fecha": "2026-12-23",
-"hash": "955b1b7aface"
-},
-"rimax-4550": {
-"fecha": "2026-12-23",
-"hash": "bfc51dc1b109"
-},
-"rimax-4553": {
-"fecha": "2026-12-23",
-"hash": "8bc4520bc2ec"
-},
-"rimax-4556": {
-"fecha": "2026-12-23",
-"hash": "6fdc1624c392"
-},
-"rimax-7188": {
-"fecha": "2026-12-23",
-"hash": "0203c4fdff04"
-},
-"rimax-7189": {
-"fecha": "2026-12-23",
-"hash": "c43ee21a8310"
-},
-"rimax-7200": {
-"fecha": "2026-12-23",
-"hash": "ed5837b61158"
-},
-"rimax-7201": {
-"fecha": "2026-12-23",
-"hash": "1bd9e70d5264"
-},
-"rimax-7804": {
-"fecha": "2026-12-23",
-"hash": "97065dbcfcc0"
-},
-"rimax-7927": {
-"fecha": "2026-12-22",
-"hash": "030343891eaf"
-},
-"rimax-8815": {
-"fecha": "2026-12-23",
-"hash": "4a14741df4b4"
-},
-"rimax-9286": {
-"fecha": "2026-12-23",
-"hash": "662b46d41c7e"
-},
-"rimax-9734": {
-"fecha": "2026-12-23",
-"hash": "e0a2515c0a7b"
-},
-"rimax-9735": {
-"fecha": "2026-12-22",
-"hash": "f0e955153e54"
-},
-"samsung-f-un58u8500hkx-barra": {
-"fecha": "2026-12-22",
-"hash": "73b8479d7ae8"
-},
-"samsung-f-un65u8500hkxzl-bar": {
-"fecha": "2026-12-23",
-"hash": "41ed118a8883"
-},
-"samsung-galaxy-17-256gb-gr": {
-"fecha": "2026-12-23",
-"hash": "3e9ca86be55b"
-},
-"samsung-galaxy-17-256gb-ng": {
-"fecha": "2026-12-23",
-"hash": "273b52ea5db1"
-},
-"samsung-galaxy-a07-128gb-ng": {
-"fecha": "2026-12-23",
-"hash": "4b70179dc429"
-},
-"samsung-galaxy-a07-128gb-vd": {
-"fecha": "2026-12-23",
-"hash": "7d1370d65dc7"
-},
-"samsung-galaxy-a07-6gb-128gb-n": {
-"fecha": "2026-12-23",
-"hash": "7396d21f0dcd"
-},
-"samsung-galaxy-a07-6gb-128gb-v": {
-"fecha": "2026-12-23",
-"hash": "8681edae2016"
-},
-"samsung-galaxy-a17-4gb-128gb-az": {
-"fecha": "2026-12-23",
-"hash": "90a555265106"
-},
-"samsung-galaxy-a17-4gb-128gb-gr": {
-"fecha": "2026-12-23",
-"hash": "11f8ac843cb6"
-},
-"samsung-galaxy-a37-5g-6gb-128gb": {
-"fecha": "2026-12-23",
-"hash": "7032eb14a27a"
-},
-"samsung-galaxy-a37-5g-6gb-128gb-b": {
-"fecha": "2026-12-23",
-"hash": "ccf3ff7141c1"
-},
-"samsung-galaxy-a37-5g-8gb-256g": {
-"fecha": "2026-12-23",
-"hash": "01ac0d43570a"
-},
-"samsung-na64c3010ak": {
-"fecha": "2026-12-23",
-"hash": "418197a9707f"
-},
-"samsung-na75c3030as": {
-"fecha": "2026-12-23",
-"hash": "647734adb6b9"
-},
-"samsung-nag4c3020as": {
-"fecha": "2026-12-23",
-"hash": "9ff5c0a730de"
-},
-"samsung-nx24bg45411vco": {
-"fecha": "2026-12-23",
-"hash": "60758a32380f"
-},
-"samsung-nx24bg7413sco": {
-"fecha": "2026-12-23",
-"hash": "4ffb2c1ee289"
-},
-"samsung-un32h5000fkxzl": {
-"fecha": "2026-12-23",
-"hash": "6880e332b6ce"
-},
-"samsung-un40f6000fkxzl": {
-"fecha": "2026-12-23",
-"hash": "058ba66d2f50"
-},
-"samsung-un43u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "48d50034f714"
-},
-"samsung-un50u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "adf1f8895d57"
-},
-"samsung-un58u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "a5df2a10ec81"
-},
-"samsung-un65u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "447eed8c89e0"
-},
-"samsung-un70u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "a240c2cb7e9b"
-},
-"samsung-un75u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "4d826ded54a9"
-},
-"samsung-un85u8500hkxzl": {
-"fecha": "2026-12-23",
-"hash": "5c271dbd0e83"
-},
-"samsung-wa23c3554gv": {
-"fecha": "2026-12-23",
-"hash": "06e65200093f"
-},
-"samsung-wa70f13e4cco": {
-"fecha": "2026-12-23",
-"hash": "4690ad9d60ac"
-},
-"samsung-wa70f15e4cco": {
-"fecha": "2026-12-23",
-"hash": "f7e38f2d60a9"
-},
-"samsung-wa70f17e7cco": {
-"fecha": "2026-12-23",
-"hash": "e82d4c349d3e"
-},
-"samsung-wa70f19e7cco": {
-"fecha": "2026-12-23",
-"hash": "5bb33627ca2c"
-},
-"samsung-wa80f19s8bco": {
-"fecha": "2026-12-23",
-"hash": "44d77cd86d7c"
-},
-"samsung-wd22t6500gp-co": {
-"fecha": "2026-12-23",
-"hash": "f9e245c7618e"
-},
-"samsung-wd22t6500gv-co": {
-"fecha": "2026-12-22",
-"hash": "6999fc9136ff"
-},
-"spring-armony-120x190-set-al": {
-"fecha": "2026-12-23",
-"hash": "4bb01a6f87cf"
-},
-"spring-armony-140x190-set-al": {
-"fecha": "2026-12-23",
-"hash": "11744a07f12e"
-},
-"spring-descanso-real-120x190x": {
-"fecha": "2026-12-23",
-"hash": "1ba567300598"
-},
-"spring-descanso-real-140x190x": {
-"fecha": "2026-12-23",
-"hash": "f73b18c4aab9"
-},
-"spring-firm-tech-h7-160x190-a": {
-"fecha": "2026-12-22",
-"hash": "2584f551cdef"
-},
-"spring-firm-tech-h7-200x200-a": {
-"fecha": "2026-12-22",
-"hash": "0358aa10377d"
-},
-"spring-ko-sweet-100x190-alm-p": {
-"fecha": "2026-12-22",
-"hash": "cbe76b93255a"
-},
-"spring-royal-2-pillow-140x190": {
-"fecha": "2026-12-22",
-"hash": "19d8f59f76c1"
-},
-"spring-royal-2-pillow-160x190": {
-"fecha": "2026-12-22",
-"hash": "1ee8bb83c13e"
-},
-"spring-smart-120x190x28-2-alm": {
-"fecha": "2026-12-22",
-"hash": "c6702c45701d"
-},
-"spring-smart-140x190x28-2-alm": {
-"fecha": "2026-12-22",
-"hash": "d77e90cf9599"
-},
-"spring-somm-niebla-4pt-120x19": {
-"fecha": "2026-12-23",
-"hash": "a3e164aab5b9"
-},
-"spring-somm-niebla-4pt-140x19": {
-"fecha": "2026-12-23",
-"hash": "3215df50451c"
-},
-"spring-tech-h7-140x190-a": {
-"fecha": "2026-12-22",
-"hash": "6343c2b7556a"
-},
-"whirlpool-7708228051547": {
-"fecha": "2026-12-23",
-"hash": "583d0c4beda2"
-},
-"whirlpool-7mwtw1805em": {
-"fecha": "2026-12-23",
-"hash": "4612716c73a1"
-},
-"whirlpool-8mwtwla41wjg": {
-"fecha": "2026-12-23",
-"hash": "30cbe583e276"
-},
-"whirlpool-ald1335je": {
-"fecha": "2026-12-23",
-"hash": "e759101f73fb"
-},
-"whirlpool-wd1610s": {
-"fecha": "2026-12-23",
-"hash": "3cb5c8e20a95"
-},
-"whirlpool-wd5720z": {
-"fecha": "2026-12-23",
-"hash": "9dbca8823b25"
-},
-"whirlpool-wrw25cktmb": {
-"fecha": "2026-12-23",
-"hash": "b749f05e065b"
-},
-"whirlpool-wrw27cktww": {
-"fecha": "2026-12-23",
-"hash": "ba6db170eebc"
-},
-"whirlpool-wrw32cktww": {
-"fecha": "2026-12-23",
-"hash": "2eb8b642debb"
-},
-"whirlpool-wrw45aktwb": {
-"fecha": "2026-12-22",
-"hash": "3286b2c44e2b"
-},
-"whirlpool-ww19ntbhla": {
-"fecha": "2026-12-23",
-"hash": "b62880dc8ac7"
-},
-"whirlpool-wwi12ashls": {
-"fecha": "2026-12-23",
-"hash": "b7962ea39e86"
-},
-"xiaomi-redmi-note-15-256gb-az": {
-"fecha": "2026-12-22",
-"hash": "ca4ff7ce17ff"
-},
-"xiaomi-redmi-note-15-256gb-ng": {
-"fecha": "2026-12-23",
-"hash": "39345b54baaf"
-},
-"xiaomi-redmi-note-15-pro-256gb": {
-"fecha": "2026-12-23",
-"hash": "44c2478be93c"
-},
-"xiaomi-redmi-note-15-pro-256gb-b": {
-"fecha": "2026-12-23",
-"hash": "8791db1fb160"
-},
-"xiaomi-redmi-note-15-pro-256gb-b-b": {
-"fecha": "2026-12-22",
-"hash": "ccf8cf43de72"
-},
-"xiaomi-redmi-note-17-256gb-mr": {
-"fecha": "2026-12-23",
-"hash": "d54e86ba8ea1"
-},
-"xiaomi-redmi-note-17-256gb-ng": {
-"fecha": "2026-12-23",
-"hash": "c0664c8d7166"
-},
-"xiaomi-redmi-note-17-256gb-va": {
-"fecha": "2026-12-22",
-"hash": "52d318ab32ab"
-},
-"xiaomi-redmi-note-17-pro-5g-25": {
-"fecha": "2026-12-22",
-"hash": "5b813d2287d8"
-},
-"xiaomi-redmi-note-17-pro-5g-25-b": {
-"fecha": "2026-12-22",
-"hash": "393250130e14"
-},
-"xiaomi-redmi-note-17-pro-5g-25-b-b": {
-"fecha": "2026-12-22",
-"hash": "bb6e7dd35c01"
+"1": {
+"fecha": "2026-12-27",
+"hash": "ce55c71d8c4a"
+},
+"10": {
+"fecha": "2026-12-27",
+"hash": "b35ae311f852"
+},
+"11": {
+"fecha": "2026-12-27",
+"hash": "8a0875db2a2e"
+},
+"12": {
+"fecha": "2026-12-27",
+"hash": "b4271da29217"
+},
+"13": {
+"fecha": "2026-12-27",
+"hash": "d78dbec27b34"
+},
+"14": {
+"fecha": "2026-12-27",
+"hash": "fd625dbf3c39"
+},
+"15": {
+"fecha": "2026-12-27",
+"hash": "072fe70d2db6"
+},
+"16": {
+"fecha": "2026-12-27",
+"hash": "11e365ab1b53"
+},
+"17": {
+"fecha": "2026-12-27",
+"hash": "68683932f482"
+},
+"18": {
+"fecha": "2026-12-27",
+"hash": "00ce51934b86"
+},
+"19": {
+"fecha": "2026-12-27",
+"hash": "16e2d83d0b83"
+},
+"1a": {
+"fecha": "2026-12-27",
+"hash": "8e7567df1b14"
+},
+"1b": {
+"fecha": "2026-12-27",
+"hash": "b95061e766bd"
+},
+"1c": {
+"fecha": "2026-12-27",
+"hash": "62c08524dcc7"
+},
+"1d": {
+"fecha": "2026-12-27",
+"hash": "acf599b0aaf5"
+},
+"1e": {
+"fecha": "2026-12-27",
+"hash": "b2ee101fb7bd"
+},
+"1f": {
+"fecha": "2026-12-27",
+"hash": "1e9a40cc7243"
+},
+"1g": {
+"fecha": "2026-12-27",
+"hash": "4196b12229e0"
+},
+"1h": {
+"fecha": "2026-12-27",
+"hash": "f3f5fae1fa32"
+},
+"1i": {
+"fecha": "2026-12-27",
+"hash": "c1fc6b331627"
+},
+"1j": {
+"fecha": "2026-12-27",
+"hash": "a5072a0d452c"
+},
+"1k": {
+"fecha": "2026-12-27",
+"hash": "781697d223b4"
+},
+"1l": {
+"fecha": "2026-12-27",
+"hash": "c153995167cd"
+},
+"1m": {
+"fecha": "2026-12-27",
+"hash": "6f63a407dc5d"
+},
+"1n": {
+"fecha": "2026-12-27",
+"hash": "bd8b012efa64"
+},
+"1o": {
+"fecha": "2026-12-27",
+"hash": "aed564b1c71d"
+},
+"1p": {
+"fecha": "2026-12-27",
+"hash": "2c081e23cd3c"
+},
+"1q": {
+"fecha": "2026-12-27",
+"hash": "ca9f8621aadb"
+},
+"1r": {
+"fecha": "2026-12-27",
+"hash": "3451b39cbe96"
+},
+"1s": {
+"fecha": "2026-12-27",
+"hash": "366c8788801e"
+},
+"1t": {
+"fecha": "2026-12-27",
+"hash": "919ff4e9fdbf"
+},
+"1u": {
+"fecha": "2026-12-27",
+"hash": "341a153c60f6"
+},
+"1v": {
+"fecha": "2026-12-27",
+"hash": "22f5afb75103"
+},
+"1w": {
+"fecha": "2026-12-27",
+"hash": "1985dda57392"
+},
+"1x": {
+"fecha": "2026-12-27",
+"hash": "1f2262676d22"
+},
+"1y": {
+"fecha": "2026-12-27",
+"hash": "38c41c2cbd98"
+},
+"1z": {
+"fecha": "2026-12-27",
+"hash": "252ca4ebd5df"
+},
+"2": {
+"fecha": "2026-12-27",
+"hash": "3c4126e85c42"
+},
+"20": {
+"fecha": "2026-12-27",
+"hash": "9bf4e344c94b"
+},
+"21": {
+"fecha": "2026-12-27",
+"hash": "98ea6937a7b7"
+},
+"22": {
+"fecha": "2026-12-27",
+"hash": "1b4b3248513c"
+},
+"23": {
+"fecha": "2026-12-27",
+"hash": "0abc21c284c2"
+},
+"24": {
+"fecha": "2026-12-27",
+"hash": "fec1778cf8ef"
+},
+"25": {
+"fecha": "2026-12-27",
+"hash": "228221674b56"
+},
+"26": {
+"fecha": "2026-12-27",
+"hash": "d2c120e2b754"
+},
+"27": {
+"fecha": "2026-12-27",
+"hash": "2a7eebbd292b"
+},
+"28": {
+"fecha": "2026-12-27",
+"hash": "0fe9480fc3ec"
+},
+"29": {
+"fecha": "2026-12-27",
+"hash": "8a64c1872386"
+},
+"2a": {
+"fecha": "2026-12-27",
+"hash": "7db44b329615"
+},
+"2b": {
+"fecha": "2026-12-27",
+"hash": "3848a7771c59"
+},
+"2c": {
+"fecha": "2026-12-27",
+"hash": "2876083b3c03"
+},
+"2d": {
+"fecha": "2026-12-27",
+"hash": "187081957ae5"
+},
+"2e": {
+"fecha": "2026-12-27",
+"hash": "5a0fa660bed7"
+},
+"2f": {
+"fecha": "2026-12-27",
+"hash": "32f5cebea597"
+},
+"2g": {
+"fecha": "2026-12-27",
+"hash": "67f74741030b"
+},
+"2h": {
+"fecha": "2026-12-27",
+"hash": "563b7a4eb735"
+},
+"2i": {
+"fecha": "2026-12-27",
+"hash": "9b751388f442"
+},
+"2j": {
+"fecha": "2026-12-27",
+"hash": "38ae784afc5f"
+},
+"2k": {
+"fecha": "2026-12-27",
+"hash": "c28256401c85"
+},
+"2l": {
+"fecha": "2026-12-27",
+"hash": "da197606f09a"
+},
+"2m": {
+"fecha": "2026-12-27",
+"hash": "3ad722cc2a41"
+},
+"2n": {
+"fecha": "2026-12-27",
+"hash": "ab384763283c"
+},
+"2o": {
+"fecha": "2026-12-27",
+"hash": "7291327b91d9"
+},
+"2p": {
+"fecha": "2026-12-27",
+"hash": "ed3d0d2a78c5"
+},
+"2q": {
+"fecha": "2026-12-27",
+"hash": "eb2b9d85550e"
+},
+"2r": {
+"fecha": "2026-12-27",
+"hash": "285760e56508"
+},
+"2s": {
+"fecha": "2026-12-27",
+"hash": "7900619c2df1"
+},
+"2t": {
+"fecha": "2026-12-27",
+"hash": "cf143c5987f0"
+},
+"2u": {
+"fecha": "2026-12-27",
+"hash": "4062db416963"
+},
+"2v": {
+"fecha": "2026-12-27",
+"hash": "7264e8d691dc"
+},
+"2w": {
+"fecha": "2026-12-27",
+"hash": "799567705dac"
+},
+"2x": {
+"fecha": "2026-12-27",
+"hash": "bd9f39c1633e"
+},
+"2y": {
+"fecha": "2026-12-27",
+"hash": "aaac51ef4116"
+},
+"2z": {
+"fecha": "2026-12-27",
+"hash": "72fcfee8f843"
+},
+"3": {
+"fecha": "2026-12-27",
+"hash": "fb3f417caffa"
+},
+"30": {
+"fecha": "2026-12-27",
+"hash": "383792f892cf"
+},
+"31": {
+"fecha": "2026-12-27",
+"hash": "cc96e90803c8"
+},
+"32": {
+"fecha": "2026-12-27",
+"hash": "25389e132cdb"
+},
+"33": {
+"fecha": "2026-12-27",
+"hash": "8127ab778610"
+},
+"34": {
+"fecha": "2026-12-27",
+"hash": "8ee79cee4014"
+},
+"35": {
+"fecha": "2026-12-27",
+"hash": "4b69de5c0670"
+},
+"36": {
+"fecha": "2026-12-27",
+"hash": "8120dafab8b7"
+},
+"37": {
+"fecha": "2026-12-27",
+"hash": "7e5db77d4ced"
+},
+"38": {
+"fecha": "2026-12-27",
+"hash": "c747bd14d358"
+},
+"39": {
+"fecha": "2026-12-27",
+"hash": "a710ef02e1c4"
+},
+"3a": {
+"fecha": "2026-12-27",
+"hash": "f56e1f869dfc"
+},
+"3b": {
+"fecha": "2026-12-27",
+"hash": "481d40d33a1d"
+},
+"3c": {
+"fecha": "2026-12-27",
+"hash": "a011d7e439a0"
+},
+"3d": {
+"fecha": "2026-12-27",
+"hash": "c728235cf03c"
+},
+"3e": {
+"fecha": "2026-12-27",
+"hash": "c25ccfcb4e5d"
+},
+"3f": {
+"fecha": "2026-12-27",
+"hash": "f3b75ce8a779"
+},
+"3g": {
+"fecha": "2026-12-27",
+"hash": "3c8fd348c857"
+},
+"3h": {
+"fecha": "2026-12-27",
+"hash": "5293d6995b63"
+},
+"3i": {
+"fecha": "2026-12-27",
+"hash": "543c9d1766ef"
+},
+"3j": {
+"fecha": "2026-12-27",
+"hash": "6f6a30beb915"
+},
+"3k": {
+"fecha": "2026-12-27",
+"hash": "e6910e4e9f35"
+},
+"3l": {
+"fecha": "2026-12-27",
+"hash": "1157a9a266a2"
+},
+"3m": {
+"fecha": "2026-12-27",
+"hash": "4d928a8d8846"
+},
+"3n": {
+"fecha": "2026-12-27",
+"hash": "05f5aa432aa7"
+},
+"3o": {
+"fecha": "2026-12-27",
+"hash": "b0f147654375"
+},
+"3p": {
+"fecha": "2026-12-27",
+"hash": "861197405660"
+},
+"3q": {
+"fecha": "2026-12-27",
+"hash": "2f00ec7185c7"
+},
+"3r": {
+"fecha": "2026-12-27",
+"hash": "59c88e546bc8"
+},
+"3s": {
+"fecha": "2026-12-27",
+"hash": "0d3379b769fb"
+},
+"3t": {
+"fecha": "2026-12-27",
+"hash": "cd85d957ced9"
+},
+"3u": {
+"fecha": "2026-12-27",
+"hash": "437fb6e2f9e0"
+},
+"3v": {
+"fecha": "2026-12-27",
+"hash": "ae9bd7a6aebe"
+},
+"3w": {
+"fecha": "2026-12-27",
+"hash": "eaaefb6afc29"
+},
+"3x": {
+"fecha": "2026-12-27",
+"hash": "8df3beaba374"
+},
+"3y": {
+"fecha": "2026-12-27",
+"hash": "69fb36dd0aa6"
+},
+"3z": {
+"fecha": "2026-12-27",
+"hash": "c25bbef8539a"
+},
+"4": {
+"fecha": "2026-12-27",
+"hash": "47f090532463"
+},
+"40": {
+"fecha": "2026-12-27",
+"hash": "accee67f9a14"
+},
+"41": {
+"fecha": "2026-12-27",
+"hash": "99573ce2fd38"
+},
+"42": {
+"fecha": "2026-12-27",
+"hash": "56fb9be89e84"
+},
+"43": {
+"fecha": "2026-12-27",
+"hash": "d8ecfdec373b"
+},
+"44": {
+"fecha": "2026-12-27",
+"hash": "d9200fa7b162"
+},
+"45": {
+"fecha": "2026-12-27",
+"hash": "4614d3d06847"
+},
+"46": {
+"fecha": "2026-12-27",
+"hash": "5e5eaf7ec93b"
+},
+"47": {
+"fecha": "2026-12-27",
+"hash": "aae396595bb3"
+},
+"48": {
+"fecha": "2026-12-27",
+"hash": "c985f221643a"
+},
+"49": {
+"fecha": "2026-12-27",
+"hash": "6150b555cf8f"
+},
+"4a": {
+"fecha": "2026-12-27",
+"hash": "c689ee3c1fd7"
+},
+"4b": {
+"fecha": "2026-12-27",
+"hash": "46d60974b047"
+},
+"4c": {
+"fecha": "2026-12-27",
+"hash": "f9df487fca40"
+},
+"4d": {
+"fecha": "2026-12-27",
+"hash": "00d3f92fa402"
+},
+"4e": {
+"fecha": "2026-12-27",
+"hash": "afa30674b601"
+},
+"4f": {
+"fecha": "2026-12-27",
+"hash": "a204fde10ac5"
+},
+"4g": {
+"fecha": "2026-12-27",
+"hash": "45fb4f4e8b87"
+},
+"4h": {
+"fecha": "2026-12-27",
+"hash": "e122d31d69e9"
+},
+"4i": {
+"fecha": "2026-12-27",
+"hash": "c1f36275c0a9"
+},
+"4j": {
+"fecha": "2026-12-27",
+"hash": "0f42f0398447"
+},
+"4k": {
+"fecha": "2026-12-27",
+"hash": "e60b909fb265"
+},
+"4l": {
+"fecha": "2026-12-27",
+"hash": "6428c1bb9249"
+},
+"4m": {
+"fecha": "2026-12-27",
+"hash": "f222267d0976"
+},
+"4n": {
+"fecha": "2026-12-27",
+"hash": "fd42e19ed9cb"
+},
+"4o": {
+"fecha": "2026-12-27",
+"hash": "7019c372f631"
+},
+"4p": {
+"fecha": "2026-12-27",
+"hash": "be856afcb860"
+},
+"4q": {
+"fecha": "2026-12-27",
+"hash": "4231e190890b"
+},
+"4r": {
+"fecha": "2026-12-27",
+"hash": "217c64503f2d"
+},
+"4s": {
+"fecha": "2026-12-27",
+"hash": "75745235ceeb"
+},
+"4t": {
+"fecha": "2026-12-27",
+"hash": "870845348c85"
+},
+"4u": {
+"fecha": "2026-12-27",
+"hash": "6abc747df766"
+},
+"4v": {
+"fecha": "2026-12-27",
+"hash": "38e32b5d0771"
+},
+"4w": {
+"fecha": "2026-12-27",
+"hash": "4872301f0de9"
+},
+"4x": {
+"fecha": "2026-12-27",
+"hash": "94a274303b04"
+},
+"4y": {
+"fecha": "2026-12-27",
+"hash": "1f618d39f474"
+},
+"4z": {
+"fecha": "2026-12-27",
+"hash": "bf08a16f30de"
+},
+"5": {
+"fecha": "2026-12-27",
+"hash": "58d18da69ae6"
+},
+"50": {
+"fecha": "2026-12-27",
+"hash": "d278a2767046"
+},
+"51": {
+"fecha": "2026-12-27",
+"hash": "af04391ff34e"
+},
+"52": {
+"fecha": "2026-12-27",
+"hash": "70543a1e539d"
+},
+"53": {
+"fecha": "2026-12-27",
+"hash": "c03c9715d6e0"
+},
+"54": {
+"fecha": "2026-12-27",
+"hash": "f41c1f7eec25"
+},
+"55": {
+"fecha": "2026-12-27",
+"hash": "ae7d269fce9b"
+},
+"56": {
+"fecha": "2026-12-27",
+"hash": "f412edb022f6"
+},
+"57": {
+"fecha": "2026-12-27",
+"hash": "05ad95cee1fe"
+},
+"58": {
+"fecha": "2026-12-27",
+"hash": "7ac490806119"
+},
+"59": {
+"fecha": "2026-12-27",
+"hash": "e0c3e99b9e84"
+},
+"5a": {
+"fecha": "2026-12-27",
+"hash": "f31f8f9e22a3"
+},
+"5b": {
+"fecha": "2026-12-27",
+"hash": "407ac880f35d"
+},
+"5c": {
+"fecha": "2026-12-27",
+"hash": "772b6e0cc13b"
+},
+"5d": {
+"fecha": "2026-12-27",
+"hash": "16d676bda9bf"
+},
+"5e": {
+"fecha": "2026-12-27",
+"hash": "061dd614afd5"
+},
+"5f": {
+"fecha": "2026-12-27",
+"hash": "af20d9f5ab4c"
+},
+"5g": {
+"fecha": "2026-12-27",
+"hash": "668d16d11a91"
+},
+"5h": {
+"fecha": "2026-12-27",
+"hash": "31dc931fee61"
+},
+"5i": {
+"fecha": "2026-12-27",
+"hash": "6f428a5d2ac6"
+},
+"5j": {
+"fecha": "2026-12-27",
+"hash": "53282f54223b"
+},
+"5k": {
+"fecha": "2026-12-27",
+"hash": "9c1e7d6bbbcc"
+},
+"5l": {
+"fecha": "2026-12-27",
+"hash": "403e85c9c95a"
+},
+"5m": {
+"fecha": "2026-12-27",
+"hash": "aa50ac003b83"
+},
+"5n": {
+"fecha": "2026-12-27",
+"hash": "eb7d66a63d35"
+},
+"5o": {
+"fecha": "2026-12-27",
+"hash": "cacb047e4925"
+},
+"5p": {
+"fecha": "2026-12-27",
+"hash": "de9bb1685aef"
+},
+"5q": {
+"fecha": "2026-12-27",
+"hash": "61e2d552fc45"
+},
+"5r": {
+"fecha": "2026-12-27",
+"hash": "e6bb307eaa44"
+},
+"5s": {
+"fecha": "2026-12-27",
+"hash": "1588ea39679a"
+},
+"5t": {
+"fecha": "2026-12-27",
+"hash": "9d3543a45680"
+},
+"5u": {
+"fecha": "2026-12-27",
+"hash": "32f052d2e6f2"
+},
+"5v": {
+"fecha": "2026-12-27",
+"hash": "bbbdd28b6833"
+},
+"5w": {
+"fecha": "2026-12-27",
+"hash": "b429ada16283"
+},
+"5x": {
+"fecha": "2026-12-27",
+"hash": "d023f5a30eaf"
+},
+"5y": {
+"fecha": "2026-12-27",
+"hash": "faa76755bcf1"
+},
+"5z": {
+"fecha": "2026-12-27",
+"hash": "84815c4f40fe"
+},
+"6": {
+"fecha": "2026-12-27",
+"hash": "5bf413e499a8"
+},
+"60": {
+"fecha": "2026-12-27",
+"hash": "216a4c3dab8b"
+},
+"61": {
+"fecha": "2026-12-27",
+"hash": "8c218cc1813b"
+},
+"62": {
+"fecha": "2026-12-27",
+"hash": "92300c26fdcf"
+},
+"63": {
+"fecha": "2026-12-27",
+"hash": "f01549426b1d"
+},
+"64": {
+"fecha": "2026-12-27",
+"hash": "cb76b2c529e3"
+},
+"65": {
+"fecha": "2026-12-27",
+"hash": "a2d06996fa4c"
+},
+"66": {
+"fecha": "2026-12-27",
+"hash": "a00be61b9f4f"
+},
+"67": {
+"fecha": "2026-12-27",
+"hash": "8b0e9553f16a"
+},
+"68": {
+"fecha": "2026-12-27",
+"hash": "41270fa55b28"
+},
+"69": {
+"fecha": "2026-12-27",
+"hash": "434f938dae9a"
+},
+"6a": {
+"fecha": "2026-12-27",
+"hash": "b13cd69edb54"
+},
+"6b": {
+"fecha": "2026-12-27",
+"hash": "f2535a746e2c"
+},
+"6c": {
+"fecha": "2026-12-27",
+"hash": "a6989b304535"
+},
+"6d": {
+"fecha": "2026-12-27",
+"hash": "8b4a3ff61571"
+},
+"6e": {
+"fecha": "2026-12-27",
+"hash": "d1a7167c591c"
+},
+"6f": {
+"fecha": "2026-12-27",
+"hash": "3a0bec02f5cb"
+},
+"6g": {
+"fecha": "2026-12-27",
+"hash": "b6b1312c8257"
+},
+"6h": {
+"fecha": "2026-12-27",
+"hash": "8ecafbc159a3"
+},
+"6i": {
+"fecha": "2026-12-27",
+"hash": "0389a77b832a"
+},
+"6j": {
+"fecha": "2026-12-27",
+"hash": "ffe07f927961"
+},
+"6k": {
+"fecha": "2026-12-27",
+"hash": "7ef20443d6aa"
+},
+"6l": {
+"fecha": "2026-12-27",
+"hash": "e15938d2ed8c"
+},
+"6m": {
+"fecha": "2026-12-27",
+"hash": "7a84706f7f0d"
+},
+"6n": {
+"fecha": "2026-12-27",
+"hash": "e36cadde7321"
+},
+"6o": {
+"fecha": "2026-12-27",
+"hash": "68a08b710b28"
+},
+"6p": {
+"fecha": "2026-12-27",
+"hash": "7bc929983c9e"
+},
+"6q": {
+"fecha": "2026-12-27",
+"hash": "1d530c124723"
+},
+"6r": {
+"fecha": "2026-12-27",
+"hash": "0a5c8348a0bd"
+},
+"6s": {
+"fecha": "2026-12-27",
+"hash": "cd88f3511cd8"
+},
+"6t": {
+"fecha": "2026-12-27",
+"hash": "d63172824eeb"
+},
+"6u": {
+"fecha": "2026-12-27",
+"hash": "3c1edd466afb"
+},
+"6v": {
+"fecha": "2026-12-27",
+"hash": "7814fe01b984"
+},
+"6w": {
+"fecha": "2026-12-27",
+"hash": "ad57621b49f5"
+},
+"6x": {
+"fecha": "2026-12-27",
+"hash": "9c04924a4e3c"
+},
+"6y": {
+"fecha": "2026-12-27",
+"hash": "cb344a276aed"
+},
+"6z": {
+"fecha": "2026-12-27",
+"hash": "8af5fbba1b4b"
+},
+"7": {
+"fecha": "2026-12-27",
+"hash": "412f102b61c8"
+},
+"70": {
+"fecha": "2026-12-27",
+"hash": "bfc4a5de5f32"
+},
+"71": {
+"fecha": "2026-12-27",
+"hash": "c8fe219435a2"
+},
+"72": {
+"fecha": "2026-12-27",
+"hash": "e2e0512db142"
+},
+"73": {
+"fecha": "2026-12-27",
+"hash": "5145e1b40394"
+},
+"74": {
+"fecha": "2026-12-27",
+"hash": "99cf1ef07cce"
+},
+"75": {
+"fecha": "2026-12-27",
+"hash": "31d0472daac8"
+},
+"76": {
+"fecha": "2026-12-27",
+"hash": "486c702d9bc6"
+},
+"77": {
+"fecha": "2026-12-27",
+"hash": "d024bce51473"
+},
+"78": {
+"fecha": "2026-12-27",
+"hash": "0ece16efa0a8"
+},
+"79": {
+"fecha": "2026-12-27",
+"hash": "d7b6a187cbd5"
+},
+"7a": {
+"fecha": "2026-12-27",
+"hash": "48f53b5a4d4d"
+},
+"7b": {
+"fecha": "2026-12-27",
+"hash": "d46fc6b2b14a"
+},
+"7c": {
+"fecha": "2026-12-27",
+"hash": "2a2a9745b26e"
+},
+"7d": {
+"fecha": "2026-12-27",
+"hash": "cf472c80331e"
+},
+"7e": {
+"fecha": "2026-12-27",
+"hash": "132c45e5ca83"
+},
+"7f": {
+"fecha": "2026-12-27",
+"hash": "e89454e9df4c"
+},
+"7g": {
+"fecha": "2026-12-27",
+"hash": "420616f17421"
+},
+"7h": {
+"fecha": "2026-12-27",
+"hash": "0df871827576"
+},
+"7i": {
+"fecha": "2026-12-27",
+"hash": "dd4d9fbf2e57"
+},
+"7j": {
+"fecha": "2026-12-27",
+"hash": "b5c6ecb84728"
+},
+"7k": {
+"fecha": "2026-12-27",
+"hash": "ea92cc33bb99"
+},
+"7l": {
+"fecha": "2026-12-27",
+"hash": "c37955d4f1d0"
+},
+"7m": {
+"fecha": "2026-12-27",
+"hash": "3f46f2d40205"
+},
+"7n": {
+"fecha": "2026-12-27",
+"hash": "b0b3193bdcb9"
+},
+"7o": {
+"fecha": "2026-12-27",
+"hash": "ce3a3b2c7dd4"
+},
+"7p": {
+"fecha": "2026-12-27",
+"hash": "1c1ce5b70948"
+},
+"7q": {
+"fecha": "2026-12-27",
+"hash": "29ec34c46d02"
+},
+"7r": {
+"fecha": "2026-12-27",
+"hash": "05a80c6f2e72"
+},
+"7s": {
+"fecha": "2026-12-27",
+"hash": "93af9f3894b1"
+},
+"7t": {
+"fecha": "2026-12-27",
+"hash": "7024e0fef8d2"
+},
+"7u": {
+"fecha": "2026-12-27",
+"hash": "4adf9bffcf5a"
+},
+"7v": {
+"fecha": "2026-12-27",
+"hash": "eae23c78027d"
+},
+"7w": {
+"fecha": "2026-12-27",
+"hash": "7122c017df1d"
+},
+"7x": {
+"fecha": "2026-12-27",
+"hash": "8600d5226b19"
+},
+"7y": {
+"fecha": "2026-12-27",
+"hash": "f7192c46aac6"
+},
+"7z": {
+"fecha": "2026-12-27",
+"hash": "5d1e957e4941"
+},
+"8": {
+"fecha": "2026-12-27",
+"hash": "ed3342c3c5f0"
+},
+"80": {
+"fecha": "2026-12-27",
+"hash": "85ee3d1dc2ae"
+},
+"81": {
+"fecha": "2026-12-27",
+"hash": "e21bb3832e9a"
+},
+"82": {
+"fecha": "2026-12-27",
+"hash": "cd2e266a19a9"
+},
+"83": {
+"fecha": "2026-12-27",
+"hash": "9b1927ab5a3b"
+},
+"84": {
+"fecha": "2026-12-27",
+"hash": "e5902b3375a0"
+},
+"85": {
+"fecha": "2026-12-27",
+"hash": "ab8f27057c8f"
+},
+"86": {
+"fecha": "2026-12-27",
+"hash": "d4e59a278446"
+},
+"87": {
+"fecha": "2026-12-27",
+"hash": "d5eb1d601adf"
+},
+"88": {
+"fecha": "2026-12-27",
+"hash": "3809c8b66538"
+},
+"89": {
+"fecha": "2026-12-27",
+"hash": "6e5c7fe4770f"
+},
+"8a": {
+"fecha": "2026-12-27",
+"hash": "d39be122166f"
+},
+"8b": {
+"fecha": "2026-12-27",
+"hash": "c4e235fb7d1b"
+},
+"8c": {
+"fecha": "2026-12-27",
+"hash": "03bcf306d940"
+},
+"8d": {
+"fecha": "2026-12-27",
+"hash": "f8144484fe4d"
+},
+"8e": {
+"fecha": "2026-12-27",
+"hash": "930809c173ee"
+},
+"8f": {
+"fecha": "2026-12-27",
+"hash": "12b60c1fc1f0"
+},
+"8g": {
+"fecha": "2026-12-27",
+"hash": "09ad6fc7f1a6"
+},
+"8h": {
+"fecha": "2026-12-27",
+"hash": "2384825bb7b9"
+},
+"8i": {
+"fecha": "2026-12-27",
+"hash": "3094b3a5dd48"
+},
+"8j": {
+"fecha": "2026-12-27",
+"hash": "6f33bafcccc5"
+},
+"8k": {
+"fecha": "2026-12-27",
+"hash": "66277bc5bd50"
+},
+"8l": {
+"fecha": "2026-12-27",
+"hash": "aa9ad3a2b3eb"
+},
+"8m": {
+"fecha": "2026-12-27",
+"hash": "43a82c2e508b"
+},
+"8n": {
+"fecha": "2026-12-27",
+"hash": "ba1d8f1fb728"
+},
+"8o": {
+"fecha": "2026-12-27",
+"hash": "07c64ab700d3"
+},
+"8p": {
+"fecha": "2026-12-27",
+"hash": "be37a1a6ef01"
+},
+"8q": {
+"fecha": "2026-12-27",
+"hash": "d460294a2f2c"
+},
+"8r": {
+"fecha": "2026-12-27",
+"hash": "6ae68aa949f0"
+},
+"8s": {
+"fecha": "2026-12-27",
+"hash": "6acc5db21466"
+},
+"8t": {
+"fecha": "2026-12-27",
+"hash": "de6dfdc8c8d7"
+},
+"8u": {
+"fecha": "2026-12-27",
+"hash": "2e0e74dfb3a2"
+},
+"8v": {
+"fecha": "2026-12-27",
+"hash": "c74f91ef6ab4"
+},
+"8w": {
+"fecha": "2026-12-27",
+"hash": "f9aacc70b54e"
+},
+"8x": {
+"fecha": "2026-12-27",
+"hash": "f144670a7f2e"
+},
+"8y": {
+"fecha": "2026-12-27",
+"hash": "a235aadbbc7f"
+},
+"8z": {
+"fecha": "2026-12-27",
+"hash": "0175bb5a660b"
+},
+"9": {
+"fecha": "2026-12-27",
+"hash": "646b0c6c332d"
+},
+"90": {
+"fecha": "2026-12-27",
+"hash": "768832e2657e"
+},
+"91": {
+"fecha": "2026-12-27",
+"hash": "76ae59833618"
+},
+"92": {
+"fecha": "2026-12-27",
+"hash": "322979cac743"
+},
+"93": {
+"fecha": "2026-12-27",
+"hash": "360fefcbf03d"
+},
+"94": {
+"fecha": "2026-12-27",
+"hash": "cd2e5b7062ea"
+},
+"95": {
+"fecha": "2026-12-27",
+"hash": "1738e91f2249"
+},
+"96": {
+"fecha": "2026-12-27",
+"hash": "6d0a1641cf48"
+},
+"97": {
+"fecha": "2026-12-27",
+"hash": "6d1a042578c2"
+},
+"98": {
+"fecha": "2026-12-27",
+"hash": "7e23c65ac91e"
+},
+"99": {
+"fecha": "2026-12-27",
+"hash": "43b361645ecb"
+},
+"9a": {
+"fecha": "2026-12-27",
+"hash": "95f9c5cc12bf"
+},
+"9b": {
+"fecha": "2026-12-27",
+"hash": "6b44de8005de"
+},
+"9c": {
+"fecha": "2026-12-27",
+"hash": "e2113c6b6f72"
+},
+"9d": {
+"fecha": "2026-12-27",
+"hash": "dbd7dad347b6"
+},
+"9e": {
+"fecha": "2026-12-27",
+"hash": "9d41b568bf76"
+},
+"9f": {
+"fecha": "2026-12-27",
+"hash": "7fdf050d49ed"
+},
+"9g": {
+"fecha": "2026-12-27",
+"hash": "da52326d8779"
+},
+"9h": {
+"fecha": "2026-12-27",
+"hash": "9b02dca580c1"
+},
+"9i": {
+"fecha": "2026-12-27",
+"hash": "c3733c7ef0c5"
+},
+"9j": {
+"fecha": "2026-12-27",
+"hash": "9a3baa233250"
+},
+"9k": {
+"fecha": "2026-12-27",
+"hash": "71c738208a30"
+},
+"9l": {
+"fecha": "2026-12-27",
+"hash": "7a1e3a018936"
+},
+"9m": {
+"fecha": "2026-12-27",
+"hash": "1db943a9cea8"
+},
+"9n": {
+"fecha": "2026-12-27",
+"hash": "92d620db9512"
+},
+"9o": {
+"fecha": "2026-12-27",
+"hash": "7fa5739162dc"
+},
+"9p": {
+"fecha": "2026-12-27",
+"hash": "e6b52443f4ad"
+},
+"9q": {
+"fecha": "2026-12-27",
+"hash": "e823bcc104f0"
+},
+"9r": {
+"fecha": "2026-12-27",
+"hash": "562f06312b4d"
+},
+"9s": {
+"fecha": "2026-12-27",
+"hash": "f4898c7a943a"
+},
+"9t": {
+"fecha": "2026-12-27",
+"hash": "5b8aa2178cad"
+},
+"9u": {
+"fecha": "2026-12-27",
+"hash": "871514d1770c"
+},
+"9v": {
+"fecha": "2026-12-27",
+"hash": "5c5918ab5a5f"
+},
+"9w": {
+"fecha": "2026-12-27",
+"hash": "32612a7612af"
+},
+"9x": {
+"fecha": "2026-12-27",
+"hash": "9dadaf3e7d5e"
+},
+"9y": {
+"fecha": "2026-12-27",
+"hash": "5f8e115a4bd4"
+},
+"9z": {
+"fecha": "2026-12-27",
+"hash": "43b3559d3eba"
+},
+"a": {
+"fecha": "2026-12-27",
+"hash": "0d39e0e82875"
+},
+"a0": {
+"fecha": "2026-12-27",
+"hash": "3ff73a335e26"
+},
+"a1": {
+"fecha": "2026-12-27",
+"hash": "0757d4305770"
+},
+"a2": {
+"fecha": "2026-12-27",
+"hash": "6ec4477feb84"
+},
+"a3": {
+"fecha": "2026-12-27",
+"hash": "67ad849bebca"
+},
+"a4": {
+"fecha": "2026-12-27",
+"hash": "9095b0c57e68"
+},
+"a5": {
+"fecha": "2026-12-27",
+"hash": "a91fac58d5be"
+},
+"a6": {
+"fecha": "2026-12-27",
+"hash": "d769809133ba"
+},
+"a7": {
+"fecha": "2026-12-27",
+"hash": "28eae1ce2158"
+},
+"a8": {
+"fecha": "2026-12-27",
+"hash": "efa6bf1bfc70"
+},
+"a9": {
+"fecha": "2026-12-27",
+"hash": "71f563dd0296"
+},
+"aa": {
+"fecha": "2026-12-27",
+"hash": "95f150066ee4"
+},
+"ab": {
+"fecha": "2026-12-27",
+"hash": "93f6ab367d8e"
+},
+"ac": {
+"fecha": "2026-12-27",
+"hash": "a41f14a019e5"
+},
+"ad": {
+"fecha": "2026-12-27",
+"hash": "6386d658bbaf"
+},
+"ae": {
+"fecha": "2026-12-27",
+"hash": "d78ced8e7cab"
+},
+"af": {
+"fecha": "2026-12-27",
+"hash": "97bf02543e1d"
+},
+"ag": {
+"fecha": "2026-12-27",
+"hash": "8b3fbb6c9e89"
+},
+"ah": {
+"fecha": "2026-12-27",
+"hash": "8475c1c33db3"
+},
+"ai": {
+"fecha": "2026-12-27",
+"hash": "04aa24a05d29"
+},
+"aj": {
+"fecha": "2026-12-27",
+"hash": "1f3317b12360"
+},
+"ak": {
+"fecha": "2026-12-27",
+"hash": "e001e5df83c8"
+},
+"al": {
+"fecha": "2026-12-27",
+"hash": "6bb907b46d5a"
+},
+"am": {
+"fecha": "2026-12-27",
+"hash": "50fb6e93e14a"
+},
+"an": {
+"fecha": "2026-12-27",
+"hash": "8d1b809e15c3"
+},
+"ao": {
+"fecha": "2026-12-27",
+"hash": "315131baf76e"
+},
+"ap": {
+"fecha": "2026-12-27",
+"hash": "45460074e151"
+},
+"aq": {
+"fecha": "2026-12-27",
+"hash": "88123601a659"
+},
+"ar": {
+"fecha": "2026-12-27",
+"hash": "98ad89209b9e"
+},
+"as": {
+"fecha": "2026-12-27",
+"hash": "e8505831f493"
+},
+"at": {
+"fecha": "2026-12-27",
+"hash": "233a689b9fc3"
+},
+"au": {
+"fecha": "2026-12-27",
+"hash": "f6d4b715196b"
+},
+"av": {
+"fecha": "2026-12-27",
+"hash": "55ee13293583"
+},
+"aw": {
+"fecha": "2026-12-27",
+"hash": "142d3b067ba6"
+},
+"ax": {
+"fecha": "2026-12-27",
+"hash": "84bb4d0a0e2b"
+},
+"ay": {
+"fecha": "2026-12-27",
+"hash": "1c5b6f82a05c"
+},
+"az": {
+"fecha": "2026-12-27",
+"hash": "d6ec7c2d093a"
+},
+"b": {
+"fecha": "2026-12-27",
+"hash": "ac6cbb439b3f"
+},
+"b0": {
+"fecha": "2026-12-27",
+"hash": "7c3035c7c3c6"
+},
+"b1": {
+"fecha": "2026-12-27",
+"hash": "75187269d367"
+},
+"b2": {
+"fecha": "2026-12-27",
+"hash": "16f480df2e62"
+},
+"b3": {
+"fecha": "2026-12-27",
+"hash": "7b03aad97567"
+},
+"b4": {
+"fecha": "2026-12-27",
+"hash": "ff2e45a82d91"
+},
+"b5": {
+"fecha": "2026-12-27",
+"hash": "af4bc52a5f8c"
+},
+"b6": {
+"fecha": "2026-12-27",
+"hash": "544ef28387de"
+},
+"b7": {
+"fecha": "2026-12-27",
+"hash": "087bd68bde4c"
+},
+"b8": {
+"fecha": "2026-12-27",
+"hash": "f1887358787c"
+},
+"b9": {
+"fecha": "2026-12-27",
+"hash": "6398ce1fd751"
+},
+"ba": {
+"fecha": "2026-12-27",
+"hash": "8a2d24d1eae7"
+},
+"bb": {
+"fecha": "2026-12-27",
+"hash": "520db7bf70e1"
+},
+"bc": {
+"fecha": "2026-12-27",
+"hash": "aa7ab8fcc896"
+},
+"bd": {
+"fecha": "2026-12-27",
+"hash": "f9856477f319"
+},
+"be": {
+"fecha": "2026-12-27",
+"hash": "7f5f7eb7c3eb"
+},
+"bf": {
+"fecha": "2026-12-27",
+"hash": "d78072e31217"
+},
+"bg": {
+"fecha": "2026-12-27",
+"hash": "31f96f4d3836"
+},
+"bh": {
+"fecha": "2026-12-27",
+"hash": "34c7b8e6fc23"
+},
+"bi": {
+"fecha": "2026-12-27",
+"hash": "5410f9a11a9f"
+},
+"bj": {
+"fecha": "2026-12-27",
+"hash": "680b008b49c1"
+},
+"bk": {
+"fecha": "2026-12-27",
+"hash": "49495fa4285b"
+},
+"bl": {
+"fecha": "2026-12-27",
+"hash": "c495f591d8f3"
+},
+"bm": {
+"fecha": "2026-12-27",
+"hash": "d96141ae87ff"
+},
+"bn": {
+"fecha": "2026-12-27",
+"hash": "b5f03eb6c768"
+},
+"bo": {
+"fecha": "2026-12-27",
+"hash": "27e2033f9917"
+},
+"bp": {
+"fecha": "2026-12-27",
+"hash": "2743114f5974"
+},
+"bq": {
+"fecha": "2026-12-27",
+"hash": "709e36736e64"
+},
+"br": {
+"fecha": "2026-12-27",
+"hash": "3010efb2685e"
+},
+"bs": {
+"fecha": "2026-12-27",
+"hash": "b1435d085496"
+},
+"bt": {
+"fecha": "2026-12-27",
+"hash": "16e54584cad2"
+},
+"bu": {
+"fecha": "2026-12-27",
+"hash": "dac0e7bf6e34"
+},
+"bv": {
+"fecha": "2026-12-27",
+"hash": "134325f1fb98"
+},
+"bw": {
+"fecha": "2026-12-27",
+"hash": "b41b2e29aa1f"
+},
+"bx": {
+"fecha": "2026-12-27",
+"hash": "0c13485da41b"
+},
+"by": {
+"fecha": "2026-12-27",
+"hash": "4d0b714f1d6e"
+},
+"bz": {
+"fecha": "2026-12-27",
+"hash": "9cfcd54b29e6"
+},
+"c": {
+"fecha": "2026-12-27",
+"hash": "f527c72e2d6b"
+},
+"c0": {
+"fecha": "2026-12-27",
+"hash": "e68870cf33ac"
+},
+"c1": {
+"fecha": "2026-12-27",
+"hash": "c2af5289fdad"
+},
+"c2": {
+"fecha": "2026-12-27",
+"hash": "00d83bf1d4fb"
+},
+"c3": {
+"fecha": "2026-12-27",
+"hash": "0f0edb12b11a"
+},
+"c4": {
+"fecha": "2026-12-27",
+"hash": "3c55c3c70acd"
+},
+"c5": {
+"fecha": "2026-12-27",
+"hash": "e74ed1a43b5b"
+},
+"c6": {
+"fecha": "2026-12-27",
+"hash": "037b4df015db"
+},
+"c7": {
+"fecha": "2026-12-27",
+"hash": "506a97d03e7a"
+},
+"c8": {
+"fecha": "2026-12-27",
+"hash": "675548172ccd"
+},
+"c9": {
+"fecha": "2026-12-27",
+"hash": "59f45adb977f"
+},
+"ca": {
+"fecha": "2026-12-27",
+"hash": "4cff0fbed9cc"
+},
+"cb": {
+"fecha": "2026-12-27",
+"hash": "45f46ec88090"
+},
+"cc": {
+"fecha": "2026-12-27",
+"hash": "4e96059e2dba"
+},
+"cd": {
+"fecha": "2026-12-27",
+"hash": "fa45595b70f3"
+},
+"ce": {
+"fecha": "2026-12-27",
+"hash": "b0c034334e18"
+},
+"cf": {
+"fecha": "2026-12-27",
+"hash": "4ecf9a65c0ca"
+},
+"cg": {
+"fecha": "2026-12-27",
+"hash": "4ba8e3cd6e28"
+},
+"ch": {
+"fecha": "2026-12-27",
+"hash": "2a541512d6c8"
+},
+"ci": {
+"fecha": "2026-12-27",
+"hash": "14e25e61c03b"
+},
+"cj": {
+"fecha": "2026-12-27",
+"hash": "c59712bf3565"
+},
+"ck": {
+"fecha": "2026-12-27",
+"hash": "ca01b952a654"
+},
+"cl": {
+"fecha": "2026-12-27",
+"hash": "978edebd9a42"
+},
+"cm": {
+"fecha": "2026-12-27",
+"hash": "f08339cf7deb"
+},
+"cn": {
+"fecha": "2026-12-27",
+"hash": "4f6737ad5233"
+},
+"co": {
+"fecha": "2026-12-27",
+"hash": "f27a9b2b7056"
+},
+"cp": {
+"fecha": "2026-12-27",
+"hash": "b9474b847f34"
+},
+"cq": {
+"fecha": "2026-12-27",
+"hash": "fac45aab2bbd"
+},
+"cr": {
+"fecha": "2026-12-27",
+"hash": "71cc0dce8e36"
+},
+"cs": {
+"fecha": "2026-12-27",
+"hash": "54cebf490fb0"
+},
+"ct": {
+"fecha": "2026-12-27",
+"hash": "f2674fd85d3b"
+},
+"cu": {
+"fecha": "2026-12-27",
+"hash": "34db47722c1a"
+},
+"cv": {
+"fecha": "2026-12-27",
+"hash": "3b518b908238"
+},
+"cw": {
+"fecha": "2026-12-27",
+"hash": "8679c56c0931"
+},
+"cx": {
+"fecha": "2026-12-27",
+"hash": "73786f270ef9"
+},
+"cy": {
+"fecha": "2026-12-27",
+"hash": "31072b762367"
+},
+"cz": {
+"fecha": "2026-12-27",
+"hash": "2a93e8e7e3ce"
+},
+"d": {
+"fecha": "2026-12-27",
+"hash": "ebc5d596da29"
+},
+"d0": {
+"fecha": "2026-12-27",
+"hash": "2e56b028189f"
+},
+"d1": {
+"fecha": "2026-12-27",
+"hash": "48d1ed0ed505"
+},
+"d2": {
+"fecha": "2026-12-27",
+"hash": "cc2fa464773a"
+},
+"d3": {
+"fecha": "2026-12-27",
+"hash": "ee09cbec381c"
+},
+"d4": {
+"fecha": "2026-12-27",
+"hash": "cfc3300f6d7b"
+},
+"d5": {
+"fecha": "2026-12-27",
+"hash": "0f47109647ad"
+},
+"d6": {
+"fecha": "2026-12-27",
+"hash": "ef694a43f8c7"
+},
+"d7": {
+"fecha": "2026-12-27",
+"hash": "589174aa1269"
+},
+"d8": {
+"fecha": "2026-12-27",
+"hash": "a35fe57526c6"
+},
+"d9": {
+"fecha": "2026-12-27",
+"hash": "0d2423a24f02"
+},
+"da": {
+"fecha": "2026-12-27",
+"hash": "dc26f197f246"
+},
+"db": {
+"fecha": "2026-12-27",
+"hash": "97ff67754a2c"
+},
+"dc": {
+"fecha": "2026-12-27",
+"hash": "f4b6314f298d"
+},
+"dd": {
+"fecha": "2026-12-27",
+"hash": "aa931badde64"
+},
+"de": {
+"fecha": "2026-12-27",
+"hash": "0a1ac8736f4a"
+},
+"df": {
+"fecha": "2026-12-27",
+"hash": "cfcf613face6"
+},
+"dg": {
+"fecha": "2026-12-27",
+"hash": "26348f649b54"
+},
+"dh": {
+"fecha": "2026-12-27",
+"hash": "a469e71ee9a4"
+},
+"di": {
+"fecha": "2026-12-27",
+"hash": "5d3e9f0acf01"
+},
+"dj": {
+"fecha": "2026-12-27",
+"hash": "0a509bcbc7d5"
+},
+"dk": {
+"fecha": "2026-12-27",
+"hash": "03b835344f47"
+},
+"dl": {
+"fecha": "2026-12-27",
+"hash": "420cda945a78"
+},
+"dm": {
+"fecha": "2026-12-27",
+"hash": "4d6df013130b"
+},
+"dn": {
+"fecha": "2026-12-27",
+"hash": "9e0dd286dde1"
+},
+"do": {
+"fecha": "2026-12-27",
+"hash": "5fed8b51a06b"
+},
+"dp": {
+"fecha": "2026-12-27",
+"hash": "985c73544dd5"
+},
+"dq": {
+"fecha": "2026-12-27",
+"hash": "54933ca243d9"
+},
+"dr": {
+"fecha": "2026-12-27",
+"hash": "8de3f9f8ae7c"
+},
+"ds": {
+"fecha": "2026-12-27",
+"hash": "b54afea10820"
+},
+"dt": {
+"fecha": "2026-12-27",
+"hash": "3bae031d7503"
+},
+"du": {
+"fecha": "2026-12-27",
+"hash": "add449e8334e"
+},
+"dv": {
+"fecha": "2026-12-27",
+"hash": "64cb85fa6d32"
+},
+"dw": {
+"fecha": "2026-12-27",
+"hash": "c1297c0afb47"
+},
+"dx": {
+"fecha": "2026-12-27",
+"hash": "a7a76d63a6ea"
+},
+"dy": {
+"fecha": "2026-12-27",
+"hash": "268f6b641e42"
+},
+"dz": {
+"fecha": "2026-12-27",
+"hash": "9abaffd699f2"
+},
+"e": {
+"fecha": "2026-12-27",
+"hash": "b5ec7a73f34d"
+},
+"e0": {
+"fecha": "2026-12-27",
+"hash": "3ad6e9aac0e0"
+},
+"e1": {
+"fecha": "2026-12-27",
+"hash": "d087ee1bd438"
+},
+"e2": {
+"fecha": "2026-12-27",
+"hash": "df123c66bde0"
+},
+"e3": {
+"fecha": "2026-12-27",
+"hash": "b5a2fe86493a"
+},
+"e4": {
+"fecha": "2026-12-27",
+"hash": "3f47e3f4a9f2"
+},
+"e5": {
+"fecha": "2026-12-27",
+"hash": "47c9f9cc4b50"
+},
+"e6": {
+"fecha": "2026-12-27",
+"hash": "4226eb8f5547"
+},
+"e7": {
+"fecha": "2026-12-27",
+"hash": "5a69ca986334"
+},
+"e8": {
+"fecha": "2026-12-27",
+"hash": "6be8037c418e"
+},
+"e9": {
+"fecha": "2026-12-27",
+"hash": "c2ff1e1215db"
+},
+"ea": {
+"fecha": "2026-12-27",
+"hash": "2f18092b1b1c"
+},
+"eb": {
+"fecha": "2026-12-27",
+"hash": "f0d2c976de97"
+},
+"ec": {
+"fecha": "2026-12-27",
+"hash": "1acb2f17d881"
+},
+"ed": {
+"fecha": "2026-12-27",
+"hash": "f7d2ff1a1203"
+},
+"ee": {
+"fecha": "2026-12-27",
+"hash": "1f3ff80b1b87"
+},
+"ef": {
+"fecha": "2026-12-27",
+"hash": "07c3e403fce5"
+},
+"eg": {
+"fecha": "2026-12-27",
+"hash": "ffc7275d80b2"
+},
+"eh": {
+"fecha": "2026-12-27",
+"hash": "0ef5481165e5"
+},
+"ei": {
+"fecha": "2026-12-27",
+"hash": "1b5642ee2c37"
+},
+"ej": {
+"fecha": "2026-12-27",
+"hash": "a39c39f08cfc"
+},
+"ek": {
+"fecha": "2026-12-27",
+"hash": "c1ba3b1de010"
+},
+"el": {
+"fecha": "2026-12-27",
+"hash": "315a317044d6"
+},
+"em": {
+"fecha": "2026-12-27",
+"hash": "380dcc391e9a"
+},
+"en": {
+"fecha": "2026-12-27",
+"hash": "59240c210179"
+},
+"eo": {
+"fecha": "2026-12-27",
+"hash": "9108e487c735"
+},
+"ep": {
+"fecha": "2026-12-27",
+"hash": "390320d7860b"
+},
+"eq": {
+"fecha": "2026-12-27",
+"hash": "44db81ff8e84"
+},
+"er": {
+"fecha": "2026-12-27",
+"hash": "3dd795e845e2"
+},
+"es": {
+"fecha": "2026-12-27",
+"hash": "2fe92175a5a2"
+},
+"et": {
+"fecha": "2026-12-27",
+"hash": "9f1b1c794fec"
+},
+"eu": {
+"fecha": "2026-12-27",
+"hash": "b08caad5d6d0"
+},
+"ev": {
+"fecha": "2026-12-27",
+"hash": "21195f8d8e72"
+},
+"ew": {
+"fecha": "2026-12-27",
+"hash": "8b185ca4970a"
+},
+"ex": {
+"fecha": "2026-12-27",
+"hash": "3e9c92016ee8"
+},
+"ey": {
+"fecha": "2026-12-27",
+"hash": "154412b76e8d"
+},
+"ez": {
+"fecha": "2026-12-27",
+"hash": "c3ef39780765"
+},
+"f": {
+"fecha": "2026-12-27",
+"hash": "f8427423fb4d"
+},
+"f0": {
+"fecha": "2026-12-27",
+"hash": "ec359642e714"
+},
+"f1": {
+"fecha": "2026-12-27",
+"hash": "3c0244abb6dd"
+},
+"f2": {
+"fecha": "2026-12-27",
+"hash": "aef4e7626110"
+},
+"f3": {
+"fecha": "2026-12-27",
+"hash": "dcd22d6d430c"
+},
+"f4": {
+"fecha": "2026-12-27",
+"hash": "4036e854da59"
+},
+"g": {
+"fecha": "2026-12-27",
+"hash": "c974bc41c17a"
+},
+"h": {
+"fecha": "2026-12-27",
+"hash": "3b88f63d1f23"
+},
+"i": {
+"fecha": "2026-12-27",
+"hash": "715e10748fde"
+},
+"j": {
+"fecha": "2026-12-27",
+"hash": "791cb8949f23"
+},
+"k": {
+"fecha": "2026-12-27",
+"hash": "9472d54d455b"
+},
+"l": {
+"fecha": "2026-12-27",
+"hash": "e10505bd2c3e"
+},
+"m": {
+"fecha": "2026-12-27",
+"hash": "1398d77aacc2"
+},
+"n": {
+"fecha": "2026-12-27",
+"hash": "68cbea4ef849"
+},
+"o": {
+"fecha": "2026-12-27",
+"hash": "a1e930a99b90"
+},
+"p": {
+"fecha": "2026-12-27",
+"hash": "7194912df812"
+},
+"q": {
+"fecha": "2026-12-27",
+"hash": "797e68297431"
+},
+"r": {
+"fecha": "2026-12-27",
+"hash": "dc47a304bedf"
+},
+"s": {
+"fecha": "2026-12-27",
+"hash": "94c13768aae0"
+},
+"t": {
+"fecha": "2026-12-27",
+"hash": "5ea37be42882"
+},
+"u": {
+"fecha": "2026-12-27",
+"hash": "187905117610"
+},
+"v": {
+"fecha": "2026-12-27",
+"hash": "ae69f816f331"
+},
+"w": {
+"fecha": "2026-12-27",
+"hash": "b55fd3d8be11"
+},
+"x": {
+"fecha": "2026-12-27",
+"hash": "4e52cc14173a"
+},
+"y": {
+"fecha": "2026-12-27",
+"hash": "488e927a0057"
+},
+"z": {
+"fecha": "2026-12-27",
+"hash": "46095cda2f51"
 }
 }

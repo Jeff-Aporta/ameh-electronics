@@ -1,7 +1,7 @@
 """Pruebas WHAT de scripts/paginas.py (sin red): GTIN-13, recortes, JSON-LD, sitemap y fichas estáticas.
 
-La ficha se publica en DOS rutas con la MISMA ficha y los mismos metadatos: /p/<id>/ (URL canónica)
-y /p/<id>.html (la vieja). Sin JavaScript la ficha está completa; `av-spa-redirect` pasa a las personas a la tienda.
+Cada producto tiene su página en /p/<id>/ (la canónica) y, si tuvo nombre largo, la misma en /p/<slug>/ y /p/<slug>.html.
+La página es la app completa (el armazón de index.html) con los metadatos del producto y su ficha en HTML, sin redirección.
 """
 import json
 import re
@@ -13,6 +13,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / 'scripts'))
+import ids  # noqa: E402
 import paginas  # noqa: E402
 
 TIENDA = {'tienda': {'nombre': 'AMEH Electronics', 'url': 'https://ejemplo.test/ameh/'}, 'contacto': {'asesora': 'Ana Hernández'}}
@@ -26,6 +27,15 @@ class Gtin(unittest.TestCase):
         self.assertFalse(paginas.gtin13_valido('471147446169'))    # 12 dígitos
         self.assertFalse(paginas.gtin13_valido('47114744616AB'))
         self.assertFalse(paginas.gtin13_valido(None))
+
+
+class Ids(unittest.TestCase):
+    def test_base_36(self):
+        self.assertEqual([ids.a_b36(n) for n in (1, 9, 10, 35, 36, 544)], ['1', '9', 'a', 'z', '10', 'f4'])
+
+    def test_el_siguiente_nunca_reutiliza(self):
+        self.assertEqual(ids.siguiente([]), '1')
+        self.assertEqual(ids.siguiente(['1', 'z', '3']), '10')
 
 
 class Recortes(unittest.TestCase):
@@ -119,10 +129,16 @@ class Publicado(unittest.TestCase):
     def meta(self, html, atributo, valor):
         return (re.search(rf'<meta {atributo}="{valor}" content="([^"]*)"', html) or [None, None])[1]
 
-    def test_cada_producto_tiene_sus_dos_fichas(self):
+    def test_los_ids_son_cortos_en_base_36(self):
+        for p in self.productos:
+            self.assertRegex(p['id'], r'^[1-9a-z][0-9a-z]{0,2}$')
+
+    def test_cada_producto_tiene_su_pagina_y_la_de_su_nombre_largo(self):
         for p in self.productos:
             self.assertTrue((RAIZ / 'p' / p['id'] / 'index.html').exists(), p['id'])
-            self.assertTrue((RAIZ / 'p' / f"{p['id']}.html").exists(), p['id'])
+            if p.get('slug'):
+                self.assertTrue((RAIZ / 'p' / p['slug'] / 'index.html').exists(), p['slug'])
+                self.assertTrue((RAIZ / 'p' / f"{p['slug']}.html").exists(), p['slug'])
 
     def test_la_ficha_tiene_todos_los_metadatos(self):
         sitio = self.datos['tienda']['url']
@@ -165,37 +181,34 @@ class Publicado(unittest.TestCase):
                 self.assertEqual(producto['offers']['priceCurrency'], 'COP', p['id'])
                 self.assertIn('availability', producto['offers'], p['id'])
 
-    def test_la_ficha_no_navega_sola(self):
-        for p in self.productos[:40]:
-            for ruta in (RAIZ / 'p' / p['id'] / 'index.html', RAIZ / 'p' / f"{p['id']}.html"):
-                html = ruta.read_text(encoding='utf-8')
-                self.assertNotIn('location.replace', html, ruta.name)
-                self.assertEqual(html.count('</av-spa-redirect>'), 1, ruta.name)
-                self.assertNotIn('http-equiv="refresh"', html, ruta.name)
-
-    def test_la_ficha_marca_que_la_app_ya_listo(self):
-        """`data-listo`: sin él, la pantalla de carga del CSS tapa la ficha y bloquea los clics."""
-        for p in self.productos[:40]:
+    def test_la_pagina_no_redirige(self):
+        for p in self.productos:
             html = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')
-            self.assertIn('data-listo', html, p['id'])
+            for prohibido in ('location.replace', 'av-spa-redirect', 'http-equiv="refresh"'):
+                self.assertNotIn(prohibido, html, p['id'])
 
-    def test_la_ficha_tiene_el_contenido_completo(self):
+    def test_la_pagina_es_la_misma_app_que_el_inicio(self):
+        """Mismos módulos, plugins y piezas que index.html: así nunca se quedan distintas."""
+        def app(html):
+            return re.findall(r'<script type="(?:module|importmap)".*?</script>|<script type="application/json" data-iswc-plugin>.*?</script>|<link rel="(?:stylesheet|modulepreload)".*?>|<ame-[a-z-]+', html, re.S)
+        inicio = app((RAIZ / 'index.html').read_text(encoding='utf-8'))
+        self.assertGreater(len(inicio), 5)
         for p in self.productos[:40]:
+            self.assertEqual(app((RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')), inicio, p['id'])
+
+    def test_la_ficha_se_lee_sin_javascript(self):
+        for p in self.productos:
             html = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')
-            self.assertIn('class="ficha-nombre"', html, p['id'])
-            self.assertIn('class="ficha-precio', html, p['id'])
-            self.assertIn('class="ficha-tecnica"', html, p['id'])
-            self.assertIn('class="ficha-wa"', html, p['id'])
-            self.assertIn('class="ficha-tienda"', html, p['id'])
-            self.assertIn('class="ficha-categoria"', html, p['id'])
-            self.assertIn(f'{p["nombre"]}', html, p['id'])
+            for clase in ('detalle-nombre', 'caja-compra', 'ficha', 'wa wa-grande', 'ruta-miga'):
+                self.assertIn(f'class="{clase}"', html, p['id'])
+            self.assertNotIn('{{', html, p['id'])
+            self.assertIn(paginas.html.escape(p['nombre']), html, p['id'])
 
-    def test_el_html_viejo_es_la_misma_ficha(self):
-        """p/<id>.html y p/<id>/index.html: la misma ficha; solo cambia el prefijo relativo."""
-        for p in self.productos[:40]:
-            carpeta = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')
-            plano = (RAIZ / 'p' / f"{p['id']}.html").read_text(encoding='utf-8')
-            self.assertEqual(carpeta.replace('../../', '../'), plano, p['id'])
+    def test_los_enlaces_viejos_son_la_misma_pagina(self):
+        for p in [p for p in self.productos if p.get('slug')][:40]:
+            corta = (RAIZ / 'p' / p['id'] / 'index.html').read_text(encoding='utf-8')
+            self.assertEqual((RAIZ / 'p' / p['slug'] / 'index.html').read_text(encoding='utf-8'), corta, p['id'])
+            self.assertEqual((RAIZ / 'p' / f"{p['slug']}.html").read_text(encoding='utf-8').replace('href="../"', 'href="../../"', 1), corta, p['id'])
 
     def test_el_sitemap_lista_las_fichas_nuevas(self):
         mapa = (RAIZ / 'sitemap.xml').read_text(encoding='utf-8')

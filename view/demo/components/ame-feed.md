@@ -11,7 +11,7 @@ preview: ./ame-feed.json
 
 ## Propósito
 
-Rejilla de tarjetas con carga continua: lotes de 20, centinela con IntersectionObserver, esqueletos y «Ver más» de respaldo. Restaura cantidad y scroll al volver atrás.
+Rejilla de tarjetas con carga continua: lotes de 20, centinela con IntersectionObserver y «Ver más» de respaldo; cada lote entra completo. Restaura cantidad y scroll al volver atrás.
 
 ## Atributos y propiedades
 
